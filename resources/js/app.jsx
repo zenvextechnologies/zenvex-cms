@@ -3,6 +3,10 @@ import './bootstrap';
 import { createInertiaApp } from '@inertiajs/react';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { createRoot } from 'react-dom/client';
+import { ChakraProvider } from '@chakra-ui/react';
+import theme from './lib/theme';
+
+const pages = import.meta.glob('./pages/**/*.jsx');
 
 createInertiaApp({
   resolve: (name) => {
@@ -16,9 +20,19 @@ createInertiaApp({
       pagePath = `${pagePath}.jsx`;
     }
 
-    return resolvePageComponent(pagePath, import.meta.glob('./pages/**/*.jsx'));
+    console.log(`[Inertia] Resolving page: ${name} -> ${pagePath}`);
+    
+    if (!pages[pagePath]) {
+      console.error(`[Inertia] Page not found in glob! Available pages:`, Object.keys(pages));
+    }
+
+    return resolvePageComponent(pagePath, pages);
   },
   setup({ el, App, props }) {
-    createRoot(el).render(<App {...props} />);
+    createRoot(el).render(
+      <ChakraProvider theme={theme}>
+        <App {...props} />
+      </ChakraProvider>
+    );
   },
 });

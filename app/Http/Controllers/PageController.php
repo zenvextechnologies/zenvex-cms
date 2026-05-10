@@ -47,4 +47,37 @@ class PageController extends Controller
             'page' => array_merge($page->toArray(), ['content' => $content]),
         ]);
     }
+
+    /**
+     * dokkhota home
+     */
+    public function dokkhotaHomePage()
+    {
+        return Inertia::render('dokkhota-app/pages/Home');
+    }
+
+    public function emailWriting()
+    {
+        return Inertia::render('dokkhota-app/pages/EmailWriting');
+    }
+
+    public function quizzes()
+    {
+        return Inertia::render('dokkhota-app/pages/Quizzes');
+    }
+
+    public function emailTemplates()
+    {
+        return Inertia::render('dokkhota-app/pages/EmailTemplates');
+    }
+
+    public function dictionary()
+    {
+        return Inertia::render('dokkhota-app/pages/Dictionary');
+    }
+
+    public function interviewGuide()
+    {
+        return Inertia::render('dokkhota-app/pages/InterviewGuide');
+    }
 }
