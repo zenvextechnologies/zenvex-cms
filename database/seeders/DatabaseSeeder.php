@@ -3,6 +3,8 @@
 namespace Database\Seeders;
 
 use Database\Seeders\ArticleSeeder;
+use Database\Seeders\Dokkhota\DokkhotaPostTypesSeeder;
+use Database\Seeders\Hajj\{HajjArticlesSeeder, HajjCategoriesSeeder, HajjDuasSeeder, HajjIslamSeeder, HajjPagesSeeder, HajjPostTypesSeeder};
 use Database\Seeders\NewsSeeder;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -19,25 +21,32 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        User::factory()->create([
-            'name' => 'Super Admin',
-            'email' => 'admin@bdelection.xyz',
+        User::firstOrCreate(['email' => 'admin@bdelection.xyz'], [
+            'name'     => 'Super Admin',
             'password' => bcrypt('password'),
             'is_admin' => true,
         ]);
 
-        User::factory()->create([
-            'name' => 'Asraful Islam',
-            'email' => 'asraful2001a@gmail.com',
+        User::firstOrCreate(['email' => 'asraful2001a@gmail.com'], [
+            'name'     => 'Asraful Islam',
             'password' => bcrypt('11X2jXG9jthh4IFI'),
             'is_admin' => true,
         ]);
 
         $this->call(RoleSeeder::class);
 
-        // $this->call(ArticleSeeder::class);
+        // ── PostTypes & Taxonomies (must run first) ──────────────────
+        $this->call(HajjPostTypesSeeder::class);
+        $this->call(DokkhotaPostTypesSeeder::class);
 
-        // Rich demo content for the front page.
+        // ── Hajj Islamic content ──────────────────────────────────────
+        $this->call(HajjCategoriesSeeder::class);
+        $this->call(HajjArticlesSeeder::class);
+        $this->call(HajjDuasSeeder::class);
+        $this->call(HajjIslamSeeder::class);
+        $this->call(HajjPagesSeeder::class);
+
+        // ── Legacy seeders (now write to Article via PostType) ────────
         $this->call(NewsSeeder::class);
         $this->call(BdAppsSettingsSeeder::class);
         $this->call(HajjSeeder::class);

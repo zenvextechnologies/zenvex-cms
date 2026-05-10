@@ -339,6 +339,26 @@ export default function AdminShell({ title, children, noPadding }) {
             ],
           },
           {
+            label: '🕋 হজ কন্টেন্ট',
+            children: [
+              { label: '🕋 হজ গাইড', href: '/admin/articles?post_type=hajj' },
+              { label: '🤲 দোয়া ও জিকির', href: '/admin/articles?post_type=dua' },
+              { label: '📖 কুরআন', href: '/admin/articles?post_type=quran' },
+              { label: '🕌 ইবাদাহ', href: '/admin/articles?post_type=ibadah' },
+              { label: '📜 ইসলামিক গল্প', href: '/admin/articles?post_type=islamic-story' },
+            ],
+          },
+          {
+            label: '🎯 দক্ষতা কন্টেন্ট',
+            children: [
+              { label: '📚 ডিকশনারি', href: '/admin/articles?post_type=dictionary' },
+              { label: '✍️ ইমেইল রাইটিং', href: '/admin/articles?post_type=email-writing' },
+              { label: '💼 ইন্টারভিউ গাইড', href: '/admin/articles?post_type=interview-guide' },
+              { label: '📧 ইমেইল টেমপ্লেট', href: '/admin/articles?post_type=email-template' },
+              { label: '🎯 কুইজ প্রশ্ন', href: '/admin/articles?post_type=quiz-question' },
+            ],
+          },
+          {
             label: 'Media',
             children: [
               { label: 'Media Manager', href: '/admin/media' },

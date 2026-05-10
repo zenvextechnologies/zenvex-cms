@@ -120,10 +120,45 @@ class EmailTemplateSeeder extends Seeder
             ],
         ];
 
-        EmailTemplate::truncate();
+        $emailPostType = \App\Models\PostType::firstOrCreate(['slug' => 'email-template'], [
+            'name'        => 'ইমেইল টেমপ্লেট',
+            'description' => 'প্রফেশনাল ইমেইল টেমপ্লেট',
+            'icon'        => '📧',
+            'is_active'   => true,
+            'sort_order'  => 9,
+        ]);
+
+        $emailTaxonomy = \App\Models\Taxonomy::firstOrCreate(['slug' => 'email-category', 'post_type_id' => $emailPostType->id], [
+            'name'       => 'টেমপ্লেটের ধরন',
+            'is_active'  => true,
+            'sort_order' => 1,
+        ]);
+
+        $cat = \App\Models\Category::firstOrCreate(
+            ['slug' => 'professional-emails'],
+            [
+                'name'        => 'প্রফেশনাল ইমেইল',
+                'taxonomy_id' => $emailTaxonomy->id,
+                'is_active'   => true,
+            ]
+        );
+
+        \App\Models\Article::where('post_type_id', $emailPostType->id)->delete();
 
         foreach ($templates as $template) {
-            EmailTemplate::create($template);
+            $body = "<strong>Subject:</strong> " . $template['subject'] . "\n\n" . $template['body'];
+
+            \App\Models\Article::create([
+                'slug'         => \Illuminate\Support\Str::slug('email-' . substr($template['title'], 0, 20) . '-' . uniqid()),
+                'title'        => $template['title'],
+                'excerpt'      => $template['description'],
+                'body'         => nl2br($body),
+                'category_id'  => $cat->id,
+                'post_type_id' => $emailPostType->id,
+                'is_breaking'  => false,
+                'published_at' => now(),
+                'visibility'   => 'public',
+            ]);
         }
     }
 }

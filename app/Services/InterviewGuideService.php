@@ -10,10 +10,28 @@ class InterviewGuideService
     /**
      * Get all interview guide steps ordered by their specified order.
      *
-     * @return Collection
+     * @return \Illuminate\Support\Collection
      */
-    public function getAllSteps(): Collection
+    public function getAllSteps(): \Illuminate\Support\Collection
     {
-        return InterviewGuide::orderBy('order', 'asc')->get();
+        $postType = \App\Models\PostType::where('slug', 'interview-guide')->first();
+        if (!$postType) {
+            return collect();
+        }
+
+        $articles = \App\Models\Article::where('post_type_id', $postType->id)
+            ->orderBy('id', 'asc')
+            ->get();
+            
+        // Map to original InterviewGuide structure
+        return $articles->map(function($article) {
+            return [
+                'id' => $article->id,
+                'title' => $article->title,
+                'content' => $article->body,
+                'tips' => null, // Included in body now
+                'order' => $article->id,
+            ];
+        });
     }
 }

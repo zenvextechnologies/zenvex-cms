@@ -108,15 +108,46 @@ class DictionarySeeder extends Seeder
             ['word' => 'Work-Life Balance', 'meaning' => 'কাজের ভারসাম্য', 'explanation' => 'কাজ এবং ব্যক্তিগত জীবনের মাঝে সামঞ্জস্য বজায় রাখা।', 'category' => $skillsCategory],
         ];
 
-        Dictionary::truncate();
+        $dictPostType = \App\Models\PostType::firstOrCreate(['slug' => 'dictionary'], [
+            'name'        => 'ডিকশনারি',
+            'description' => 'ফ্রিল্যান্সিং ও টেক শব্দকোষ',
+            'icon'        => '📚',
+            'is_active'   => true,
+            'sort_order'  => 7,
+        ]);
 
-        // Optional: filter out duplicates since Resolution was there twice (just to be clean, or let DB handle since no unique constraint)
-        $insertedWords = [];
+        $dictTaxonomy = \App\Models\Taxonomy::firstOrCreate(['slug' => 'dictionary-category', 'post_type_id' => $dictPostType->id], [
+            'name'       => 'ক্যাটাগরি',
+            'is_active'  => true,
+            'sort_order' => 1,
+        ]);
+
+        // Clean up old dictionary items if they exist
+        \App\Models\Article::where('post_type_id', $dictPostType->id)->delete();
+
         foreach ($terms as $term) {
-            if (!in_array($term['word'], $insertedWords)) {
-                Dictionary::create($term);
-                $insertedWords[] = $term['word'];
-            }
+            $cat = \App\Models\Category::firstOrCreate(
+                ['slug' => \Illuminate\Support\Str::slug($term['category'])],
+                [
+                    'name'        => $term['category'],
+                    'taxonomy_id' => $dictTaxonomy->id,
+                    'is_active'   => true,
+                ]
+            );
+
+            \App\Models\Article::firstOrCreate(
+                ['slug' => \Illuminate\Support\Str::slug('dict-' . $term['word'])],
+                [
+                    'title'        => $term['word'],
+                    'excerpt'      => $term['meaning'],
+                    'body'         => $term['explanation'],
+                    'category_id'  => $cat->id,
+                    'post_type_id' => $dictPostType->id,
+                    'is_breaking'  => false,
+                    'published_at' => now(),
+                    'visibility'   => 'public',
+                ]
+            );
         }
     }
 }

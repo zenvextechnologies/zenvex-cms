@@ -87,10 +87,53 @@ class EmailWritingSeeder extends Seeder
             ],
         ];
 
-        EmailWriting::truncate();
+        $ewPostType = \App\Models\PostType::firstOrCreate(['slug' => 'email-writing'], [
+            'name'        => 'ইমেইল রাইটিং',
+            'description' => 'প্রফেশনাল ইমেইল লেখার পাঠ ও কৌশল',
+            'icon'        => '✍️',
+            'is_active'   => true,
+            'sort_order'  => 8,
+        ]);
+
+        $ewTaxonomy = \App\Models\Taxonomy::firstOrCreate(['slug' => 'email-writing-category', 'post_type_id' => $ewPostType->id], [
+            'name'       => 'পাঠের ধরন',
+            'is_active'  => true,
+            'sort_order' => 1,
+        ]);
+
+        $cat = \App\Models\Category::firstOrCreate(
+            ['slug' => 'email-subject-writing'],
+            [
+                'name'        => 'সাবজেক্ট লাইন',
+                'taxonomy_id' => $ewTaxonomy->id,
+                'is_active'   => true,
+            ]
+        );
+
+        \App\Models\Article::where('post_type_id', $ewPostType->id)->delete();
 
         foreach ($lessons as $lesson) {
-            EmailWriting::create($lesson);
+            $body = $lesson['main_point'];
+            if (!empty($lesson['tip'])) {
+                $body .= "\n\n<strong>💡 টিপস:</strong> " . $lesson['tip'];
+            }
+            if (!empty($lesson['avoid_example'])) {
+                $body .= "\n\n<strong>❌ এড়িয়ে চলুন:</strong> " . $lesson['avoid_example'];
+            }
+            if (!empty($lesson['correct_example'])) {
+                $body .= "\n\n<strong>✅ সঠিক উদাহরণ:</strong> " . $lesson['correct_example'];
+            }
+
+            \App\Models\Article::create([
+                'slug'         => \Illuminate\Support\Str::slug('ew-' . substr($lesson['title'], 0, 20) . '-' . $lesson['order']),
+                'title'        => $lesson['title'],
+                'body'         => nl2br($body),
+                'category_id'  => $cat->id,
+                'post_type_id' => $ewPostType->id,
+                'is_breaking'  => false,
+                'published_at' => now(),
+                'visibility'   => 'public',
+            ]);
         }
     }
 }

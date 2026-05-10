@@ -624,7 +624,21 @@ class QuizQuestionSeeder extends Seeder
 সঠিক উত্তর: খ
 EOT;
 
-        QuizQuestion::truncate();
+        $quizPostType = \App\Models\PostType::firstOrCreate(['slug' => 'quiz-question'], [
+            'name'        => 'কুইজ প্রশ্ন',
+            'description' => 'দক্ষতা যাচাই কুইজ',
+            'icon'        => '🎯',
+            'is_active'   => true,
+            'sort_order'  => 10,
+        ]);
+
+        $quizTaxonomy = \App\Models\Taxonomy::firstOrCreate(['slug' => 'quiz-category', 'post_type_id' => $quizPostType->id], [
+            'name'       => 'কুইজ ক্যাটাগরি',
+            'is_active'  => true,
+            'sort_order' => 1,
+        ]);
+
+        \App\Models\Article::where('post_type_id', $quizPostType->id)->delete();
 
         $lines = explode("\n", $rawText);
         $currentCategory = 'General';
@@ -687,11 +701,37 @@ EOT;
                 elseif (mb_strpos($answerLine, 'ঘ') !== false) $correctIndex = 3;
                 
                 if (count($options) >= 2) {
-                    QuizQuestion::create([
-                        'question' => $questionText,
-                        'options' => $options,
-                        'correct_answer_index' => $correctIndex,
-                        'category' => trim($currentCategory)
+                    $cat = \App\Models\Category::firstOrCreate(
+                        ['slug' => \Illuminate\Support\Str::slug(trim($currentCategory))],
+                        [
+                            'name'        => trim($currentCategory),
+                            'taxonomy_id' => $quizTaxonomy->id,
+                            'is_active'   => true,
+                        ]
+                    );
+
+                    // Build a readable body for the editor just in case
+                    $bodyText = "<strong>Options:</strong><br>\n";
+                    foreach ($options as $idx => $opt) {
+                        $prefix = ['ক)', 'খ)', 'গ)', 'ঘ)'][$idx] ?? ($idx.')');
+                        $isCorrect = ($idx === $correctIndex) ? ' <strong>(Correct)</strong>' : '';
+                        $bodyText .= $prefix . ' ' . $opt . $isCorrect . "<br>\n";
+                    }
+
+                    \App\Models\Article::create([
+                        'slug' => \Illuminate\Support\Str::slug('quiz-' . substr($questionText, 0, 20) . '-' . uniqid()),
+                        'title' => $questionText,
+                        'body' => $bodyText,
+                        'body_blocks' => [
+                            'is_quiz' => true,
+                            'options' => $options,
+                            'correct_answer_index' => $correctIndex
+                        ],
+                        'category_id' => $cat->id,
+                        'post_type_id' => $quizPostType->id,
+                        'is_breaking' => false,
+                        'published_at' => now(),
+                        'visibility' => 'public',
                     ]);
                 } else {
                     \Log::info("Skipped question due to missing options: " . $questionText);

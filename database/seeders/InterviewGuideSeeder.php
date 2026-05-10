@@ -120,10 +120,47 @@ class InterviewGuideSeeder extends Seeder
             ]
         ];
 
-        InterviewGuide::truncate();
+        $interviewPostType = \App\Models\PostType::firstOrCreate(['slug' => 'interview-guide'], [
+            'name'        => 'ইন্টারভিউ গাইড',
+            'description' => 'ইন্টারভিউ প্রস্তুতি প্রশ্ন ও উত্তর',
+            'icon'        => '💼',
+            'is_active'   => true,
+            'sort_order'  => 8,
+        ]);
+
+        $interviewTaxonomy = \App\Models\Taxonomy::firstOrCreate(['slug' => 'interview-category', 'post_type_id' => $interviewPostType->id], [
+            'name'       => 'ইন্টারভিউ টপিক',
+            'is_active'  => true,
+            'sort_order' => 1,
+        ]);
+
+        $cat = \App\Models\Category::firstOrCreate(
+            ['slug' => 'interview-prep'],
+            [
+                'name'        => 'ইন্টারভিউ প্রস্তুতি',
+                'taxonomy_id' => $interviewTaxonomy->id,
+                'is_active'   => true,
+            ]
+        );
+
+        \App\Models\Article::where('post_type_id', $interviewPostType->id)->delete();
 
         foreach ($guides as $guide) {
-            InterviewGuide::create($guide);
+            $body = $guide['content'];
+            if ($guide['tips']) {
+                $body .= "\n\n<strong>টিপস:</strong> " . $guide['tips'];
+            }
+
+            \App\Models\Article::create([
+                'slug'         => \Illuminate\Support\Str::slug('interview-' . substr($guide['title'], 0, 20) . '-' . uniqid()),
+                'title'        => $guide['title'],
+                'body'         => $body,
+                'category_id'  => $cat->id,
+                'post_type_id' => $interviewPostType->id,
+                'is_breaking'  => false,
+                'published_at' => now(),
+                'visibility'   => 'public',
+            ]);
         }
     }
 }
