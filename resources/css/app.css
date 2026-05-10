@@ -98,6 +98,9 @@
     --color-brand-on-error: var(--dokkhota-on-error);
     --color-brand-error-container: var(--dokkhota-error-container);
     --color-brand-on-error-container: var(--dokkhota-on-error-container);
+
+    --color-brand-outline: #757778;
+    --color-brand-outline-variant: #abadae;
 }
 
 /* ─ S Builder responsive class safelist ──────────────── */

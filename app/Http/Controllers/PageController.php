@@ -85,4 +85,19 @@ class PageController extends Controller
     {
         return Inertia::render('DokkhotaApp/Tools');
     }
+
+    public function userProfile()
+    {
+        return Inertia::render('DokkhotaApp/Profile');
+    }
+
+    public function jobs()
+    {
+        return Inertia::render('DokkhotaApp/Jobs');
+    }
+
+    public function quizQuestion($id)
+    {
+        return Inertia::render('DokkhotaApp/QuizQuestion', ['id' => $id]);
+    }
 }

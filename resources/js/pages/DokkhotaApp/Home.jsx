@@ -91,7 +91,7 @@ const Home = () => {
 
                     {/* Skill 2 */}
                     <div 
-                        onClick={() => router.visit('/quizzes')}
+                        onClick={() => router.visit('/jobs')}
                         className="bg-brand-surface-container-low rounded-lg p-5 relative overflow-hidden group cursor-pointer hover:bg-brand-surface-variant transition-colors duration-200"
                     >
                         <div className="absolute -right-4 -bottom-4 w-20 h-20 bg-brand-primary-container opacity-50 rounded-full" />

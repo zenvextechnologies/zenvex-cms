@@ -19,7 +19,7 @@ const Quizzes = () => {
                 console.error("Failed to load quizzes", err);
                 // Fallback dummy data for visual restoration
                 setQuizzes([
-                    { id: 1, title: 'বিজনেস এটিকোয়েট', description: 'পেশাদার পরিবেশে আচরণবিধি।', category: 'ক্যারিয়ার', is_daily: true },
+                    { id: 1, title: 'ফিশিং এর মূল কথা', description: 'পেশাদার পরিবেশে আচরণবিধি।', category: 'ক্যারিয়ার', is_daily: true },
                     { id: 2, title: 'ডিজিটাল সাক্ষরতা', description: 'কম্পিউটার ও ইন্টারনেট জ্ঞান।', category: 'প্রযুক্তি', is_daily: false },
                     { id: 3, title: 'ক্যারিয়ারের মূলকথা', description: 'সফল ক্যারিয়ার গড়ার টিপস।', category: 'পেশাদার', is_daily: false },
                 ]);

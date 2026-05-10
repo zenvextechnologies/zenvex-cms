@@ -10,7 +10,7 @@ const Sidebar = () => {
         { path: '/dokkhota-home', icon: 'home', label: 'হোম' },
         { path: '/quizzes', icon: 'school', label: 'কুইজ' },
         { path: '/tools', icon: 'handyman', label: 'সরঞ্জাম' },
-        { path: '/profile', icon: 'person', label: 'প্রোফাইল' },
+        { path: '/user-profile', icon: 'person', label: 'প্রোফাইল' },
     ];
 
     return (
@@ -100,7 +100,7 @@ const BottomNav = () => {
         { path: '/dokkhota-home', icon: 'home', label: 'হোম' },
         { path: '/quizzes', icon: 'school', label: 'কুইজ' },
         { path: '/tools', icon: 'handyman', label: 'সরঞ্জাম' },
-        { path: '/profile', icon: 'person', label: 'প্রোফাইল' },
+        { path: '/user-profile', icon: 'person', label: 'প্রোফাইল' },
     ];
 
     return (

@@ -67,6 +67,9 @@ Route::get('/email-templates', [PageController::class, 'emailTemplates']);
 Route::get('/dictionary', [PageController::class, 'dictionary']);
 Route::get('/interview-guide', [PageController::class, 'interviewGuide']);
 Route::get('/tools', [PageController::class, 'tools']);
+Route::get('/user-profile', [PageController::class, 'userProfile']);
+Route::get('/jobs', [PageController::class, 'jobs']);
+Route::get('/quiz/{id}', [PageController::class, 'quizQuestion']);
 
 // ============================================
 // Authenticated User Routes

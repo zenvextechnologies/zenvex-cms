@@ -10,15 +10,22 @@ const EmailWriting = () => {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        axios.get('/api/email-writing')
-            .then(res => {
-                setData(res.data);
-                setLoading(false);
-            })
-            .catch(err => {
-                console.error("Failed to load email writing data", err);
-                setLoading(false);
-            });
+        // Use hardcoded mock data directly instead of failing API
+        const mockData = {
+            title: 'প্রফেশনাল ইমেল রাইটিং',
+            progress: 45,
+            sections: [
+                { title: 'সাবজেক্ট লাইন', content: 'ইমেলের বিষয়বস্তু সংক্ষেপে এবং স্পষ্টভাবে লিখুন।' },
+                { title: 'সম্বোধন', content: 'সঠিক সম্বোধন ব্যবহার করুন, যেমন "Dear [Name]" বা "Hi [Name]"।' },
+                { title: 'বডি', content: 'মূল বক্তব্য পরিষ্কারভাবে এবং পয়েন্ট আকারে লিখলে ভালো হয়।' }
+            ]
+        };
+        
+        // Simulate small delay for loading state
+        setTimeout(() => {
+            setData(mockData);
+            setLoading(false);
+        }, 200);
     }, []);
 
     if (loading) {

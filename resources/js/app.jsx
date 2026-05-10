@@ -5,7 +5,7 @@ import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { createRoot } from 'react-dom/client';
 
 const pages = import.meta.glob('./pages/**/*.jsx');
-// Trigger glob re-evaluation
+// Trigger glob re-evaluation for Jobs and QuizQuestion
 
 createInertiaApp({
   resolve: (name) => {
@@ -18,10 +18,6 @@ createInertiaApp({
     if (!pagePath.endsWith('.jsx')) {
       pagePath = `${pagePath}.jsx`;
     }
-
-    // DEBUG: Log all available pages to see what Vite sees
-    console.log(`[Inertia] Available pages in glob:`, Object.keys(pages));
-    console.log(`[Inertia] Attempting to resolve: ${pagePath}`);
     
     const keys = Object.keys(pages);
     let page = pages[pagePath];

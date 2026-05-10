@@ -19,9 +19,10 @@ const Tools = () => {
                 console.error("Failed to load tools", err);
                 // Fallback dummy data for visual restoration
                 setTools([
-                    { id: 2, title: 'ইমেইল টেমপ্লেট', description: 'প্রয়োজনীয় ইমেইল ফরমেট।', icon: 'mail', is_featured: true },
+                    { id: 2, title: 'সিভি মেকার', description: 'প্রফেশনাল সিভি তৈরি করুন মাত্র কয়েক মিনিটে। আমাদের স্মার্ট টেমপ্লেট দিয়ে আপনার ক্যারিয়ারের শুরুটা হোক দারুণ।', icon: 'mail', is_featured: true },
                     { id: 3, title: 'ইন্টারভিউ গাইড', description: 'সফল হওয়ার প্রস্তুতি।', icon: 'how_to_reg', is_featured: false },
                     { id: 1, title: 'ডিকশনারি', description: 'কঠিন শব্দের অর্থ।', icon: 'book', is_featured: false },
+                    { id: 4, title: 'ইমেল টেমপ্লেট', description: 'প্রফেশনাল যোগাযোগের জন্য রেডিমেড ইমেল স্যাম্পল।', icon: 'mail', is_featured: false },
                 ]);
                 setLoading(false);
             });
@@ -79,12 +80,14 @@ const Tools = () => {
                         আরও সরঞ্জাম
                     </h3>
                     
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                         {loading ? (
                             <p className="text-brand-on-surface-variant">লোড হচ্ছে...</p>
                         ) : (
                             otherTools.map((tool, idx) => {
-                                const linkTarget = tool.id === 3 ? '/interview-guide' : '/dictionary';
+                                let linkTarget = '/dictionary';
+                                if (tool.title === 'ইন্টারভিউ গাইড') linkTarget = '/interview-guide';
+                                if (tool.title === 'ইমেল টেমপ্লেট') linkTarget = '/email-templates';
                                 return (
                                     <div 
                                         key={tool.id} 
