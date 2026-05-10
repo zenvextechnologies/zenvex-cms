@@ -8,25 +8,28 @@ const EmailWriting = () => {
     const isDesktop = useIsDesktop(768);
     const [data, setData] = useState(null);
     const [loading, setLoading] = useState(true);
+    const [currentLessonIndex, setCurrentLessonIndex] = useState(0);
 
     useEffect(() => {
-        // Use hardcoded mock data directly instead of failing API
-        const mockData = {
-            title: 'প্রফেশনাল ইমেল রাইটিং',
-            progress: 45,
-            sections: [
-                { title: 'সাবজেক্ট লাইন', content: 'ইমেলের বিষয়বস্তু সংক্ষেপে এবং স্পষ্টভাবে লিখুন।' },
-                { title: 'সম্বোধন', content: 'সঠিক সম্বোধন ব্যবহার করুন, যেমন "Dear [Name]" বা "Hi [Name]"।' },
-                { title: 'বডি', content: 'মূল বক্তব্য পরিষ্কারভাবে এবং পয়েন্ট আকারে লিখলে ভালো হয়।' }
-            ]
-        };
-        
-        // Simulate small delay for loading state
-        setTimeout(() => {
-            setData(mockData);
-            setLoading(false);
-        }, 200);
+        axios.get('/api/email-writing')
+            .then(res => {
+                setData(res.data);
+                setLoading(false);
+            })
+            .catch(err => {
+                console.error("Failed to load email writing data", err);
+                setLoading(false);
+            });
     }, []);
+
+    const nextLesson = () => {
+        if (data && currentLessonIndex < data.sections.length - 1) {
+            setCurrentLessonIndex(prev => prev + 1);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+            router.visit('/tools'); // Go back to tools or finish screen when done
+        }
+    };
 
     if (loading) {
         return (
@@ -38,7 +41,7 @@ const EmailWriting = () => {
         );
     }
 
-    if (!data) {
+    if (!data || !data.sections || data.sections.length === 0) {
         return (
             <Layout>
                 <div className="flex items-center justify-center h-screen">
@@ -47,6 +50,10 @@ const EmailWriting = () => {
             </Layout>
         );
     }
+
+    const currentLesson = data.sections[currentLessonIndex];
+    // Calculate progress based on current index
+    const dynamicProgress = Math.round(((currentLessonIndex + 1) / data.sections.length) * 100);
 
     return (
         <Layout>
@@ -72,12 +79,12 @@ const EmailWriting = () => {
                     <div className="px-2">
                         <div className="flex justify-between items-center mb-2">
                             <span className="text-[10px] font-black uppercase tracking-widest text-zinc-400">অগ্রগতি</span>
-                            <span className="text-[10px] font-black text-[#C6FF00]">{data.progress}%</span>
+                            <span className="text-[10px] font-black text-[#C6FF00]">{dynamicProgress}%</span>
                         </div>
                         <div className="h-3 w-full bg-zinc-100 rounded-full overflow-hidden">
                             <div 
                                 className="h-full bg-gradient-to-r from-[#C6FF00] to-[#4C6400] transition-all duration-1000"
-                                style={{ width: `${data.progress}%` }}
+                                style={{ width: `${dynamicProgress}%` }}
                             />
                         </div>
                     </div>
@@ -95,10 +102,10 @@ const EmailWriting = () => {
                             </div>
                             <div className="w-full md:w-1/2 space-y-2">
                                 <div className="inline-block px-3 py-1 bg-brand-secondary-container text-brand-on-secondary-container text-[10px] font-black uppercase tracking-wider rounded-full">
-                                    মডিউল ৩
+                                    মডিউল {currentLessonIndex + 1}
                                 </div>
                                 <h2 className="text-3xl font-black leading-tight tracking-tight text-zinc-900 font-heading">
-                                    {data.sections[0].title}
+                                    {currentLesson.title}
                                 </h2>
                             </div>
                         </div>
@@ -107,7 +114,7 @@ const EmailWriting = () => {
                     {/* Content Section */}
                     <div className="space-y-6 px-2">
                         <p className="text-base leading-relaxed text-zinc-600 font-medium">
-                            {data.sections[0].content}
+                            {currentLesson.main_point}
                         </p>
                         
                         {/* Tip Card */}
@@ -120,7 +127,7 @@ const EmailWriting = () => {
                                 <div>
                                     <h3 className="text-lg font-black text-zinc-900 mb-1 font-heading">টিপ</h3>
                                     <p className="text-sm font-medium text-zinc-500 leading-relaxed">
-                                        সাবজেক্ট লাইন সংক্ষিপ্ত এবং স্পষ্ট রাখুন। মূল বিষয়টি ৫-৭ শব্দের মধ্যে তুলে ধরার চেষ্টা করুন।
+                                        {currentLesson.tip}
                                     </p>
                                 </div>
                             </div>
@@ -137,7 +144,7 @@ const EmailWriting = () => {
                                         <span className="text-[10px] font-black uppercase tracking-widest">এড়িয়ে চলুন</span>
                                     </div>
                                     <p className="text-sm text-zinc-800 bg-white p-3 rounded-md border border-zinc-100 shadow-sm">
-                                        "হ্যালো, আমার একটা প্রশ্ন ছিল আগামী সপ্তাহের মিটিং নিয়ে"
+                                        "{currentLesson.avoid_example}"
                                     </p>
                                 </div>
 
@@ -146,10 +153,10 @@ const EmailWriting = () => {
                                     <div className="absolute -top-3 -right-3 w-16 h-16 bg-[#C6FF00] opacity-10 rounded-full blur-xl z-0" />
                                     <div className="flex items-center gap-2 text-[#C6FF00] z-10">
                                         <span className="material-symbols-outlined text-sm">check_circle</span>
-                                        <span className="text-[10px] font-black uppercase tracking-widest">সেরা অভ্যাস</span>
+                                        <span className="text-[10px] font-black uppercase tracking-widest">সঠিক নিয়ম</span>
                                     </div>
                                     <p className="text-sm font-black text-zinc-900 bg-white p-3 rounded-md border border-brand-primary-container/20 shadow-sm z-10">
-                                        "প্রশ্ন: মার্কেটিং মিটিং (১৫ মে)"
+                                        "{currentLesson.correct_example}"
                                     </p>
                                 </div>
                             </div>
@@ -157,10 +164,15 @@ const EmailWriting = () => {
                     </div>
 
                     {/* Footer Action */}
-                    <div className="pt-8 pb-12">
-                        <button className="w-full bg-[#C6FF00] text-black font-black text-lg py-5 rounded-full shadow-[0_10px_30px_rgba(198,255,0,0.3)] hover:bg-[#4C6400] hover:text-[#C6FF00] hover:shadow-[0_15px_40px_rgba(198,255,0,0.5)] hover:-translate-y-1 transition-all flex items-center justify-center gap-2">
-                            পরবর্তী পাঠ
-                            <span className="material-symbols-outlined">arrow_forward</span>
+                    <div className="pt-8 pb-12 px-2">
+                        <button 
+                            onClick={nextLesson}
+                            className="w-full bg-[#C6FF00] text-black font-black text-lg py-5 rounded-full shadow-[0_10px_30px_rgba(198,255,0,0.3)] hover:bg-[#4C6400] hover:text-[#C6FF00] hover:shadow-[0_15px_40px_rgba(198,255,0,0.5)] hover:-translate-y-1 transition-all flex items-center justify-center gap-2"
+                        >
+                            {currentLessonIndex < data.sections.length - 1 ? 'পরবর্তী পাঠ' : 'শেষ করুন'}
+                            <span className="material-symbols-outlined">
+                                {currentLessonIndex < data.sections.length - 1 ? 'arrow_forward' : 'done_all'}
+                            </span>
                         </button>
                     </div>
                 </main>

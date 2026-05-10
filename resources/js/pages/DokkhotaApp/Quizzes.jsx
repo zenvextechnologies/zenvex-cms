@@ -6,29 +6,28 @@ import useIsDesktop from '../../hooks/useIsDesktop';
 
 const Quizzes = () => {
     const isDesktop = useIsDesktop(768);
-    const [quizzes, setQuizzes] = useState([]);
+    const [categories, setCategories] = useState([]);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        axios.get('/api/quizzes')
+        axios.get('/api/quizzes/categories')
             .then(res => {
-                setQuizzes(res.data);
+                setCategories(res.data.categories || []);
                 setLoading(false);
             })
             .catch(err => {
-                console.error("Failed to load quizzes", err);
-                // Fallback dummy data for visual restoration
-                setQuizzes([
-                    { id: 1, title: 'ফিশিং এর মূল কথা', description: 'পেশাদার পরিবেশে আচরণবিধি।', category: 'ক্যারিয়ার', is_daily: true },
-                    { id: 2, title: 'ডিজিটাল সাক্ষরতা', description: 'কম্পিউটার ও ইন্টারনেট জ্ঞান।', category: 'প্রযুক্তি', is_daily: false },
-                    { id: 3, title: 'ক্যারিয়ারের মূলকথা', description: 'সফল ক্যারিয়ার গড়ার টিপস।', category: 'পেশাদার', is_daily: false },
-                ]);
+                console.error("Failed to load quizzes categories", err);
+                // Fallback dummy data
+                setCategories(['সিভি (CV), রেজ্যুমে এবং ইন্টারভিউ প্রস্তুতি']);
                 setLoading(false);
             });
     }, []);
 
-    const dailyQuiz = quizzes.find(q => q.is_daily);
-    const otherQuizzes = quizzes.filter(q => !q.is_daily);
+    const dailyQuiz = {
+        id: 'daily',
+        title: 'প্রতিদিনের মিক্স চ্যালেঞ্জ',
+        description: 'বিভিন্ন বিষয় থেকে ১৫টি র‍্যান্ডম প্রশ্ন।',
+    };
 
     return (
         <Layout>
@@ -100,24 +99,23 @@ const Quizzes = () => {
                     <h2 className="text-2xl font-bold text-brand-on-surface border-b-2 border-brand-primary-container pb-2 inline-block font-heading">
                         বিভাগসমূহ
                     </h2>
-                    {loading ? null : otherQuizzes.map((quiz, idx) => (
+                    {loading ? null : categories.map((cat, idx) => (
                         <div 
-                            key={quiz.id} 
-                            onClick={() => router.visit(`/quiz/${quiz.id}`)}
-                            className="bg-brand-surface-container-low rounded-lg p-5 flex items-center justify-between group hover:bg-brand-surface-container transition-colors cursor-pointer mt-4"
+                            key={idx}
+                            onClick={() => router.visit(`/quiz/${encodeURIComponent(cat)}`)}
+                            className="bg-brand-surface-container-low rounded-xl p-4 flex items-center justify-between cursor-pointer hover:bg-brand-surface-container transition-colors group border border-brand-surface-container-high hover:border-brand-primary-container/30 shadow-sm"
                         >
                             <div className="flex items-center gap-4">
-                                <div className={`w-14 h-14 ${idx % 2 === 0 ? "bg-brand-secondary-container" : "bg-brand-tertiary-container"} rounded-lg flex items-center justify-center drop-shadow-[4px_4px_0px_rgba(44,47,48,1)] transition-transform shrink-0 ${idx % 2 === 0 ? "group-hover:rotate-3" : "group-hover:-rotate-3"}`}>
-                                    <span className={`material-symbols-outlined text-3xl ${idx % 2 === 0 ? "text-brand-on-secondary-container" : "text-brand-tertiary"}`}>
-                                        {idx % 2 === 0 ? "devices" : "work"}
-                                    </span>
+                                <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center shadow-sm text-brand-primary group-hover:bg-brand-primary group-hover:text-white transition-colors">
+                                    <span className="material-symbols-outlined fill-icon">category</span>
                                 </div>
                                 <div>
-                                    <h4 className="font-bold text-lg text-brand-on-surface font-heading">{quiz.title}</h4>
-                                    <p className="text-sm text-brand-on-surface-variant">{quiz.category}</p>
+                                    <h3 className="font-bold text-brand-on-surface font-heading">{cat}</h3>
                                 </div>
                             </div>
-                            <span className="material-symbols-outlined text-brand-on-surface-variant group-hover:text-brand-primary transition-colors">chevron_right</span>
+                            <span className="material-symbols-outlined text-brand-on-surface-variant group-hover:text-brand-primary transition-colors">
+                                chevron_right
+                            </span>
                         </div>
                     ))}
                 </section>

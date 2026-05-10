@@ -2,39 +2,42 @@ import React, { useState, useEffect } from 'react';
 import { router } from '@inertiajs/react';
 import Layout from './Layout';
 
-const QuizQuestion = () => {
-    // We can't use useParams() from react-router-dom, we use Inertia's usePage if needed,
-    // but since this is embedded, we'll just mock the ID for now.
-    const id = 1; 
-    
+const QuizQuestion = ({ id }) => {
+    const [questions, setQuestions] = useState([]);
+    const [currentIndex, setCurrentIndex] = useState(0);
     const [selectedAnswer, setSelectedAnswer] = useState(null);
-    const [quizData, setQuizData] = useState(null);
+    const [showResult, setShowResult] = useState(false);
     const [loading, setLoading] = useState(true);
+    const [score, setScore] = useState(0);
 
     useEffect(() => {
-        // Use hardcoded mock data since API is not available
-        const mockQuizData = {
-            id: id,
-            title: 'ফিশিং এর মূল কথা',
-            question: {
-                text: 'সম্ভাব্য নিয়োগকর্তাকে ইমেল শুরু করার জন্য নিচের কোনটি সবচেয়ে পেশাদার উপায়?',
-                options: [
-                    { id: 'A', text: 'হে সেখানে,' },
-                    { id: 'B', text: 'প্রিয় হায়ারিং ম্যানেজার,' },
-                    { id: 'C', text: 'যিনি এটি দেখছেন,' },
-                    { id: 'D', text: 'কি খবর,' },
-                ],
-                correct_option: 'B'
-            }
-        };
-
-        setTimeout(() => {
-            setQuizData(mockQuizData);
-            setLoading(false);
-        }, 300);
+        const type = id === 'daily' ? 'type=daily' : `category=${encodeURIComponent(id)}`;
+        axios.get(`/api/quizzes/questions?${type}`)
+            .then(res => {
+                setQuestions(res.data.questions || []);
+                setLoading(false);
+            })
+            .catch(err => {
+                console.error("Failed to load questions", err);
+                setLoading(false);
+            });
     }, [id]);
 
-    const isSelected = (optionId) => selectedAnswer === optionId;
+    const handleNext = () => {
+        if (!showResult) {
+            // Confirming answer
+            setShowResult(true);
+            const currentQ = questions[currentIndex];
+            if (currentQ.options.findIndex(o => o === selectedAnswer) === currentQ.correct_answer_index) {
+                setScore(s => s + 1);
+            }
+        } else {
+            // Moving to next question
+            setShowResult(false);
+            setSelectedAnswer(null);
+            setCurrentIndex(i => i + 1);
+        }
+    };
 
     if (loading) {
         return (
@@ -46,15 +49,40 @@ const QuizQuestion = () => {
         );
     }
 
-    if (!quizData) {
+    if (questions.length === 0) {
         return (
             <Layout topBar={null}>
                 <div className="flex items-center justify-center h-screen">
-                    <p className="text-zinc-500">Quiz not found.</p>
+                    <p className="text-zinc-500">কোনো প্রশ্ন পাওয়া যায়নি।</p>
                 </div>
             </Layout>
         );
     }
+
+    if (currentIndex >= questions.length) {
+        return (
+            <Layout topBar={null}>
+                <div className="flex flex-col items-center justify-center h-screen px-4 text-center">
+                    <div className="w-24 h-24 bg-brand-primary-container rounded-full flex items-center justify-center mb-6">
+                        <span className="material-symbols-outlined text-5xl text-[#C6FF00]">emoji_events</span>
+                    </div>
+                    <h2 className="text-3xl font-black text-zinc-900 mb-2 font-heading">কুইজ সম্পন্ন!</h2>
+                    <p className="text-lg text-zinc-600 font-medium mb-8">
+                        আপনি {questions.length} টির মধ্যে {score} টি সঠিক উত্তর দিয়েছেন।
+                    </p>
+                    <button 
+                        onClick={() => router.visit('/quizzes')}
+                        className="bg-zinc-900 text-white font-black py-4 px-8 rounded-xl shadow-lg hover:bg-zinc-800 transition-colors"
+                    >
+                        ফিরে যান
+                    </button>
+                </div>
+            </Layout>
+        );
+    }
+
+    const currentQuestion = questions[currentIndex];
+    const isSelected = (option) => selectedAnswer === option;
 
     return (
         <Layout topBar={null}>
@@ -87,11 +115,14 @@ const QuizQuestion = () => {
                     {/* Progress Section */}
                     <div className="flex flex-col gap-2 w-full px-2">
                         <div className="flex justify-between items-end">
-                            <h2 className="font-heading font-extrabold text-3xl text-brand-on-surface">প্রশ্ন ৪</h2>
-                            <span className="font-body font-bold text-brand-on-surface-variant text-sm">4 / 10</span>
+                            <h2 className="font-heading font-extrabold text-3xl text-brand-on-surface">প্রশ্ন {currentIndex + 1}</h2>
+                            <span className="font-body font-bold text-brand-on-surface-variant text-sm">{currentIndex + 1} / {questions.length}</span>
                         </div>
                         <div className="w-full h-3 bg-brand-surface-container-highest rounded-full overflow-hidden mt-1">
-                            <div className="h-full bg-brand-primary-container w-[40%] rounded-full shadow-[0_0_10px_#C5FE00]" />
+                            <div 
+                                className="h-full bg-brand-primary-container rounded-full shadow-[0_0_10px_#C5FE00] transition-all duration-500" 
+                                style={{ width: `${((currentIndex + 1) / questions.length) * 100}%` }}
+                            />
                         </div>
                     </div>
                 </div>
@@ -104,59 +135,100 @@ const QuizQuestion = () => {
                             "
                         </span>
                         <h1 className="font-heading text-3xl md:text-4xl font-extrabold leading-tight text-brand-on-surface">
-                            {quizData.question.text}
+                            {currentQuestion.question}
                         </h1>
                     </div>
 
                     {/* Options Form */}
                     <div className="flex flex-col gap-4 w-full mb-12">
-                        {quizData.question.options.map((option) => (
-                            <label 
-                                key={option.id}
-                                onClick={() => setSelectedAnswer(option.id)}
-                                className={`
-                                    group relative flex items-center p-6 cursor-pointer rounded-lg transition-all duration-300
-                                    ${isSelected(option.id) 
-                                        ? 'bg-brand-primary-container scale-[1.02] shadow-[0_15px_40px_rgba(197,254,0,0.25)]' 
-                                        : 'bg-brand-surface-container-lowest scale-100 shadow-[0_8px_30px_rgba(0,0,0,0.03)] hover:bg-brand-surface-container-low hover:shadow-[0_10px_40px_rgba(0,0,0,0.06)]'
-                                    }
-                                `}
-                            >
-                                {isSelected(option.id) && (
-                                    <div className="absolute inset-0 rounded-lg outline outline-2 outline-brand-primary-container outline-offset-2 opacity-50" />
-                                )}
-                                <div className={`
-                                    w-8 h-8 rounded-full flex items-center justify-center mr-5 font-heading transition-colors duration-300
-                                    ${isSelected(option.id)
-                                        ? 'bg-brand-surface-container-lowest font-black text-brand-primary-dim shadow-sm'
-                                        : 'bg-brand-surface-container-high font-bold text-brand-on-surface-variant group-hover:bg-brand-primary-container group-hover:text-brand-on-primary-container'
-                                    }
-                                `}>
-                                    {option.id}
-                                </div>
-                                <span className={`
-                                    font-body text-lg
-                                    ${isSelected(option.id) ? 'font-extrabold text-brand-on-primary-container' : 'font-semibold text-brand-on-surface'}
-                                `}>
-                                    {option.text}
-                                </span>
-                                {isSelected(option.id) && (
-                                    <span className="material-symbols-outlined fill-icon ml-auto text-brand-primary-dim">
-                                        check_circle
+                        {currentQuestion.options.map((option, idx) => {
+                            const isCorrect = idx === currentQuestion.correct_answer_index;
+                            const isChosen = isSelected(option);
+                            
+                            let optionClass = '';
+                            if (!showResult) {
+                                optionClass = isChosen 
+                                    ? 'bg-brand-primary-container scale-[1.02] shadow-[0_15px_40px_rgba(197,254,0,0.25)]'
+                                    : 'bg-brand-surface-container-lowest scale-100 shadow-[0_8px_30px_rgba(0,0,0,0.03)] hover:bg-brand-surface-container-low hover:shadow-[0_10px_40px_rgba(0,0,0,0.06)] cursor-pointer';
+                            } else {
+                                if (isCorrect) {
+                                    optionClass = 'bg-green-100 border-2 border-green-500 scale-[1.02]';
+                                } else if (isChosen && !isCorrect) {
+                                    optionClass = 'bg-red-100 border-2 border-red-500 opacity-80';
+                                } else {
+                                    optionClass = 'bg-brand-surface-container-lowest opacity-50';
+                                }
+                            }
+
+                            return (
+                                <label 
+                                    key={idx}
+                                    onClick={() => !showResult && setSelectedAnswer(option)}
+                                    className={`
+                                        group relative flex items-center p-6 rounded-lg transition-all duration-300
+                                        ${optionClass}
+                                    `}
+                                >
+                                    {isChosen && !showResult && (
+                                        <div className="absolute inset-0 rounded-lg outline outline-2 outline-brand-primary-container outline-offset-2 opacity-50" />
+                                    )}
+                                    <div className={`
+                                        w-8 h-8 rounded-full flex items-center justify-center mr-5 font-heading transition-colors duration-300
+                                        ${isChosen && !showResult
+                                            ? 'bg-brand-surface-container-lowest font-black text-brand-primary-dim shadow-sm'
+                                            : showResult && isCorrect 
+                                                ? 'bg-green-500 text-white'
+                                                : showResult && isChosen && !isCorrect
+                                                    ? 'bg-red-500 text-white'
+                                                    : 'bg-brand-surface-container-high font-bold text-brand-on-surface-variant group-hover:bg-brand-primary-container group-hover:text-brand-on-primary-container'
+                                        }
+                                    `}>
+                                        {String.fromCharCode(65 + idx)}
+                                    </div>
+                                    <span className={`
+                                        font-body text-lg
+                                        ${isChosen && !showResult ? 'font-extrabold text-brand-on-primary-container' : 'font-semibold text-brand-on-surface'}
+                                        ${showResult && isCorrect ? 'text-green-800' : ''}
+                                        ${showResult && isChosen && !isCorrect ? 'text-red-800' : ''}
+                                    `}>
+                                        {option}
                                     </span>
-                                )}
-                            </label>
-                        ))}
+                                    {isChosen && !showResult && (
+                                        <span className="material-symbols-outlined fill-icon ml-auto text-brand-primary-dim">
+                                            check_circle
+                                        </span>
+                                    )}
+                                    {showResult && isCorrect && (
+                                        <span className="material-symbols-outlined fill-icon ml-auto text-green-500">
+                                            check_circle
+                                        </span>
+                                    )}
+                                    {showResult && isChosen && !isCorrect && (
+                                        <span className="material-symbols-outlined fill-icon ml-auto text-red-500">
+                                            cancel
+                                        </span>
+                                    )}
+                                </label>
+                            );
+                        })}
                     </div>
                 </div>
 
                 {/* Bottom Fixed Action Bar */}
                 <footer className="mt-auto pt-4 pb-6 w-full relative z-20 px-2">
                     <button 
-                        onClick={() => router.visit('/quizzes')}
-                        className="w-full py-7 px-8 rounded-xl bg-gradient-to-r from-brand-primary-container to-[#B9EF00] text-brand-on-primary-container font-heading font-extrabold text-xl tracking-tight shadow-[0_10px_30px_rgba(197,254,0,0.3)] hover:scale-[0.98] transition-transform duration-200"
+                        onClick={handleNext}
+                        disabled={!selectedAnswer && !showResult}
+                        className={`w-full py-7 px-8 rounded-xl font-heading font-extrabold text-xl tracking-tight transition-transform duration-200
+                            ${!selectedAnswer && !showResult 
+                                ? 'bg-brand-surface-container-high text-brand-on-surface-variant cursor-not-allowed opacity-50' 
+                                : showResult 
+                                    ? 'bg-brand-secondary text-brand-on-secondary shadow-lg hover:scale-[0.98]'
+                                    : 'bg-gradient-to-r from-brand-primary-container to-[#B9EF00] text-brand-on-primary-container shadow-[0_10px_30px_rgba(197,254,0,0.3)] hover:scale-[0.98]'
+                            }
+                        `}
                     >
-                        উত্তর যাচাই করুন
+                        {showResult ? 'পরবর্তী প্রশ্ন' : 'উত্তর যাচাই করুন'}
                     </button>
                 </footer>
             </div>

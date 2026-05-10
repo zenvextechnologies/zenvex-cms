@@ -11,35 +11,29 @@ const EmailTemplates = () => {
     const [activeCategory, setActiveCategory] = useState('সব');
 
     useEffect(() => {
-        // Use hardcoded mock data instead of failing API
-        const mockTemplates = [
-            {
-                id: 1,
-                title: 'চাকরির আবেদন',
-                description: 'যেকোনো কোম্পানিতে সিভি পাঠানোর আদর্শ ইমেল।',
-                category: 'চাকরি',
-                content: "Subject: Application for [Job Title] - [Your Name]\n\nDear Hiring Manager,\n\nI am writing to express my interest in the [Job Title] position at [Company Name]."
-            },
-            {
-                id: 2,
-                title: 'ফলো-আপ ইমেল',
-                description: 'ইন্টারভিউর পর ফলো-আপ করার জন্য।',
-                category: 'ইন্টারভিউ',
-                content: "Subject: Thank You - [Your Name] Interview\n\nDear [Interviewer Name],\n\nThank you for taking the time to speak with me today."
-            },
-            {
-                id: 3,
-                title: 'সিক লিভ রিকোয়েস্ট',
-                description: 'অসুস্থতার জন্য ছুটির আবেদন।',
-                category: 'অফিস',
-                content: "Subject: Sick Leave Request - [Your Name]\n\nDear [Manager Name],\n\nI am writing to inform you that I will not be able to come to work today."
-            }
-        ];
-
-        setTimeout(() => {
-            setTemplates(mockTemplates);
-            setLoading(false);
-        }, 300);
+        axios.get('/api/email-templates')
+            .then(res => {
+                // Parse categories from title (e.g. "1. Job Search: Title")
+                const fetchedTemplates = res.data.templates.map(t => {
+                    let cat = 'General';
+                    const parts = t.title.split(':');
+                    if (parts.length > 1) {
+                        const preColon = parts[0].split('.');
+                        if (preColon.length > 1) {
+                            cat = preColon[1].trim();
+                        } else {
+                            cat = preColon[0].trim();
+                        }
+                    }
+                    return { ...t, category: cat };
+                });
+                setTemplates(fetchedTemplates);
+                setLoading(false);
+            })
+            .catch(err => {
+                console.error("Failed to load email templates", err);
+                setLoading(false);
+            });
     }, []);
 
     const categories = ['সব', ...new Set(templates.map(t => t.category))];
@@ -110,9 +104,15 @@ const EmailTemplates = () => {
                     {/* Template Grid */}
                     <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {loading ? (
-                            <p className="text-zinc-500">লোড হচ্ছে...</p>
+                            <div className="flex items-center justify-center w-full py-10">
+                                <div className="animate-spin rounded-full h-12 w-12 border-t-4 border-[#C6FF00]"></div>
+                            </div>
                         ) : (
-                            filteredTemplates.map((template, idx) => (
+                            filteredTemplates.map((template, idx) => {
+                                const fullContent = `Subject: ${template.subject}\n\n${template.body}`;
+                                const displayTitle = template.title.split(':').length > 1 ? template.title.split(':')[1].trim() : template.title;
+                                
+                                return (
                                 <article 
                                     key={template.id} 
                                     className="flex flex-col bg-white rounded-xl p-6 relative overflow-hidden group hover:shadow-md transition-shadow border border-zinc-100"
@@ -120,7 +120,7 @@ const EmailTemplates = () => {
                                     <div className={`absolute top-0 right-0 w-24 h-24 ${idx % 2 === 0 ? "bg-[#C6FF00]/10" : "bg-zinc-100"} rounded-bl-full z-0`} />
                                     <div className="relative z-10 flex-1">
                                         <div className="flex items-start justify-between mb-4">
-                                            <h3 className="text-xl font-black text-zinc-900 pr-4 font-heading">{template.title}</h3>
+                                            <h3 className="text-xl font-black text-zinc-900 pr-4 font-heading">{displayTitle}</h3>
                                             <div className={`w-10 h-10 flex items-center justify-center rounded-full ${idx % 2 === 0 ? "bg-[#C6FF00]/10 text-[#C6FF00]" : "bg-zinc-100 text-zinc-400"}`}>
                                                 <span className="material-symbols-outlined">mail</span>
                                             </div>
@@ -131,20 +131,21 @@ const EmailTemplates = () => {
                                     </div>
                                     <div className="relative z-10 flex gap-3 mt-auto pt-4 border-t border-zinc-100">
                                         <button 
-                                            onClick={() => handleCopy(template.content)}
+                                            onClick={() => handleCopy(fullContent)}
                                             className="flex-1 flex items-center justify-center gap-2 bg-brand-secondary-container text-brand-on-secondary-container font-black text-sm py-2.5 px-4 rounded-full hover:bg-zinc-200 transition-colors"
                                         >
                                             <span className="material-symbols-outlined text-sm">content_copy</span>
                                             কপি করুন
                                         </button>
-                                        <button 
-                                            className="flex-1 bg-gradient-to-r from-[#C6FF00] to-[#4C6400] text-black font-black text-sm py-2.5 px-4 rounded-full shadow-sm hover:shadow-md transition-all"
+                                        <a href={`mailto:?subject=${encodeURIComponent(template.subject)}&body=${encodeURIComponent(template.body)}`}
+                                            className="flex-1 flex items-center justify-center bg-gradient-to-r from-[#C6FF00] to-[#4C6400] text-black font-black text-sm py-2.5 px-4 rounded-full shadow-sm hover:shadow-md transition-all"
                                         >
                                             ব্যবহার করুন
-                                        </button>
+                                        </a>
                                     </div>
                                 </article>
-                            ))
+                                );
+                            })
                         )}
                     </section>
                 </main>

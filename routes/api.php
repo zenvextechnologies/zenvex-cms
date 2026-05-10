@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\EmailWritingController;
 use App\Http\Controllers\Webhooks\SmsWebhookController;
 use App\Http\Controllers\Webhooks\SmsReportWebhookController;
 use App\Http\Controllers\Webhooks\SubscriptionNotifyWebhookController;
@@ -15,3 +16,10 @@ Route::post('/webhooks/subscription/notify', SubscriptionNotifyWebhookController
 
 // Public loop-preview endpoint — used by the page renderer to fetch live post/category data
 Route::get('/loop-preview', [\App\Http\Controllers\Api\LoopPreviewController::class, 'index'])->name('loop-preview');
+
+Route::get('/email-writing', [EmailWritingController::class, 'index']);
+Route::get('/email-templates', [\App\Http\Controllers\Api\EmailTemplateController::class, 'index']);
+Route::get('/interview-guide', [\App\Http\Controllers\Api\InterviewGuideController::class, 'index']);
+Route::get('/dictionary', [\App\Http\Controllers\Api\DictionaryController::class, 'index']);
+Route::get('/quizzes/categories', [\App\Http\Controllers\Api\QuizController::class, 'categories']);
+Route::get('/quizzes/questions', [\App\Http\Controllers\Api\QuizController::class, 'questions']);

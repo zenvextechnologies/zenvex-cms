@@ -33,6 +33,8 @@ class DatabaseSeeder extends Seeder
             'is_admin' => true,
         ]);
 
+        $this->call(RoleSeeder::class);
+
         // $this->call(ArticleSeeder::class);
 
         // Rich demo content for the front page.
@@ -40,5 +42,10 @@ class DatabaseSeeder extends Seeder
         $this->call(BdAppsSettingsSeeder::class);
         $this->call(HajjSeeder::class);
         $this->call(IslamicContentSeeder::class);
+        $this->call(EmailWritingSeeder::class);
+        $this->call(EmailTemplateSeeder::class);
+        $this->call(InterviewGuideSeeder::class);
+        $this->call(DictionarySeeder::class);
+        $this->call(QuizQuestionSeeder::class);
     }
 }

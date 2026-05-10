@@ -9,37 +9,22 @@ const Dictionary = () => {
     const [terms, setTerms] = useState([]);
     const [loading, setLoading] = useState(true);
 
-    useEffect(() => {
-        // Use hardcoded mock data instead of failing API
-        const mockTerms = [
-            {
-                id: 1,
-                term: 'Agile Methodology',
-                bengali: 'এজাইল মেথডলজি',
-                definition: 'সফটওয়্যার ডেভেলপমেন্টের একটি পদ্ধতি যা ধাপে ধাপে এবং দ্রুত কাজে বিশ্বাসী। এর মূল লক্ষ্য হলো দ্রুত ফিডব্যাকের মাধ্যমে ক্রমাগত উন্নতি করা।',
-                category: 'প্রজেক্ট ম্যানেজমেন্ট'
-            },
-            {
-                id: 2,
-                term: 'B2B',
-                bengali: 'বিজনেস টু বিজনেস',
-                definition: 'যখন একটি ব্যবসা সরাসরি অন্য একটি ব্যবসার কাছে পণ্য বা সেবা বিক্রি করে। উদাহরণস্বরূপ: পাইকারি বিক্রেতারা খুচরা বিক্রেতাদের কাছে পণ্য বিক্রি করে।',
-                category: 'মার্কেটিং ও সেলস'
-            },
-            {
-                id: 3,
-                term: 'Onboarding',
-                bengali: 'অনবোর্ডিং',
-                definition: 'নতুন কর্মীদের কোম্পানিতে যুক্ত করার প্রক্রিয়া। এতে তাদের কোম্পানির নিয়মকানুন, কাজের ধরন এবং সংস্কৃতির সাথে পরিচিত করানো হয়।',
-                category: 'হিউম্যান রিসোর্স'
-            },
-        ];
+    const [activeCategory, setActiveCategory] = useState('সবগুলো');
 
-        setTimeout(() => {
-            setTerms(mockTerms);
-            setLoading(false);
-        }, 300);
+    useEffect(() => {
+        axios.get('/api/dictionary')
+            .then(res => {
+                setTerms(res.data.terms);
+                setLoading(false);
+            })
+            .catch(err => {
+                console.error("Failed to load dictionary data", err);
+                setLoading(false);
+            });
     }, []);
+
+    const categories = ['সবগুলো', ...new Set(terms.map(t => t.category).filter(Boolean))];
+    const filteredTerms = activeCategory === 'সবগুলো' ? terms : terms.filter(t => t.category === activeCategory);
 
     return (
         <Layout>
@@ -86,48 +71,61 @@ const Dictionary = () => {
                     <section className="space-y-4">
                         <h3 className="text-xl font-black text-zinc-900 font-heading">ক্যাটাগরি</h3>
                         <div className="flex flex-wrap gap-3">
-                            <button className="bg-brand-secondary-container text-brand-on-secondary-container rounded-full px-6 py-3 font-black text-sm hover:scale-105 transition-transform shadow-sm">সবগুলো</button>
-                            <button className="bg-white text-zinc-800 rounded-full px-6 py-3 font-black text-sm border border-zinc-100 hover:bg-zinc-100 transition-colors shadow-sm">ব্যবসায়িক</button>
-                            <button className="bg-white text-zinc-800 rounded-full px-6 py-3 font-black text-sm border border-zinc-100 hover:bg-zinc-100 transition-colors shadow-sm">প্রযুক্তি</button>
-                            <button className="bg-white text-zinc-800 rounded-full px-6 py-3 font-black text-sm border border-zinc-100 hover:bg-zinc-100 transition-colors shadow-sm">ফ্রিল্যান্সিং</button>
-                            <button className="bg-white text-zinc-800 rounded-full px-6 py-3 font-black text-sm border border-zinc-100 hover:bg-zinc-100 transition-colors shadow-sm">ডিজাইন</button>
+                            {categories.map((cat, idx) => (
+                                <button 
+                                    key={idx}
+                                    onClick={() => setActiveCategory(cat)}
+                                    className={`rounded-full px-6 py-3 font-black text-sm transition-transform shadow-sm ${
+                                        activeCategory === cat 
+                                        ? 'bg-brand-secondary-container text-brand-on-secondary-container hover:scale-105' 
+                                        : 'bg-white text-zinc-800 border border-zinc-100 hover:bg-zinc-100'
+                                    }`}
+                                >
+                                    {cat}
+                                </button>
+                            ))}
                         </div>
                     </section>
 
                     {/* Dictionary List */}
                     <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {loading ? (
-                            <p className="text-zinc-500">লোড হচ্ছে...</p>
+                            <div className="col-span-full flex items-center justify-center py-10">
+                                <div className="animate-spin rounded-full h-12 w-12 border-t-4 border-[#C6FF00]"></div>
+                            </div>
                         ) : (
-                            terms.map((item, idx) => (
+                            filteredTerms.map((item, idx) => (
                                 <article 
                                     key={item.id} 
-                                    className="bg-white rounded-lg p-6 relative overflow-hidden group hover:-translate-y-1 transition-all shadow-sm border border-zinc-100"
+                                    className="bg-white rounded-lg p-6 relative overflow-hidden group hover:-translate-y-1 transition-all shadow-sm border border-zinc-100 flex flex-col h-full"
                                 >
                                     <div className={`absolute top-0 right-0 w-16 h-16 ${idx % 2 === 0 ? "bg-brand-secondary-container" : "bg-brand-primary-container opacity-50"} rounded-bl-full -mt-8 -mr-8 group-hover:scale-150 transition-transform duration-500 z-0`} />
                                     <div className="relative z-10 flex flex-col h-full gap-4">
                                         <div className="flex justify-between items-start">
                                             <div>
-                                                <h3 className="text-2xl font-black text-zinc-900 mb-1 font-heading">{item.term}</h3>
-                                                <p className="text-[#C6FF00] font-black text-lg">{item.bengali}</p>
+                                                <h3 className="text-2xl font-black text-zinc-900 mb-1 font-heading">{item.word}</h3>
+                                                <p className="text-[#C6FF00] font-black text-lg">{item.meaning}</p>
                                             </div>
                                             <button className="text-zinc-400 hover:text-[#C6FF00] transition-colors">
                                                 <span className="material-symbols-outlined">bookmark_add</span>
                                             </button>
                                         </div>
                                         <p className="text-zinc-500 text-base leading-relaxed font-medium mt-auto">
-                                            {item.definition}
+                                            {item.explanation}
                                         </p>
-                                        <div className="flex items-center gap-2 mt-4 pt-4 border-t border-zinc-100">
-                                            <span className="px-3 py-1 bg-zinc-50 text-zinc-500 text-xs font-black uppercase tracking-wider rounded-full">
-                                                {item.category}
-                                            </span>
-                                        </div>
+                                        {item.category && (
+                                            <div className="flex items-center gap-2 mt-4 pt-4 border-t border-zinc-100">
+                                                <span className="px-3 py-1 bg-zinc-50 text-zinc-500 text-xs font-black uppercase tracking-wider rounded-full">
+                                                    {item.category}
+                                                </span>
+                                            </div>
+                                        )}
                                     </div>
                                 </article>
                             ))
                         )}
                     </section>
+
                 </main>
             </div>
         </Layout>
