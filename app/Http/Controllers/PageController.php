@@ -80,4 +80,9 @@ class PageController extends Controller
     {
         return Inertia::render('DokkhotaApp/InterviewGuide');
     }
+
+    public function tools()
+    {
+        return Inertia::render('DokkhotaApp/Tools');
+    }
 }

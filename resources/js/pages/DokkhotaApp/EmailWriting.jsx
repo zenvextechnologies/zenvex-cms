@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { Box, Heading, Text, Flex, Button, IconButton, Image, Grid, Spinner, Center } from '@chakra-ui/react';
 import { router } from '@inertiajs/react';
 import axios from 'axios';
 import Layout from './Layout';
@@ -18,15 +17,6 @@ const EmailWriting = () => {
             })
             .catch(err => {
                 console.error("Failed to load email writing data", err);
-                // Fallback dummy data
-                setData({
-                    title: 'প্রফেশনাল ইমেল রাইটিং',
-                    progress: 65,
-                    sections: [{
-                        title: 'সাবজেক্ট লাইন - প্রথম ইমপ্রেশন',
-                        content: 'একটি প্রফেশনাল ইমেলের সবচেয়ে গুরুত্বপূর্ণ অংশ হলো এর সাবজেক্ট লাইন। এটি নির্ধারণ করে প্রাপক আপনার ইমেলটি খুলবেন কি না।'
-                    }]
-                });
                 setLoading(false);
             });
     }, []);
@@ -34,9 +24,9 @@ const EmailWriting = () => {
     if (loading) {
         return (
             <Layout>
-                <Center h="60vh">
-                    <Spinner size="xl" color="brand.primary" />
-                </Center>
+                <div className="flex items-center justify-center h-screen">
+                    <div className="animate-spin rounded-full h-16 w-16 border-t-4 border-[#C6FF00]"></div>
+                </div>
             </Layout>
         );
     }
@@ -44,115 +34,130 @@ const EmailWriting = () => {
     if (!data) {
         return (
             <Layout>
-                <Center h="60vh">
-                    <Text>Data not found.</Text>
-                </Center>
+                <div className="flex items-center justify-center h-screen">
+                    <p className="text-zinc-500">Data not found.</p>
+                </div>
             </Layout>
         );
     }
 
     return (
         <Layout>
-            <Flex flexDir="column" minH="calc(100vh - 12rem)" w="full" overflowX="hidden">
-                <Box flex="1" w="full" maxW={isDesktop ? "4xl" : "full"} mx="auto" spaceY={8} sx={{ '& > * + *': { marginTop: '2rem' } }}>
+            <div className="flex flex-col min-h-[calc(100vh-12rem)] w-full overflow-x-hidden">
+                {/* Custom TopAppBar (Hiding the default one in Layout is handled by CSS or props) */}
+                <header className="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-6 py-4 bg-white/80 backdrop-blur-3xl shadow-[0_20px_50px_rgba(198,255,0,0.1)] rounded-b-[3rem] border-b border-zinc-100">
+                    <button 
+                        onClick={() => window.history.back()}
+                        className="w-12 h-12 rounded-full bg-white flex items-center justify-center text-[#C6FF00] shadow-sm hover:scale-105 transition-transform"
+                    >
+                        <span className="material-symbols-outlined">arrow_back</span>
+                    </button>
+                    <h1 className="text-xl font-black tracking-tighter text-zinc-900 font-heading">
+                        {data.title}
+                    </h1>
+                    <button className="w-12 h-12 rounded-full flex items-center justify-center text-zinc-400 hover:scale-105 transition-transform">
+                        <span className="material-symbols-outlined">more_vert</span>
+                    </button>
+                </header>
+
+                <main className="flex-1 pt-28 w-full max-w-4xl mx-auto space-y-8">
                     {/* Progress Bar */}
-                    <Box px={2}>
-                        <Flex justify="space-between" align="center" mb={2}>
-                            <Text fontSize="xs" fontFamily="label" fontWeight="bold" color="brand.on-surface-variant" textTransform="uppercase" letterSpacing="wider">অগ্রগতি</Text>
-                            <Text fontSize="xs" fontFamily="label" fontWeight="bold" color="brand.primary">{data.progress}%</Text>
-                        </Flex>
-                        <Box h="3" w="full" bg="brand.surface-container-high" borderRadius="full" overflow="hidden">
-                            <Box h="full" bgGradient="linear(to-r, brand.primary, brand.primary-container)" w={`${data.progress}%`} borderRadius="full" />
-                        </Box>
-                    </Box>
+                    <div className="px-2">
+                        <div className="flex justify-between items-center mb-2">
+                            <span className="text-[10px] font-black uppercase tracking-widest text-zinc-400">অগ্রগতি</span>
+                            <span className="text-[10px] font-black text-[#C6FF00]">{data.progress}%</span>
+                        </div>
+                        <div className="h-3 w-full bg-zinc-100 rounded-full overflow-hidden">
+                            <div 
+                                className="h-full bg-gradient-to-r from-[#C6FF00] to-[#4C6400] transition-all duration-1000"
+                                style={{ width: `${data.progress}%` }}
+                            />
+                        </div>
+                    </div>
 
                     {/* Hero Card */}
-                    <Box position="relative" bg="brand.surface-container-low" borderRadius="xl" overflow="hidden" p={{ base: 6, md: 10 }} mt={4} zIndex={10} boxShadow="0 10px 30px rgba(0,0,0,0.05)">
-                        <Box position="absolute" top="-10" right="-10" w="40" h="40" bg="brand.primary" opacity={0.2} borderRadius="full" filter="blur(24px)" zIndex={0} />
-                        <Flex position="relative" zIndex={10} flexDir={{ base: 'column', md: 'row' }} gap={8} align="center">
-                            <Box w={{ base: 'full', md: '50%' }} borderRadius="lg" overflow="hidden" boxShadow="xl" position="relative" aspectRatio={{ base: '16/9', md: '4/3' }}>
-                                <Image 
+                    <section className="relative bg-white rounded-xl overflow-hidden p-6 mt-4 z-10 shadow-[0_10px_30px_rgba(0,0,0,0.05)] border border-zinc-50 group">
+                        <div className="absolute -top-10 -right-10 w-40 h-40 bg-[#C6FF00] opacity-20 rounded-full blur-3xl z-0 group-hover:scale-150 transition-transform duration-700" />
+                        <div className="relative z-10 flex flex-col md:flex-row items-center gap-6">
+                            <div className="w-full md:w-1/2 aspect-video md:aspect-square rounded-lg overflow-hidden shadow-xl relative border border-zinc-100">
+                                <img 
                                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuACzlIbsPBjuX4waXxrtt8YBg-Be6k9-06K5x-yz1eUTP6BPIGlqmSim0G8pZFEOuQ8Bxhwy_j0Yqbl0yzmnLGs_59W_m-2z6Wbk_P5e1SIW-vDWWlgway_aoBC--joOPstVECsMEcJWxGrF8BzcXmokakWtFYMF0BwUZhY0N6RiZdHUpaz5l5W_BX2-NwMXzMweVwL-TN5OeLSF41ERY4Ib8uPE9ESp9ffKbkTJttXttBZL4Ve8UXtaIJUdDMf4otwzP5-xET1" 
-                                    w="full" h="full" objectFit="cover" mixBlendMode="multiply" opacity={0.9} transform="scale(1.05)" _hover={{ transform: 'scale(1.1)' }} transition="transform 0.7s"
+                                    className="w-full h-full object-cover mix-blend-multiply opacity-90 transform hover:scale-110 transition-transform duration-700"
+                                    alt="Module Hero"
                                 />
-                            </Box>
-                            <Box w={{ base: 'full', md: '50%' }} spaceY={2} sx={{ '& > * + *': { marginTop: '0.5rem' } }}>
-                                <Box display="inline-block" px={3} py={1} bg="brand.secondary-container" color="brand.on-secondary-container" fontSize="xs" fontFamily="label" fontWeight="bold" borderRadius="full">
+                            </div>
+                            <div className="w-full md:w-1/2 space-y-2">
+                                <div className="inline-block px-3 py-1 bg-brand-secondary-container text-brand-on-secondary-container text-[10px] font-black uppercase tracking-wider rounded-full">
                                     মডিউল ৩
-                                </Box>
-                                <Heading as="h2" fontFamily="heading" fontSize={{ base: "3xl", md: "4xl" }} fontWeight="bold" lineHeight="tight" letterSpacing="tight" color="brand.on-surface">
+                                </div>
+                                <h2 className="text-3xl font-black leading-tight tracking-tight text-zinc-900 font-heading">
                                     {data.sections[0].title}
-                                </Heading>
-                            </Box>
-                        </Flex>
-                    </Box>
+                                </h2>
+                            </div>
+                        </div>
+                    </section>
 
-                    {/* Content */}
-                    <Box spaceY={6} px={2} sx={{ '& > * + *': { marginTop: '1.5rem' } }}>
-                        <Text fontFamily="body" fontSize="lg" lineHeight="relaxed" color="brand.on-surface-variant">
+                    {/* Content Section */}
+                    <div className="space-y-6 px-2">
+                        <p className="text-base leading-relaxed text-zinc-600 font-medium">
                             {data.sections[0].content}
-                        </Text>
+                        </p>
                         
                         {/* Tip Card */}
-                        <Box bg="brand.surface-container-highest" borderRadius="lg" p={6} position="relative" overflow="hidden" role="group" transition="all 0.3s" _hover={{ boxShadow: '0 8px 25px rgba(198,255,0,0.15)' }}>
-                            <Box position="absolute" left={0} top={0} bottom={0} w={2} bg="brand.primary" />
-                            <Flex align="flex-start" gap={4}>
-                                <Flex w="12" h="12" borderRadius="full" bg="rgba(76,100,0,0.2)" align="center" justify="center" shrink={0}>
-                                    <Box as="span" className="material-symbols-outlined fill-icon" color="brand.primary" fontSize="2xl">lightbulb</Box>
-                                </Flex>
-                                <Box>
-                                    <Heading as="h3" fontFamily="heading" fontWeight="bold" fontSize="xl" mb={1} color="brand.on-surface">টিপ</Heading>
-                                    <Text fontFamily="body" fontSize="md" fontWeight="medium" color="brand.on-surface-variant">
-                                        সাবজেক্ট লাইন সংক্ষিপ্ত এবং স্পষ্ট রাখুন। মূল বিষয়টি ৫-৭ শব্দের মধ্যে তুলে ধরার চেষ্টা করুন।
-                                    </Text>
-                                </Box>
-                            </Flex>
-                        </Box>
+                        <div className="relative bg-zinc-50 rounded-lg p-5 overflow-hidden group hover:shadow-[0_8px_25px_rgba(198,255,0,0.15)] transition-all">
+                            <div className="absolute left-0 top-0 bottom-0 w-2 bg-[#C6FF00]" />
+                            <div className="flex items-start gap-4">
+                                <div className="w-10 h-10 rounded-full bg-brand-primary-container/20 flex items-center justify-center shrink-0">
+                                    <span className="material-symbols-outlined fill-icon text-[#C6FF00]">lightbulb</span>
+                                </div>
+                                <div>
+                                    <h3 className="text-lg font-black text-zinc-900 mb-1 font-heading">টিপ</h3>
+                                    <p className="text-sm font-medium text-zinc-500 leading-relaxed">
+                                        সাবজেক্ট লাইন সংক্ষিপ্ত এবং স্পষ্ট রাখুন। মূল বিষয়টি ৫-৭ শব্দের মধ্যে তুলে ধরার চেষ্টা করুন।
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
 
-                        {/* Good vs Bad Section */}
-                        <Box spaceY={4} pt={4} sx={{ '& > * + *': { marginTop: '1rem' } }}>
-                            <Heading as="h3" fontFamily="heading" fontWeight="bold" fontSize="2xl" color="brand.on-surface">উদাহরণ</Heading>
-                            <Grid templateColumns={{ base: 'repeat(1, 1fr)', md: 'repeat(2, 1fr)' }} gap={6}>
-                                {/* Bad Example */}
-                                <Flex flexDir="column" gap={2} bg="rgba(176,37,0,0.05)" border="1px solid" borderColor="rgba(176,37,0,0.2)" borderRadius="lg" p={5}>
-                                    <Flex align="center" gap={2} color="brand.error">
-                                        <Box as="span" className="material-symbols-outlined" fontSize="sm">cancel</Box>
-                                        <Text fontFamily="label" fontWeight="bold" fontSize="xs" textTransform="uppercase">এড়িয়ে চলুন</Text>
-                                    </Flex>
-                                    <Text fontFamily="body" fontSize="md" color="brand.on-surface" bg="brand.surface-container-lowest" p={4} borderRadius="md" boxShadow="sm" border="1px solid" borderColor="rgba(171,173,174,0.15)">
+                        {/* Good vs Bad Examples */}
+                        <div className="space-y-4 pt-4">
+                            <h3 className="text-xl font-black text-zinc-900 font-heading">উদাহরণ</h3>
+                            <div className="grid md:grid-cols-2 gap-4">
+                                {/* Bad */}
+                                <div className="flex flex-col gap-2 bg-red-500/5 border border-red-500/20 rounded-lg p-4">
+                                    <div className="flex items-center gap-2 text-red-600">
+                                        <span className="material-symbols-outlined text-sm">cancel</span>
+                                        <span className="text-[10px] font-black uppercase tracking-widest">এড়িয়ে চলুন</span>
+                                    </div>
+                                    <p className="text-sm text-zinc-800 bg-white p-3 rounded-md border border-zinc-100 shadow-sm">
                                         "হ্যালো, আমার একটা প্রশ্ন ছিল আগামী সপ্তাহের মিটিং নিয়ে"
-                                    </Text>
-                                </Flex>
+                                    </p>
+                                </div>
 
-                                {/* Good Example */}
-                                <Flex flexDir="column" gap={2} position="relative" bg="rgba(76,100,0,0.05)" border="1px solid" borderColor="rgba(76,100,0,0.3)" borderRadius="lg" p={5}>
-                                    <Box position="absolute" top="-3" right="-3" w="16" h="16" bg="brand.primary" opacity={0.1} borderRadius="full" filter="blur(16px)" zIndex={0} />
-                                    <Flex align="center" gap={2} color="brand.primary" zIndex={10}>
-                                        <Box as="span" className="material-symbols-outlined" fontSize="sm">check_circle</Box>
-                                        <Text fontFamily="label" fontWeight="bold" fontSize="xs" textTransform="uppercase">সেরা অভ্যাস</Text>
-                                    </Flex>
-                                    <Text fontFamily="body" fontSize="md" fontWeight="bold" color="brand.on-surface" bg="brand.surface-container-lowest" p={4} borderRadius="md" boxShadow="sm" border="1px solid" borderColor="rgba(76,100,0,0.2)" zIndex={10}>
-                                        "প্রস্তাবনা: মার্কেটিং মিটিং (১৫ মে)"
-                                    </Text>
-                                </Flex>
-                            </Grid>
-                        </Box>
-                    </Box>
+                                {/* Good */}
+                                <div className="flex flex-col gap-2 bg-brand-primary-container/5 border border-brand-primary-container/30 rounded-lg p-4 relative overflow-hidden">
+                                    <div className="absolute -top-3 -right-3 w-16 h-16 bg-[#C6FF00] opacity-10 rounded-full blur-xl z-0" />
+                                    <div className="flex items-center gap-2 text-[#C6FF00] z-10">
+                                        <span className="material-symbols-outlined text-sm">check_circle</span>
+                                        <span className="text-[10px] font-black uppercase tracking-widest">সেরা অভ্যাস</span>
+                                    </div>
+                                    <p className="text-sm font-black text-zinc-900 bg-white p-3 rounded-md border border-brand-primary-container/20 shadow-sm z-10">
+                                        "প্রশ্ন: মার্কেটিং মিটিং (১৫ মে)"
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
 
-                    {/* Action Button */}
-                    <Box pt={8} pb={12}>
-                        <Button 
-                            w={{ base: "full", md: "auto" }}
-                            px={{ md: 12 }}
-                            bg="brand.primary" color="brand.on-primary" fontFamily="heading" fontWeight="bold" fontSize="lg" py={8} borderRadius="full" 
-                            boxShadow="0 10px 30px rgba(198,255,0,0.3)" _hover={{ bg: 'brand.primary-container', boxShadow: '0 15px 40px rgba(198,255,0,0.5)', transform: 'translateY(-4px)' }} 
-                            transition="all 0.3s" rightIcon={<Box as="span" className="material-symbols-outlined">arrow_forward</Box>}
-                        >
+                    {/* Footer Action */}
+                    <div className="pt-8 pb-12">
+                        <button className="w-full bg-[#C6FF00] text-black font-black text-lg py-5 rounded-full shadow-[0_10px_30px_rgba(198,255,0,0.3)] hover:bg-[#4C6400] hover:text-[#C6FF00] hover:shadow-[0_15px_40px_rgba(198,255,0,0.5)] hover:-translate-y-1 transition-all flex items-center justify-center gap-2">
                             পরবর্তী পাঠ
-                        </Button>
-                    </Box>
-                </Box>
-            </Flex>
+                            <span className="material-symbols-outlined">arrow_forward</span>
+                        </button>
+                    </div>
+                </main>
+            </div>
         </Layout>
     );
 };

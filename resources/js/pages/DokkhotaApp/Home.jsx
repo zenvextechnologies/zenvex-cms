@@ -1,5 +1,4 @@
 import React from 'react';
-import { Box, Heading, Text, Flex, Grid, GridItem, Image, Button } from '@chakra-ui/react';
 import { router } from '@inertiajs/react';
 import Layout from './Layout';
 import useIsDesktop from '../../hooks/useIsDesktop';
@@ -10,358 +9,225 @@ const Home = () => {
     return (
         <Layout>
             {/* Welcome Text */}
-            <Box mb={6} ml={2}>
-                <Heading as="h1" fontSize={{ base: "4xl", md: "5xl" }} fontFamily="heading" fontWeight="900" letterSpacing="tighter" color="brand.on-surface" mb={1}>
+            <div className="mb-6 ml-2">
+                <h1 className="text-4xl font-[900] font-heading tracking-tighter text-brand-on-surface mb-1">
                     Hey Reyel
-                </Heading>
-                <Text color="brand.on-surface-variant" fontFamily="body">
+                </h1>
+                <p className="text-brand-on-surface-variant font-body">
                     আজ আপনার দক্ষতা বৃদ্ধি করতে প্রস্তুত?
-                </Text>
-            </Box>
+                </p>
+            </div>
 
             {/* Hero Card: Continue Learning */}
-            <Box as="section" mb={10} position="relative">
+            <section className="mb-10 relative">
                 {/* Organic highlight blob behind card */}
-                <Box 
-                    position="absolute" 
-                    top="-4" 
-                    right="-4" 
-                    w="32" 
-                    h="32" 
-                    bg="brand.primary-container" 
-                    borderRadius="full" 
-                    mixBlendMode="multiply" 
-                    filter="blur(24px)" 
-                    opacity={0.6} 
-                    zIndex={0} 
-                />
-                <Box 
-                    position="relative" 
-                    zIndex={10} 
-                    bg="brand.surface-container-highest" 
-                    borderRadius="xl" 
-                    p={{ base: 6, md: 10 }} 
-                    boxShadow="0 20px 40px -15px rgba(0,0,0,0.1)" 
-                    overflow="hidden"
-                >
-                    <Flex direction={{ base: "column", md: "row" }} justify="space-between" align={{ base: "stretch", md: "center" }} gap={8}>
-                        <Box flex="1">
-                            {/* Decorative background image inside card */}
-                            <Box position="absolute" bottom="-10" right="-10" w="48" h="48" opacity={0.2} display={{ base: "none", md: "block" }}>
-                                <Image 
-                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiVsRWD6UE85P9yUqSVz9oO1_eoTh2tWqULjWivcBrazkeq9GQJQrYbh20vWjjbAmXTUcNcinFF5tm5ujoW6SPjfnAHue6XE2pU5hekXKQzra4utySmu2-LptjGI9W7LffQndC1H0ZOidZXXDHyH2wkRF8z7Cp1QlxrSOUJ6tXbJOzI6dWj5ntvJKMXbFk63c_MeItRXLtwYWOyoOzT-3vdoFf3GZsIKHOT1hKGevr7CPkk3iiK2sPvMiAu41PnYYj5MWkmjlI" 
-                                    w="full" h="full" objectFit="cover" borderRadius="full" 
-                                />
-                            </Box>
+                <div className="absolute -top-4 -right-4 w-32 h-32 bg-brand-primary-container opacity-60 rounded-full mix-blend-multiply blur-3xl z-0" />
+                
+                <div className="relative z-10 bg-brand-surface-container-highest rounded-xl p-6 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.1)] overflow-hidden">
+                    {/* Decorative background image inside card */}
+                    <div className="absolute -bottom-10 -right-10 w-48 h-48 opacity-20">
+                        <img 
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiVsRWD6UE85P9yUqSVz9oO1_eoTh2tWqULjWivcBrazkeq9GQJQrYbh20vWjjbAmXTUcNcinFF5tm5ujoW6SPjfnAHue6XE2pU5hekXKQzra4utySmu2-LptjGI9W7LffQndC1H0ZOidZXXDHyH2wkRF8z7Cp1QlxrSOUJ6tXbJOzI6dWj5ntvJKMXbFk63c_MeItRXLtwYWOyoOzT-3vdoFf3GZsIKHOT1hKGevr7CPkk3iiK2sPvMiAu41PnYYj5MWkmjlI" 
+                            className="w-full h-full object-cover rounded-full"
+                            alt="Decorative background"
+                        />
+                    </div>
 
-                            <Box display="inline-block" px={3} py={1} bg="brand.secondary-container" color="brand.on-secondary-container" borderRadius="full" fontSize="xs" fontWeight="bold" textTransform="uppercase" letterSpacing="wider" mb={4}>
-                                চলমান
-                            </Box>
-                            <Heading as="h2" fontSize={{ base: "2xl", md: "3xl" }} fontFamily="heading" fontWeight="bold" color="brand.on-surface" lineHeight="tight" mb={2} pr={12}>
-                                প্রফেশনাল ইমেল রাইটিং
-                            </Heading>
-                            <Text color="brand.on-surface-variant" fontSize="sm" mb={6}>
-                                Module 3: Subject Lines that Work
-                            </Text>
+                    <div className="inline-block px-3 py-1 bg-brand-secondary-container text-brand-on-secondary-container rounded-full text-xs font-bold uppercase tracking-wider mb-4">
+                        চলমান
+                    </div>
+                    
+                    <h2 className="text-2xl font-bold font-heading text-brand-on-surface leading-tight mb-2 pr-12">
+                        প্রফেশনাল ইমেল রাইটিং
+                    </h2>
+                    
+                    <p className="text-sm text-brand-on-surface-variant mb-6">
+                        Module 3: Subject Lines that Work
+                    </p>
 
-                            {/* Progress Bar */}
-                            <Box mb={6} maxW={{ md: "400px" }}>
-                                <Flex justify="space-between" fontSize="xs" fontWeight="bold" mb={2}>
-                                    <Text color="brand.primary">65% Complete</Text>
-                                    <Text color="brand.on-surface-variant">15 mins left</Text>
-                                </Flex>
-                                <Box h="2" w="full" bg="brand.surface-container-high" borderRadius="full" overflow="hidden">
-                                    <Box h="full" bgGradient="linear(to-r, brand.primary, brand.primary-container)" w="65%" borderRadius="full" boxShadow="0 0 10px #C6FF00" />
-                                </Box>
-                            </Box>
-
-                            <Button 
-                                w={{ base: "full", md: "auto" }}
-                                px={{ md: 10 }}
-                                py={6} 
-                                bg="brand.primary" 
-                                color="brand.on-primary" 
-                                borderRadius="xl" 
-                                fontFamily="heading" 
-                                fontWeight="bold" 
-                                fontSize="lg" 
-                                boxShadow="0 10px 20px -10px #C6FF00" 
-                                _hover={{ transform: 'scale(1.02)' }}
-                                rightIcon={<Box as="span" className="material-symbols-outlined fill-icon" fontSize="xl">play_arrow</Box>}
-                                onClick={() => router.visit('/email-writing')}
-                            >
-                                শেখা শুরু করুন
-                            </Button>
-                        </Box>
-
-                        <Box display={{ base: "block", md: "none" }} position="absolute" bottom="-10" right="-10" w="32" h="32" opacity={0.2}>
-                            <Image 
-                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiVsRWD6UE85P9yUqSVz9oO1_eoTh2tWqULjWivcBrazkeq9GQJQrYbh20vWjjbAmXTUcNcinFF5tm5ujoW6SPjfnAHue6XE2pU5hekXKQzra4utySmu2-LptjGI9W7LffQndC1H0ZOidZXXDHyH2wkRF8z7Cp1QlxrSOUJ6tXbJOzI6dWj5ntvJKMXbFk63c_MeItRXLtwYWOyoOzT-3vdoFf3GZsIKHOT1hKGevr7CPkk3iiK2sPvMiAu41PnYYj5MWkmjlI" 
-                                w="full" h="full" objectFit="cover" borderRadius="full" 
+                    {/* Progress Bar */}
+                    <div className="mb-6">
+                        <div className="flex justify-between text-xs font-bold mb-2">
+                            <span className="text-brand-primary">65% Complete</span>
+                            <span className="text-brand-on-surface-variant">15 mins left</span>
+                        </div>
+                        <div className="h-2 w-full bg-brand-surface-container-high rounded-full overflow-hidden">
+                            <div 
+                                className="h-full bg-gradient-to-r from-brand-primary to-brand-primary-container rounded-full shadow-[0_0_10px_#C6FF00]" 
+                                style={{ width: '65%' }}
                             />
-                        </Box>
-                    </Flex>
-                </Box>
-            </Box>
+                        </div>
+                    </div>
+
+                    <button 
+                        onClick={() => router.visit('/email-writing')}
+                        className="w-full py-6 bg-brand-primary text-brand-on-primary rounded-xl font-heading font-bold text-lg shadow-[0_10px_20px_-10px_#C6FF00] hover:scale-[1.02] transition-transform flex justify-center items-center gap-2"
+                    >
+                        শেখা শুরু করুন
+                        <span className="material-symbols-outlined fill-icon text-xl">play_arrow</span>
+                    </button>
+                </div>
+            </section>
 
             {/* Explore Skills Grid */}
-            <Box as="section" mb={12}>
-                <Heading as="h3" fontSize="2xl" fontFamily="heading" fontWeight="bold" mb={6} color="brand.on-surface" display="flex" alignItems="center" gap={2}>
-                    <Box as="span" w="2" h="6" bg="brand.primary-container" display="inline-block" borderRadius="full" />
+            <section className="mb-12">
+                <h3 className="text-2xl font-bold font-heading mb-6 text-brand-on-surface flex items-center gap-2">
+                    <span className="inline-block w-2 h-6 bg-brand-primary-container rounded-full" />
                     দক্ষতা অন্বেষণ করুন
-                </Heading>
+                </h3>
                 
-                <Grid templateColumns={isDesktop ? "repeat(4, 1fr)" : "repeat(2, 1fr)"} gap={4}>
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                     {/* Skill 1 */}
-                    <Box 
-                        bg="brand.surface-container-low" 
-                        borderRadius="lg" 
-                        p={5} 
-                        position="relative" 
-                        overflow="hidden" 
-                        role="group" 
-                        cursor="pointer"
-                        _hover={{ bg: "brand.surface-variant" }} 
-                        transition="colors 0.2s"
+                    <div 
                         onClick={() => router.visit('/quizzes')}
+                        className="bg-brand-surface-container-low rounded-lg p-5 relative overflow-hidden group cursor-pointer hover:bg-brand-surface-variant transition-colors duration-200"
                     >
-                        <Box position="absolute" right="-4" bottom="-4" w="20" h="20" bg="brand.secondary-container" borderRadius="full" opacity={0.5} />
-                        <Box as="span" className="material-symbols-outlined" fontSize="4xl" color="brand.secondary" mb={4} position="relative" zIndex={10}>devices</Box>
-                        <Heading as="h4" fontFamily="heading" fontWeight="bold" color="brand.on-surface" position="relative" zIndex={10} lineHeight="tight" fontSize="lg">
+                        <div className="absolute -right-4 -bottom-4 w-20 h-20 bg-brand-secondary-container opacity-50 rounded-full" />
+                        <span className="material-symbols-outlined text-4xl text-brand-secondary mb-4 relative z-10">devices</span>
+                        <h4 className="font-bold font-heading text-brand-on-surface relative z-10 leading-tight text-lg">
                             ডিজিটাল<br/>সাক্ষরতা
-                        </Heading>
-                    </Box>
+                        </h4>
+                    </div>
 
                     {/* Skill 2 */}
-                    <Box 
-                        bg="brand.surface-container-low" 
-                        borderRadius="lg" 
-                        p={5} 
-                        position="relative" 
-                        overflow="hidden" 
-                        role="group" 
-                        cursor="pointer"
-                        _hover={{ bg: "brand.surface-variant" }} 
-                        transition="colors 0.2s"
+                    <div 
                         onClick={() => router.visit('/quizzes')}
+                        className="bg-brand-surface-container-low rounded-lg p-5 relative overflow-hidden group cursor-pointer hover:bg-brand-surface-variant transition-colors duration-200"
                     >
-                        <Box position="absolute" right="-4" bottom="-4" w="20" h="20" bg="brand.primary-container" borderRadius="full" opacity={0.5} />
-                        <Box as="span" className="material-symbols-outlined" fontSize="4xl" color="brand.primary" mb={4} position="relative" zIndex={10}>work</Box>
-                        <Heading as="h4" fontFamily="heading" fontWeight="bold" color="brand.on-surface" position="relative" zIndex={10} lineHeight="tight" fontSize="lg">
+                        <div className="absolute -right-4 -bottom-4 w-20 h-20 bg-brand-primary-container opacity-50 rounded-full" />
+                        <span className="material-symbols-outlined text-4xl text-brand-primary mb-4 relative z-10">work</span>
+                        <h4 className="font-bold font-heading text-brand-on-surface relative z-10 leading-tight text-lg">
                             ক্যারিয়ারের<br/>মূলকথা
-                        </Heading>
-                    </Box>
+                        </h4>
+                    </div>
 
                     {/* Skill 3 */}
-                    <Box 
-                        bg="brand.surface-container-low" 
-                        borderRadius="lg" 
-                        p={5} 
-                        position="relative" 
-                        overflow="hidden" 
-                        role="group" 
-                        cursor="pointer"
-                        _hover={{ bg: "brand.surface-variant" }} 
-                        transition="colors 0.2s"
+                    <div 
                         onClick={() => router.visit('/quizzes')}
+                        className="bg-brand-surface-container-low rounded-lg p-5 relative overflow-hidden group cursor-pointer hover:bg-brand-surface-variant transition-colors duration-200"
                     >
-                        <Box position="absolute" right="-4" bottom="-4" w="20" h="20" bg="#ffb74d" borderRadius="full" opacity={0.3} />
-                        <Box as="span" className="material-symbols-outlined" fontSize="4xl" color="#f57c00" mb={4} position="relative" zIndex={10}>account_balance_wallet</Box>
-                        <Heading as="h4" fontFamily="heading" fontWeight="bold" color="brand.on-surface" position="relative" zIndex={10} lineHeight="tight" fontSize="lg">
+                        <div className="absolute -right-4 -bottom-4 w-20 h-20 bg-[#ffb74d] opacity-30 rounded-full" />
+                        <span className="material-symbols-outlined text-4xl text-[#f57c00] mb-4 relative z-10">account_balance_wallet</span>
+                        <h4 className="font-bold font-heading text-brand-on-surface relative z-10 leading-tight text-lg">
                             আর্থিক<br/>সাক্ষরতা
-                        </Heading>
-                    </Box>
+                        </h4>
+                    </div>
 
                     {/* Skill 4 */}
-                    <Box 
-                        bg="brand.surface-container-low" 
-                        borderRadius="lg" 
-                        p={5} 
-                        position="relative" 
-                        overflow="hidden" 
-                        role="group" 
-                        cursor="pointer"
-                        _hover={{ bg: "brand.surface-variant" }} 
-                        transition="colors 0.2s"
+                    <div 
                         onClick={() => router.visit('/quizzes')}
+                        className="bg-brand-surface-container-low rounded-lg p-5 relative overflow-hidden group cursor-pointer hover:bg-brand-surface-variant transition-colors duration-200"
                     >
-                        <Box position="absolute" right="-4" bottom="-4" w="20" h="20" bg="#4dd0e1" borderRadius="full" opacity={0.3} />
-                        <Box as="span" className="material-symbols-outlined" fontSize="4xl" color="#0097a7" mb={4} position="relative" zIndex={10}>psychology</Box>
-                        <Heading as="h4" fontFamily="heading" fontWeight="bold" color="brand.on-surface" position="relative" zIndex={10} lineHeight="tight" fontSize="lg">
+                        <div className="absolute -right-4 -bottom-4 w-20 h-20 bg-[#4dd0e1] opacity-30 rounded-full" />
+                        <span className="material-symbols-outlined text-4xl text-[#0097a7] mb-4 relative z-10">psychology</span>
+                        <h4 className="font-bold font-heading text-brand-on-surface relative z-10 leading-tight text-lg">
                             জীবন<br/>দক্ষতা
-                        </Heading>
-                    </Box>
-                </Grid>
-            </Box>
+                        </h4>
+                    </div>
+                </div>
+            </section>
 
             {/* Quick Tools Scroller */}
-            <Box as="section" mb={8}>
-                <Heading as="h3" fontSize="2xl" fontFamily="heading" fontWeight="bold" mb={6} color="brand.on-surface" display="flex" alignItems="center" gap={2}>
-                    <Box as="span" w="2" h="6" bg="brand.secondary-container" display="inline-block" borderRadius="full" />
+            <section className="mb-8">
+                <h3 className="text-2xl font-bold font-heading mb-6 text-brand-on-surface flex items-center gap-2">
+                    <span className="inline-block w-2 h-6 bg-brand-secondary-container rounded-full" />
                     দ্রুত সরঞ্জাম
-                </Heading>
+                </h3>
                 
-                <Flex 
-                    gap={4} 
-                    overflowX={isDesktop ? "unset" : "auto"} 
-                    flexWrap={isDesktop ? "wrap" : "nowrap"}
-                    pb={4} 
-                    css={{ scrollSnapType: "x mandatory" }} 
-                    mx={isDesktop ? "0" : "-4"} 
-                    px={isDesktop ? "0" : "4"}
-                    sx={{
-                        '&::-webkit-scrollbar': {
-                            height: '6px',
-                        },
-                        '&::-webkit-scrollbar-track': {
-                            background: 'transparent',
-                        },
-                        '&::-webkit-scrollbar-thumb': {
-                            background: 'rgba(0, 0, 0, 0.2)',
-                            borderRadius: 'full',
-                        },
-                        '&::-webkit-scrollbar-thumb:hover': {
-                            background: 'rgba(0, 0, 0, 0.3)',
-                        }
-                    }}
-                >
+                <div className="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory -mx-4 px-4 scrollbar-thin scrollbar-track-transparent scrollbar-thumb-black/20 hover:scrollbar-thumb-black/30">
                     {/* Tool 1 */}
-                    <Flex 
-                        minW={isDesktop ? "calc(25% - 12px)" : "240px"} 
-                        css={{ scrollSnapAlign: "center" }} 
-                        bg="brand.surface-container-highest" 
-                        borderRadius="lg" 
-                        p={5} 
-                        direction="column" 
-                        justify="space-between" 
-                        border="1px solid" 
-                        borderColor="rgba(171, 173, 174, 0.15)" 
-                        boxShadow="sm"
-                        cursor="pointer"
-                        _hover={{ bg: "brand.surface-variant" }}
+                    <div 
                         onClick={() => router.visit('/email-templates')}
+                        className="min-w-[240px] snap-center bg-brand-surface-container-highest rounded-lg p-5 flex flex-col justify-between border border-[#abadae26] shadow-sm cursor-pointer hover:bg-brand-surface-variant transition-colors"
                     >
-                        <Flex justify="space-between" align="flex-start" mb={4}>
-                            <Flex w="12" h="12" bg="brand.secondary-container" color="brand.on-secondary-container" borderRadius="full" align="center" justify="center">
-                                <Box as="span" className="material-symbols-outlined">description</Box>
-                            </Flex>
-                            <Box bg="brand.surface" color="brand.on-surface-variant" fontSize="10px" textTransform="uppercase" fontWeight="bold" px={2} py={1} borderRadius="full">
+                        <div className="flex justify-between items-start mb-4">
+                            <div className="w-12 h-12 bg-brand-secondary-container text-brand-on-secondary-container rounded-full flex items-center justify-center">
+                                <span className="material-symbols-outlined">description</span>
+                            </div>
+                            <span className="bg-brand-surface text-brand-on-surface-variant text-[10px] font-bold uppercase px-2 py-1 rounded-full">
                                 Template
-                            </Box>
-                        </Flex>
-                        <Box>
-                            <Heading as="h4" fontFamily="heading" fontWeight="bold" color="brand.on-surface" mb={1} fontSize="md">
+                            </span>
+                        </div>
+                        <div>
+                            <h4 className="font-bold font-heading text-brand-on-surface mb-1 text-md">
                                 সিভি টেমপ্লেট
-                            </Heading>
-                            <Text fontSize="xs" color="brand.on-surface-variant">
+                            </h4>
+                            <p className="text-xs text-brand-on-surface-variant">
                                 Build a professional resume in minutes.
-                            </Text>
-                        </Box>
-                    </Flex>
+                            </p>
+                        </div>
+                    </div>
 
                     {/* Tool 2 */}
-                    <Flex 
-                        minW={isDesktop ? "calc(25% - 12px)" : "240px"} 
-                        css={{ scrollSnapAlign: "center" }} 
-                        bg="brand.surface-container-highest" 
-                        borderRadius="lg" 
-                        p={5} 
-                        direction="column" 
-                        justify="space-between" 
-                        border="1px solid" 
-                        borderColor="rgba(171, 173, 174, 0.15)" 
-                        boxShadow="sm"
-                        cursor="pointer"
-                        _hover={{ bg: "brand.surface-variant" }}
+                    <div 
                         onClick={() => router.visit('/dictionary')}
+                        className="min-w-[240px] snap-center bg-brand-surface-container-highest rounded-lg p-5 flex flex-col justify-between border border-[#abadae26] shadow-sm cursor-pointer hover:bg-brand-surface-variant transition-colors"
                     >
-                        <Flex justify="space-between" align="flex-start" mb={4}>
-                            <Flex w="12" h="12" bg="brand.primary-container" color="brand.on-primary-container" borderRadius="full" align="center" justify="center">
-                                <Box as="span" className="material-symbols-outlined">menu_book</Box>
-                            </Flex>
-                            <Box bg="brand.surface" color="brand.on-surface-variant" fontSize="10px" textTransform="uppercase" fontWeight="bold" px={2} py={1} borderRadius="full">
+                        <div className="flex justify-between items-start mb-4">
+                            <div className="w-12 h-12 bg-brand-primary-container text-brand-on-primary-container rounded-full flex items-center justify-center">
+                                <span className="material-symbols-outlined">menu_book</span>
+                            </div>
+                            <span className="bg-brand-surface text-brand-on-surface-variant text-[10px] font-bold uppercase px-2 py-1 rounded-full">
                                 Reference
-                            </Box>
-                        </Flex>
-                        <Box>
-                            <Heading as="h4" fontFamily="heading" fontWeight="bold" color="brand.on-surface" mb={1} fontSize="md">
+                            </span>
+                        </div>
+                        <div>
+                            <h4 className="font-bold font-heading text-brand-on-surface mb-1 text-md">
                                 ব্যবহারিক অভিধান
-                            </Heading>
-                            <Text fontSize="xs" color="brand.on-surface-variant">
+                            </h4>
+                            <p className="text-xs text-brand-on-surface-variant">
                                 Jargon translated into plain English.
-                            </Text>
-                        </Box>
-                    </Flex>
+                            </p>
+                        </div>
+                    </div>
 
                     {/* Tool 3 */}
-                    <Flex 
-                        minW={isDesktop ? "calc(25% - 12px)" : "240px"} 
-                        css={{ scrollSnapAlign: "center" }} 
-                        bg="brand.surface-container-highest" 
-                        borderRadius="lg" 
-                        p={5} 
-                        direction="column" 
-                        justify="space-between" 
-                        border="1px solid" 
-                        borderColor="rgba(171, 173, 174, 0.15)" 
-                        boxShadow="sm"
-                        cursor="pointer"
-                        _hover={{ bg: "brand.surface-variant" }}
+                    <div 
                         onClick={() => router.visit('/email-writing')}
+                        className="min-w-[240px] snap-center bg-brand-surface-container-highest rounded-lg p-5 flex flex-col justify-between border border-[#abadae26] shadow-sm cursor-pointer hover:bg-brand-surface-variant transition-colors"
                     >
-                        <Flex justify="space-between" align="flex-start" mb={4}>
-                            <Flex w="12" h="12" bg="brand.secondary-container" color="brand.on-secondary-container" borderRadius="full" align="center" justify="center">
-                                <Box as="span" className="material-symbols-outlined">mail</Box>
-                            </Flex>
-                            <Box bg="brand.surface" color="brand.on-surface-variant" fontSize="10px" textTransform="uppercase" fontWeight="bold" px={2} py={1} borderRadius="full">
+                        <div className="flex justify-between items-start mb-4">
+                            <div className="w-12 h-12 bg-brand-secondary-container text-brand-on-secondary-container rounded-full flex items-center justify-center">
+                                <span className="material-symbols-outlined">mail</span>
+                            </div>
+                            <span className="bg-brand-surface text-brand-on-surface-variant text-[10px] font-bold uppercase px-2 py-1 rounded-full">
                                 Course
-                            </Box>
-                        </Flex>
-                        <Box>
-                            <Heading as="h4" fontFamily="heading" fontWeight="bold" color="brand.on-surface" mb={1} fontSize="md">
+                            </span>
+                        </div>
+                        <div>
+                            <h4 className="font-bold font-heading text-brand-on-surface mb-1 text-md">
                                 ইমেল রাইটিং
-                            </Heading>
-                            <Text fontSize="xs" color="brand.on-surface-variant">
+                            </h4>
+                            <p className="text-xs text-brand-on-surface-variant">
                                 প্রফেশনাল ইমেল লেখার কোর্স।
-                            </Text>
-                        </Box>
-                    </Flex>
+                            </p>
+                        </div>
+                    </div>
 
                     {/* Tool 4 */}
-                    <Flex 
-                        minW={isDesktop ? "calc(25% - 12px)" : "240px"} 
-                        css={{ scrollSnapAlign: "center" }} 
-                        bg="brand.surface-container-highest" 
-                        borderRadius="lg" 
-                        p={5} 
-                        direction="column" 
-                        justify="space-between" 
-                        border="1px solid" 
-                        borderColor="rgba(171, 173, 174, 0.15)" 
-                        boxShadow="sm"
-                        cursor="pointer"
-                        _hover={{ bg: "brand.surface-variant" }}
+                    <div 
                         onClick={() => router.visit('/interview-guide')}
+                        className="min-w-[240px] snap-center bg-brand-surface-container-highest rounded-lg p-5 flex flex-col justify-between border border-[#abadae26] shadow-sm cursor-pointer hover:bg-brand-surface-variant transition-colors"
                     >
-                        <Flex justify="space-between" align="flex-start" mb={4}>
-                            <Flex w="12" h="12" bg="brand.primary-container" color="brand.on-primary-container" borderRadius="full" align="center" justify="center">
-                                <Box as="span" className="material-symbols-outlined">psychology</Box>
-                            </Flex>
-                            <Box bg="brand.surface" color="brand.on-surface-variant" fontSize="10px" textTransform="uppercase" fontWeight="bold" px={2} py={1} borderRadius="full">
+                        <div className="flex justify-between items-start mb-4">
+                            <div className="w-12 h-12 bg-brand-primary-container text-brand-on-primary-container rounded-full flex items-center justify-center">
+                                <span className="material-symbols-outlined">psychology</span>
+                            </div>
+                            <span className="bg-brand-surface text-brand-on-surface-variant text-[10px] font-bold uppercase px-2 py-1 rounded-full">
                                 Guide
-                            </Box>
-                        </Flex>
-                        <Box>
-                            <Heading as="h4" fontFamily="heading" fontWeight="bold" color="brand.on-surface" mb={1} fontSize="md">
+                            </span>
+                        </div>
+                        <div>
+                            <h4 className="font-bold font-heading text-brand-on-surface mb-1 text-md">
                                 ইন্টারভিউ গাইড
-                            </Heading>
-                            <Text fontSize="xs" color="brand.on-surface-variant">
+                            </h4>
+                            <p className="text-xs text-brand-on-surface-variant">
                                 ইন্টারভিউতে সফল হওয়ার গাইড।
-                            </Text>
-                        </Box>
-                    </Flex>
-                </Flex>
-            </Box>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
         </Layout>
     );
 };

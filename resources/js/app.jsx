@@ -3,10 +3,9 @@ import './bootstrap';
 import { createInertiaApp } from '@inertiajs/react';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { createRoot } from 'react-dom/client';
-import { ChakraProvider } from '@chakra-ui/react';
-import theme from './lib/theme';
 
 const pages = import.meta.glob('./pages/**/*.jsx');
+// Trigger glob re-evaluation
 
 createInertiaApp({
   resolve: (name) => {
@@ -61,9 +60,7 @@ createInertiaApp({
   },
   setup({ el, App, props }) {
     createRoot(el).render(
-      <ChakraProvider theme={theme}>
-        <App {...props} />
-      </ChakraProvider>
+      <App {...props} />
     );
   },
 });

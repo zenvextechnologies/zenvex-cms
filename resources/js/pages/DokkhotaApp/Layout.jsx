@@ -1,245 +1,164 @@
 import React from 'react';
-import { Box, Flex, HStack, Image, Text, IconButton, Center, Container, Circle } from '@chakra-ui/react';
 import { router, usePage } from '@inertiajs/react';
 import useIsDesktop from '../../hooks/useIsDesktop';
 
-const TopAppBar = () => {
-    const { url } = usePage();
-    
-    return (
-        <Flex 
-            position="fixed" 
-            top="0" 
-            left={{ base: 0, md: "280px" }}
-            right={0}
-            w="auto" 
-            zIndex="50" 
-            justify="space-between" 
-            align="center" 
-            px={6} 
-            h="5rem"
-            bg="rgba(255, 255, 255, 0.8)"
-            backdropFilter="blur(24px)"
-            boxShadow="0 4px 30px rgba(0,0,0,0.06)"
-        >
-            <HStack spacing={3}>
-                <Box w="10" h="10" borderRadius="full" overflow="hidden" border="2px solid" borderColor="brand.primary-container" boxShadow="lg">
-                    <Image 
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqKAuFP6ppaa6eUrO1iZIunb00A9mYW5nJiATwZhyfG9uqefyzup7hs2jB5-4q3A_OpzenKAZkOGbmdodHJJvwHyIyDVe5Ef6D8CDTrJJvUnQn_GlG_IV5lSMaOqyQMLmTpv4qbNAclrXeecxBE6TFf4RfQI5z_OzAwvxyITw_AOtQL5cOB9iJsvXD6_C9l1LKgv02-BJxYcVWzNIyS5ZM2Qycxhz9AxvSOXHsk_s9HCK3-h5bbkaq_33CQLC_fLA-cIaJ0-9Y" 
-                        w="full" 
-                        h="full" 
-                        objectFit="cover" 
-                    />
-                </Box>
-                <Text fontSize="2xl" fontWeight="black" fontStyle="italic" fontFamily="heading" color="zinc.900" letterSpacing="tight">
-                    DOKHOTA
-                </Text>
-            </HStack>
-            
-            <Flex 
-                as="button"
-                position="relative"
-                align="center" 
-                justify="center" 
-                w="10" 
-                h="10" 
-                borderRadius="full" 
-                bg="brand.surface-container-high" 
-                color="#C6FF00"
-                _hover={{ opacity: 0.8 }}
-                transition="opacity 0.2s"
-            >
-                <Box as="span" className="material-symbols-outlined">local_fire_department</Box>
-                <Flex 
-                    position="absolute" 
-                    top="-1" 
-                    right="-1" 
-                    bg="brand.error" 
-                    color="brand.on-error" 
-                    fontSize="10px" 
-                    fontWeight="bold" 
-                    w="4" 
-                    h="4" 
-                    align="center" 
-                    justify="center" 
-                    borderRadius="full"
-                >
-                    3
-                </Flex>
-            </Flex>
-        </Flex>
-    );
-};
-
 const Sidebar = () => {
     const { url } = usePage();
+    const isDesktop = useIsDesktop(1024);
+
     const navItems = [
         { path: '/dokkhota-home', icon: 'home', label: 'হোম' },
         { path: '/quizzes', icon: 'school', label: 'কুইজ' },
-        { path: '/email-writing', icon: 'mail', label: 'ইমেল রাইটিং' },
-        { path: '/email-templates', icon: 'description', label: 'টেম্পলেট' },
-        { path: '/dictionary', icon: 'menu_book', label: 'অভিধান' },
-        { path: '/interview-guide', icon: 'psychology', label: 'ইন্টারভিউ গাইড' },
+        { path: '/tools', icon: 'handyman', label: 'সরঞ্জাম' },
+        { path: '/profile', icon: 'person', label: 'প্রোফাইল' },
     ];
 
     return (
-        <Box 
-            position="fixed" 
-            left={0} 
-            top={0} 
-            bottom={0} 
-            w="280px" 
-            bg="brand.surface-container-low" 
-            borderRight="1px solid" 
-            borderColor="rgba(171,173,174,0.15)"
-            p={6}
-            zIndex={100}
-        >
-            <HStack spacing={3} mb={12}>
-                <Circle size="12" bg="#C6FF00" color="black" boxShadow="0 0 20px #C6FF00">
-                    <Box as="span" className="material-symbols-outlined">auto_fix_high</Box>
-                </Circle>
-                <Text fontSize="2xl" fontWeight="black" fontStyle="italic" fontFamily="heading" color="zinc.900" letterSpacing="tight">
+        <aside className="fixed left-0 top-0 h-screen w-72 bg-white border-r border-zinc-100 flex flex-col py-8 px-6 z-50">
+            <div className="flex items-center gap-3 mb-12 px-2">
+                <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-[#C6FF00] shadow-lg">
+                    <img 
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqKAuFP6ppaa6eUrO1iZIunb00A9mYW5nJiATwZhyfG9uqefyzup7hs2jB5-4q3A_OpzenKAZkOGbmdodHJJvwHyIyDVe5Ef6D8CDTrJJvUnQn_GlG_IV5lSMaOqyQMLmTpv4qbNAclrXeecxBE6TFf4RfQI5z_OzAwvxyITw_AOtQL5cOB9iJsvXD6_C9l1LKgv02-BJxYcVWzNIyS5ZM2Qycxhz9AxvSOXHsk_s9HCK3-h5bbkaq_33CQLC_fLA-cIaJ0-9Y" 
+                        className="w-full h-full object-cover"
+                        alt="Profile"
+                    />
+                </div>
+                <span className="text-2xl font-black italic tracking-tighter text-zinc-900 font-heading uppercase">
                     DOKHOTA
-                </Text>
-            </HStack>
+                </span>
+            </div>
 
-            <Flex direction="column" gap={2}>
+            <nav className="flex-1 space-y-2">
                 {navItems.map((item) => {
-                    const isActive = url.startsWith(item.path);
+                    const isActive = url === item.path || (item.path === '/dokkhota-home' && url === '/');
                     return (
-                        <Flex 
+                        <button 
                             key={item.path}
                             onClick={() => router.visit(item.path)}
-                            align="center"
-                            gap={4}
-                            px={6}
-                            py={4}
-                            borderRadius="xl"
-                            cursor="pointer"
-                            bg={isActive ? "#C6FF00" : "transparent"}
-                            color={isActive ? "black" : "brand.on-surface-variant"}
-                            boxShadow={isActive ? "0 4px 15px rgba(198,255,0,0.4)" : "none"}
-                            _hover={!isActive ? { bg: "brand.surface-container-high" } : {}}
-                            transition="all 0.2s"
+                            className={`w-full flex items-center gap-4 px-4 py-4 rounded-2xl transition-all group ${
+                                isActive 
+                                ? 'bg-[#C6FF00] text-black shadow-[0_10px_20px_-5px_rgba(198,255,0,0.4)]' 
+                                : 'text-zinc-500 hover:bg-zinc-50 hover:text-zinc-900'
+                            }`}
                         >
-                            <Box as="span" className={isActive ? "material-symbols-outlined fill-icon" : "material-symbols-outlined"} fontSize="2xl">
+                            <span className={`material-symbols-outlined text-2xl ${isActive ? 'fill-icon' : ''}`}>
                                 {item.icon}
-                            </Box>
-                            <Text fontWeight="bold" fontSize="md">{item.label}</Text>
-                        </Flex>
+                            </span>
+                            <span className="font-black text-sm uppercase tracking-widest">
+                                {item.label}
+                            </span>
+                        </button>
                     );
                 })}
-            </Flex>
-        </Box>
+            </nav>
+
+            <div className="mt-auto bg-zinc-50 rounded-3xl p-6 relative overflow-hidden">
+                <div className="absolute -right-4 -bottom-4 w-24 h-24 bg-[#C6FF00] opacity-10 rounded-full blur-2xl" />
+                <div className="relative z-10 flex items-center gap-3 mb-4">
+                    <span className="material-symbols-outlined text-[#C6FF00]">local_fire_department</span>
+                    <span className="font-black text-xl text-zinc-900">3 দিন</span>
+                </div>
+                <p className="text-xs text-zinc-500 font-medium leading-relaxed">
+                    আপনার দক্ষতা বাড়াতে প্রতিদিন শিখুন!
+                </p>
+            </div>
+        </aside>
     );
 };
+
+const TopAppBar = () => (
+    <header 
+        className="fixed top-0 left-0 w-full z-40 flex items-center justify-between px-6 h-20 bg-white/80 backdrop-blur-3xl shadow-[0_4px_30px_rgba(0,0,0,0.06)] border-b border-zinc-100 lg:hidden"
+    >
+        <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-brand-primary-container shadow-lg">
+                <img 
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqKAuFP6ppaa6eUrO1iZIunb00A9mYW5nJiATwZhyfG9uqefyzup7hs2jB5-4q3A_OpzenKAZkOGbmdodHJJvwHyIyDVe5Ef6D8CDTrJJvUnQn_GlG_IV5lSMaOqyQMLmTpv4qbNAclrXeecxBE6TFf4RfQI5z_OzAwvxyITw_AOtQL5cOB9iJsvXD6_C9l1LKgv02-BJxYcVWzNIyS5ZM2Qycxhz9AxvSOXHsk_s9HCK3-h5bbkaq_33CQLC_fLA-cIaJ0-9Y" 
+                    className="w-full h-full object-cover"
+                    alt="Profile"
+                />
+            </div>
+            <span className="text-2xl font-black italic tracking-tighter text-zinc-900 font-heading uppercase">
+                DOKHOTA
+            </span>
+        </div>
+        
+        <button 
+            className="relative flex items-center justify-center w-10 h-10 rounded-full bg-zinc-100 text-[#C6FF00] hover:opacity-80 transition-opacity"
+        >
+            <span className="material-symbols-outlined">local_fire_department</span>
+            <span className="absolute -top-1 -right-1 bg-red-600 text-white text-[10px] font-bold w-4 h-4 flex items-center justify-center rounded-full shadow-sm">
+                3
+            </span>
+        </button>
+    </header>
+);
 
 const BottomNav = () => {
     const { url } = usePage();
     const navItems = [
         { path: '/dokkhota-home', icon: 'home', label: 'হোম' },
         { path: '/quizzes', icon: 'school', label: 'কুইজ' },
-        { path: '/email-templates', icon: 'handyman', label: 'সরঞ্জাম' }, // Using description icon in UI but handyman label/path for mapping
+        { path: '/tools', icon: 'handyman', label: 'সরঞ্জাম' },
         { path: '/profile', icon: 'person', label: 'প্রোফাইল' },
     ];
 
     return (
-        <Flex 
-            position="fixed" 
-            bottom="0" 
-            w="full" 
-            zIndex="50" 
-            justify="space-around" 
-            align="center" 
-            pt={4} 
-            pb={8} 
-            px={4} 
-            bg="rgba(255, 255, 255, 0.9)" 
-            backdropFilter="blur(24px)"
-            borderTopRadius="3rem"
-            boxShadow="0 -10px 40px rgba(198,255,0,0.08)"
+        <nav 
+            className="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center pt-4 pb-8 px-4 bg-white/90 backdrop-blur-3xl rounded-t-[3rem] shadow-[0_-10px_40px_rgba(198,255,0,0.08)] border-t border-zinc-100 lg:hidden"
         >
             {navItems.map((item) => {
-                const isActive = url.startsWith(item.path);
+                const isActive = url === item.path || (item.path === '/dokkhota-home' && url === '/');
                 
                 if (isActive) {
                     return (
-                        <Flex 
+                        <button 
                             key={item.path}
-                            direction="column" 
-                            align="center" 
-                            justify="center"
-                            bg="#C6FF00"
-                            color="black"
-                            borderRadius="full"
-                            px={5}
-                            py={2}
-                            transform="scale(1.1)"
-                            boxShadow="0 0 20px #C6FF00"
                             onClick={() => router.visit(item.path)}
+                            className="flex flex-col items-center justify-center bg-[#C6FF00] text-black rounded-full px-5 py-2 scale-110 shadow-[0_0_20px_#C6FF00] transition-all"
                         >
-                            <Box as="span" className="material-symbols-outlined fill-icon" fontSize="2xl">{item.icon}</Box>
-                            <Text fontFamily="body" fontWeight="bold" fontSize="10px" textTransform="uppercase" letterSpacing="widest" mt={1}>
+                            <span className="material-symbols-outlined fill-icon text-2xl">{item.icon}</span>
+                            <span className="font-black text-[10px] uppercase tracking-widest mt-1">
                                 {item.label}
-                            </Text>
-                        </Flex>
+                            </span>
+                        </button>
                     )
                 }
 
                 return (
-                    <Flex 
+                    <button 
                         key={item.path}
-                        direction="column" 
-                        align="center" 
-                        justify="center"
-                        color="gray.400"
-                        _hover={{ color: "#C6FF00" }}
-                        transition="colors 0.2s"
                         onClick={() => router.visit(item.path)}
+                        className="flex flex-col items-center justify-center text-zinc-400 hover:text-[#C6FF00] transition-colors"
                     >
-                        <Box as="span" className="material-symbols-outlined" fontSize="2xl">{item.icon}</Box>
-                        <Text fontFamily="body" fontWeight="bold" fontSize="10px" textTransform="uppercase" letterSpacing="widest" mt={1}>
+                        <span className="material-symbols-outlined text-2xl">{item.icon}</span>
+                        <span className="font-black text-[10px] uppercase tracking-widest mt-1">
                             {item.label}
-                        </Text>
-                    </Flex>
+                        </span>
+                    </button>
                 );
             })}
-        </Flex>
+        </nav>
     );
 };
 
-const Layout = ({ children }) => {
-    const isDesktop = useIsDesktop(768);
+const Layout = ({ children, topBar }) => {
+    const isDesktop = useIsDesktop(1024);
 
     return (
-        <Box minH="100vh" bg="#FAFAFA" className="bg-wavy">
-            {isDesktop ? (
-                <>
-                    <Sidebar />
-                    <TopAppBar />
-                    <Box 
-                        ml="280px" 
-                        pt="7rem" 
-                        px={10} 
-                        pb={20}
-                        transition="all 0.3s"
-                    >
-                        <Container maxW="6xl">
-                            {children}
-                        </Container>
-                    </Box>
-                </>
-            ) : (
-                <>
-                    <TopAppBar />
-                    <Box pt="6.5rem" px={4} pb="120px" maxW="lg" mx="auto">
-                        {children}
-                    </Box>
-                    <BottomNav />
-                </>
-            )}
-        </Box>
+        <div className="min-h-screen bg-zinc-50/30 selection:bg-[#C6FF00] selection:text-black font-sans">
+            <div className="bg-wavy fixed inset-0 opacity-40 pointer-events-none" />
+            
+            {isDesktop ? <Sidebar /> : (topBar !== undefined ? topBar : <TopAppBar />)}
+            
+            <main className={`transition-all duration-300 ${isDesktop ? 'ml-72 p-12' : 'pt-24 pb-32 px-4 max-w-lg mx-auto'}`}>
+                <div className={`${isDesktop ? 'max-w-6xl mx-auto' : ''}`}>
+                    {children}
+                </div>
+            </main>
+
+            {!isDesktop && <BottomNav />}
+        </div>
     );
 };
 

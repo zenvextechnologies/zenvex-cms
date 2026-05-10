@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { Box, Heading, Text, Flex, Grid, Image, Button, IconButton, useClipboard, useToast } from '@chakra-ui/react';
 import { router } from '@inertiajs/react';
 import axios from 'axios';
 import Layout from './Layout';
@@ -10,7 +9,6 @@ const EmailTemplates = () => {
     const [templates, setTemplates] = useState([]);
     const [loading, setLoading] = useState(true);
     const [activeCategory, setActiveCategory] = useState('সব');
-    const toast = useToast();
 
     useEffect(() => {
         axios.get('/api/email-templates')
@@ -20,11 +18,6 @@ const EmailTemplates = () => {
             })
             .catch(err => {
                 console.error("Failed to load templates", err);
-                // Fallback dummy data
-                setTemplates([
-                    { id: 1, title: 'ইন্টার্নশিপ আবেদন', category: 'আবেদন', description: 'পেশাদার ইন্টার্নশিপের জন্য ইমেল টেমপ্লেট।', content: 'প্রিয় [নাম], আমি আপনার কোম্পানিতে ইন্টার্নশিপের জন্য আবেদন করছি...' },
-                    { id: 2, title: 'ফলো-আপ ইমেল', category: 'নেটওয়ার্কিং', description: 'ইন্টারভিউয়ের পর ফলো-আপ করার জন্য টেমপ্লেট।', content: 'প্রিয় [নাম], আমার ইন্টারভিউ নেওয়ার জন্য ধন্যবাদ...' },
-                ]);
                 setLoading(false);
             });
     }, []);
@@ -34,87 +27,108 @@ const EmailTemplates = () => {
 
     const handleCopy = (content) => {
         navigator.clipboard.writeText(content);
-        toast({
-            title: "কপি হয়েছে",
-            status: "success",
-            duration: 2000,
-            isClosable: true,
-            position: "bottom"
-        });
+        alert("কপি হয়েছে!");
     };
 
     return (
         <Layout>
-            <Box pb={8} spaceY={12} sx={{ '& > * + *': { marginTop: '3rem' } }}>
-                {/* Introduction Header */}
-                <Box position="relative" bg="brand.surface-container-low" borderRadius="xl" p={{ base: 8, md: 12 }} overflow="hidden" boxShadow="0 4px 30px rgba(0,0,0,0.02)">
-                    <Box position="absolute" right="-10" top="-10" w="40" h="40" bg="brand.primary" opacity={0.2} borderRadius="full" filter="blur(3xl)" />
-                    <Flex position="relative" zIndex={10} flexDir={{ base: 'column', md: 'row' }} align="center" gap={8}>
-                        <Box flex="1">
-                            <Heading as="h2" fontFamily="heading" fontSize={{ base: "3xl", md: "4xl" }} fontWeight="bold" color="brand.on-surface" mb={4} lineHeight="tight">
-                                পেশাদার যোগাযোগ এখন আরও সহজ
-                            </Heading>
-                            <Text fontFamily="body" fontSize="lg" color="brand.on-surface-variant" maxW="2xl">
-                                আমাদের প্রস্তুত করা ইমেল টেমপ্লেটগুলো ব্যবহার করে আত্মবিশ্বাসের সাথে ইন্টার্নশিপের আবেদন, নেটওয়ার্কিং এবং ফলো-আপ করুন।
-                            </Text>
-                        </Box>
-                        <Box w={{ base: '32', md: '48' }} h={{ base: '32', md: '48' }} position="relative" flexShrink={0}>
-                            <Image 
-                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaP6ljoNDCrUN4HXkidrtMmu8FX8l1O24h_uB96qsdlBMel0IKr5vpMhlgZdBxpDK-StsIER0ASXOQlwhBZx-GSZ9b6tG-jwWZ3IHU5LBSjmhAUsBcJKzuBrcAKXIO1WymUzascMKdlcqi0hBNN-UFTv8UMHi6Ownv2EVHJV6Z0w9YiM6H3FYd7zKAkhSt6wHSZ5ADCS9Ma5-6xqAz1Ji9LhUsR4BITXQ-SgBPgHZ3XpvEL9wYKzFhfMsAsgCJDjddL7ndWbod" 
-                                w="full" h="full" objectFit="cover" borderRadius="full" filter="drop-shadow(0 25px 25px rgba(0,0,0,0.15))" mixBlendMode="multiply" border="4px solid rgba(255,255,255,0.5)"
-                            />
-                        </Box>
-                    </Flex>
-                </Box>
+            <div className="flex flex-col min-h-screen w-full">
+                {/* Custom TopAppBar */}
+                <header className="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-6 py-4 bg-white/80 backdrop-blur-3xl shadow-[0_4px_30px_rgba(0,0,0,0.06)] bg-gradient-to-b from-[rgba(237,233,254,0.5)] to-transparent border-b border-zinc-100">
+                    <button 
+                        onClick={() => window.history.back()}
+                        className="w-10 h-10 rounded-full flex items-center justify-center text-[#C6FF00] hover:bg-[#C6FF00]/10 active:scale-95 transition-all"
+                    >
+                        <span className="material-symbols-outlined text-2xl">arrow_back</span>
+                    </button>
+                    <h1 className="text-2xl font-black tracking-tighter text-[#C6FF00] uppercase font-heading">
+                        ইমেল টেমপ্লেট
+                    </h1>
+                    <div className="w-10" />
+                </header>
 
-                {/* Template Categories */}
-                <Flex overflowX="auto" pb={4} gap={3} mx={isDesktop ? "0" : "-4"} px={isDesktop ? "0" : "4"} sx={{ '&::-webkit-scrollbar': { display: 'none' }, msOverflowStyle: 'none', scrollbarWidth: 'none' }}>
-                    {categories.map((cat, idx) => (
-                        <Button 
-                            key={idx}
-                            bg={activeCategory === cat ? "brand.primary" : "brand.surface-container"} 
-                            color={activeCategory === cat ? "brand.on-primary" : "brand.on-surface"} 
-                            fontFamily="body" fontWeight="bold" fontSize="sm" px={6} py={3} borderRadius="full" letterSpacing="wide" 
-                            boxShadow={activeCategory === cat ? "md" : "none"}
-                            _hover={{ bg: activeCategory === cat ? 'brand.primary-dim' : 'brand.surface-container-high' }} 
-                            transition="colors" flexShrink={0}
-                            onClick={() => setActiveCategory(cat)}
-                        >
-                            {cat}
-                        </Button>
-                    ))}
-                </Flex>
+                <main className="flex-1 pt-24 pb-8 px-4 space-y-12">
+                    {/* Introduction Header */}
+                    <section className="relative bg-zinc-50 rounded-xl p-8 overflow-hidden shadow-[0_4px_30px_rgba(0,0,0,0.02)]">
+                        <div className="absolute -right-10 -top-10 w-40 h-40 bg-[#C6FF00] opacity-20 rounded-full blur-3xl" />
+                        <div className="relative z-10 flex flex-col md:flex-row items-center gap-8">
+                            <div className="flex-1">
+                                <h2 className="text-3xl font-black text-zinc-900 mb-4 leading-tight font-heading">
+                                    পেশাদার যোগাযোগ এখন আরও সহজ
+                                </h2>
+                                <p className="text-lg text-zinc-500 font-medium max-w-2xl">
+                                    আমাদের প্রস্তুত করা ইমেল টেমপ্লেটগুলো ব্যবহার করে আত্মবিশ্বাসের সাথে ইন্টার্নশিপের আবেদন, নেটওয়ার্কিং এবং ফলো-আপ করুন।
+                                </p>
+                            </div>
+                            <div className="w-32 h-32 md:w-48 md:h-48 relative flex-shrink-0">
+                                <img 
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaP6ljoNDCrUN4HXkidrtMmu8FX8l1O24h_uB96qsdlBMel0IKr5vpMhlgZdBxpDK-StsIER0ASXOQlwhBZx-GSZ9b6tG-jwWZ3IHU5LBSjmhAUsBcJKzuBrcAKXIO1WymUzascMKdlcqi0hBNN-UFTv8UMHi6Ownv2EVHJV6Z0w9YiM6H3FYd7zKAkhSt6wHSZ5ADCS9Ma5-6xqAz1Ji9LhUsR4BITXQ-SgBPgHZ3XpvEL9wYKzFhfMsAsgCJDjddL7ndWbod" 
+                                    className="w-full h-full object-cover rounded-full shadow-[0_25px_25px_rgba(0,0,0,0.15)] mix-blend-multiply border-4 border-white/50"
+                                    alt="Email Intro"
+                                />
+                            </div>
+                        </div>
+                    </section>
 
-                {/* Template List */}
-                <Grid templateColumns={isDesktop ? 'repeat(2, 1fr)' : 'repeat(1, 1fr)'} gap={6}>
-                    {loading ? (
-                        <Text color="brand.on-surface-variant">লোড হচ্ছে...</Text>
-                    ) : (
-                        filteredTemplates.map((template, idx) => (
-                            <Flex key={template.id} as="article" flexDir="column" bg="brand.surface-container-lowest" borderRadius="xl" p={6} position="relative" overflow="hidden" role="group" transition="box-shadow 0.3s" _hover={{ boxShadow: 'md' }}>
-                                <Box position="absolute" top="0" right="0" w="24" h="24" bg={idx % 2 === 0 ? "rgba(76,100,0,0.1)" : "rgba(98,85,123,0.1)"} borderBottomLeftRadius="full" zIndex={0} />
-                                <Box position="relative" zIndex={10} flex="1">
-                                    <Flex align="flex-start" justify="space-between" mb={4}>
-                                        <Heading as="h3" fontFamily="heading" fontWeight="bold" fontSize="xl" color="brand.on-surface" pr={4}>{template.title}</Heading>
-                                        <Box as="span" className="material-symbols-outlined" color={idx % 2 === 0 ? "brand.primary" : "brand.secondary"} bg={idx % 2 === 0 ? "rgba(76,100,0,0.1)" : "rgba(98,85,123,0.1)"} p={2} borderRadius="full">mail</Box>
-                                    </Flex>
-                                    <Text fontFamily="body" fontSize="sm" color="brand.on-surface-variant" mb={6} noOfLines={3}>
-                                        {template.description}
-                                    </Text>
-                                </Box>
-                                <Flex gap={3} mt="auto" pt={4} borderTop="1px solid" borderColor="rgba(171,173,174,0.15)" position="relative" zIndex={10}>
-                                    <Button onClick={() => handleCopy(template.content)} flex="1" bg="brand.secondary-container" color="brand.on-secondary-container" fontFamily="body" fontWeight="semibold" fontSize="sm" py={2.5} px={4} borderRadius="full" _hover={{ bg: 'brand.secondary-fixed-dim' }} transition="colors" leftIcon={<Box as="span" className="material-symbols-outlined" fontSize="sm">content_copy</Box>}>
-                                        কপি করুন
-                                    </Button>
-                                    <Button flex="1" bgGradient="linear(to-r, brand.primary, brand.primary-container)" color="brand.on-primary" fontFamily="body" fontWeight="bold" fontSize="sm" py={2.5} px={4} borderRadius="full" boxShadow="sm" _hover={{ boxShadow: 'md' }} transition="all 0.3s">
-                                        ব্যবহার করুন
-                                    </Button>
-                                </Flex>
-                            </Flex>
-                        ))
-                    )}
-                </Grid>
-            </Box>
+                    {/* Template Categories */}
+                    <section className="flex overflow-x-auto pb-4 gap-3 -mx-4 px-4 scrollbar-none">
+                        {categories.map((cat, idx) => (
+                            <button 
+                                key={idx}
+                                onClick={() => setActiveCategory(cat)}
+                                className={`px-6 py-3 rounded-full font-black text-sm uppercase tracking-wider flex-shrink-0 transition-colors ${
+                                    activeCategory === cat 
+                                    ? 'bg-[#C6FF00] text-black shadow-md' 
+                                    : 'bg-zinc-100 text-zinc-800 hover:bg-zinc-200'
+                                }`}
+                            >
+                                {cat}
+                            </button>
+                        ))}
+                    </section>
+
+                    {/* Template Grid */}
+                    <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {loading ? (
+                            <p className="text-zinc-500">লোড হচ্ছে...</p>
+                        ) : (
+                            filteredTemplates.map((template, idx) => (
+                                <article 
+                                    key={template.id} 
+                                    className="flex flex-col bg-white rounded-xl p-6 relative overflow-hidden group hover:shadow-md transition-shadow border border-zinc-100"
+                                >
+                                    <div className={`absolute top-0 right-0 w-24 h-24 ${idx % 2 === 0 ? "bg-[#C6FF00]/10" : "bg-zinc-100"} rounded-bl-full z-0`} />
+                                    <div className="relative z-10 flex-1">
+                                        <div className="flex items-start justify-between mb-4">
+                                            <h3 className="text-xl font-black text-zinc-900 pr-4 font-heading">{template.title}</h3>
+                                            <div className={`w-10 h-10 flex items-center justify-center rounded-full ${idx % 2 === 0 ? "bg-[#C6FF00]/10 text-[#C6FF00]" : "bg-zinc-100 text-zinc-400"}`}>
+                                                <span className="material-symbols-outlined">mail</span>
+                                            </div>
+                                        </div>
+                                        <p className="text-sm text-zinc-500 font-medium mb-6 line-clamp-3">
+                                            {template.description}
+                                        </p>
+                                    </div>
+                                    <div className="relative z-10 flex gap-3 mt-auto pt-4 border-t border-zinc-100">
+                                        <button 
+                                            onClick={() => handleCopy(template.content)}
+                                            className="flex-1 flex items-center justify-center gap-2 bg-brand-secondary-container text-brand-on-secondary-container font-black text-sm py-2.5 px-4 rounded-full hover:bg-zinc-200 transition-colors"
+                                        >
+                                            <span className="material-symbols-outlined text-sm">content_copy</span>
+                                            কপি করুন
+                                        </button>
+                                        <button 
+                                            className="flex-1 bg-gradient-to-r from-[#C6FF00] to-[#4C6400] text-black font-black text-sm py-2.5 px-4 rounded-full shadow-sm hover:shadow-md transition-all"
+                                        >
+                                            ব্যবহার করুন
+                                        </button>
+                                    </div>
+                                </article>
+                            ))
+                        )}
+                    </section>
+                </main>
+            </div>
         </Layout>
     );
 };

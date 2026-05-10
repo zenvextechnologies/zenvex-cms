@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { Box, Heading, Text, Flex, Grid, Image, Button, IconButton, Spinner, Center } from '@chakra-ui/react';
 import { router } from '@inertiajs/react';
 import axios from 'axios';
 import Layout from './Layout';
@@ -18,23 +17,6 @@ const InterviewGuide = () => {
             })
             .catch(err => {
                 console.error("Failed to load interview guide data", err);
-                // Fallback dummy data
-                setData({
-                    checklist: [
-                        { id: 1, text: 'কোম্পানি রিসার্চ করুন', status: 'done' },
-                        { id: 2, text: 'পোশাক নির্বাচন করুন', status: 'pending' },
-                        { id: 3, text: 'রেজুমে প্রিন্ট করুন', status: 'pending' },
-                    ],
-                    questions: [
-                        { id: 1, question: 'আপনার সম্পর্কে কিছু বলুন' },
-                        { id: 2, question: 'আমাদের কোম্পানিতে কেন কাজ করতে চান?' },
-                    ],
-                    bodyLanguage: [
-                        { id: 1, icon: 'visibility', title: 'আই কন্ট্যাক্ট', desc: 'কথা বলার সময় চোখের দিকে তাকিয়ে কথা বলুন।' },
-                        { id: 2, icon: 'accessibility', title: 'সোজা হয়ে বসা', desc: 'সোজা হয়ে বসুন, যা আত্মবিশ্বাস প্রকাশ করে।' },
-                        { id: 3, icon: 'sentiment_satisfied', title: 'হাসি', desc: 'স্বাভাবিক হাসি বজায় রাখুন।' },
-                    ]
-                });
                 setLoading(false);
             });
     }, []);
@@ -42,9 +24,9 @@ const InterviewGuide = () => {
     if (loading) {
         return (
             <Layout>
-                <Center h="70vh">
-                    <Spinner size="xl" color="brand.primary" />
-                </Center>
+                <div className="flex items-center justify-center h-[70vh]">
+                    <div className="animate-spin rounded-full h-12 w-12 border-t-4 border-[#C6FF00]"></div>
+                </div>
             </Layout>
         );
     }
@@ -52,105 +34,133 @@ const InterviewGuide = () => {
     if (!data) {
         return (
             <Layout>
-                <Center h="70vh">
-                    <Text>Data not found.</Text>
-                </Center>
+                <div className="flex items-center justify-center h-[70vh]">
+                    <p className="text-zinc-500">Data not found.</p>
+                </div>
             </Layout>
         );
     }
 
     return (
         <Layout>
-            <Box pb={8} spaceY={12} pt={{ base: 4, md: 8 }} sx={{ '& > * + *': { marginTop: '3rem' } }}>
-                {/* Preparation Checklist Hero */}
-                <Box position="relative" bg="brand.surface-container-low" borderRadius="xl" p={{ base: 8, md: 12 }} overflow="hidden">
-                    <Box position="absolute" right="-10" top="-10" w="48" h="48" bg="brand.primary-container" opacity={0.4} borderRadius="full" filter="blur(3xl)" />
-                    <Flex position="relative" zIndex={10} flexDir={{ base: 'column', md: 'row' }} gap={12} align="flex-start">
-                        <Box flex="1" spaceY={6} sx={{ '& > * + *': { marginTop: '1.5rem' } }}>
-                            <Box>
-                                <Heading as="h2" fontFamily="heading" fontSize={{ base: "3xl", md: "4xl" }} fontWeight="bold" color="brand.on-surface" mb={2}>
-                                    প্রস্তুতি চেকলিস্ট
-                                </Heading>
-                                <Text color="brand.on-surface-variant">ইন্টারভিউর আগে এই বিষয়গুলো নিশ্চিত করুন</Text>
-                            </Box>
-                            <Flex as="ul" flexDir="column" gap={4}>
-                                {data.checklist.map(item => (
-                                    <Flex key={item.id} as="li" align="center" gap={4} bg="brand.surface" borderRadius="lg" p={4} boxShadow="sm" border="1px solid" borderColor="rgba(171,173,174,0.15)">
-                                        <Flex w="8" h="8" borderRadius="full" bg={item.status === 'done' ? "brand.primary-container" : "brand.surface-variant"} color={item.status === 'done' ? "brand.on-primary-container" : "brand.on-surface-variant"} align="center" justify="center">
-                                            <Box as="span" className="material-symbols-outlined" fontSize="sm">{item.status === 'done' ? 'check' : 'pending'}</Box>
-                                        </Flex>
-                                        <Text fontWeight="medium" color="brand.on-surface">{item.text}</Text>
-                                    </Flex>
-                                ))}
-                            </Flex>
-                        </Box>
-                        <Flex w={{ base: 'full', md: '40%' }} justify="center" align="center">
-                            <Image 
-                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZxWnJIKYB2jBEWkImrYOqiwPPVsepibzB2yQJaRuLDoY9EOE70fjpb8mUABXaw4f0DIbbW0lHa9PCgYNz_Q19XqDQszN4_ynse0OCOIyZse4y4Xo3AhbRgiDPbn_vuvJYwAopunQT244NfhIU_UDe-wFhgtD-dt-K-0BKzGWr7DBIGJUNg1JMyKx4zpjAVI0VxiWHswMZlpLOF_PYXUxLRpvsXKc6S3usT2xzBAnQOhjtzYmrkkTQVXstZdQcmp7NGZn4eOca" 
-                                w="full" h="auto" borderRadius="xl" objectFit="cover" boxShadow="0 10px 30px rgba(0,0,0,0.1)" border="4px solid white" transform="rotate(2deg)"
-                            />
-                        </Flex>
-                    </Flex>
-                </Box>
+            <div className="flex flex-col min-h-screen w-full">
+                {/* Custom TopAppBar */}
+                <header className="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-6 py-4 bg-white/80 backdrop-blur-3xl shadow-[0_20px_40px_rgba(0,0,0,0.06)] border-b border-zinc-100">
+                    <button 
+                        onClick={() => window.history.back()}
+                        className="w-10 h-10 rounded-full flex items-center justify-center text-zinc-900 hover:bg-[#C6FF00]/10 transition-colors"
+                    >
+                        <span className="material-symbols-outlined text-2xl">arrow_back</span>
+                    </button>
+                    <h1 className="text-lg font-black tracking-tight text-zinc-900 font-heading">
+                        ইন্টারভিউ গাইড
+                    </h1>
+                    <div className="w-10 h-10 rounded-full overflow-hidden bg-zinc-100 p-1 border border-zinc-200">
+                        <img 
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdniPaBA9yw7R7ARoI94HvRFpTq-tH2YecItdJwvZzYZzzrvvb4cN4M7LBwuImIIDktct7vwiph-kar1_hNwifJ-MWQWFFnCeCc37ycvhY8x5t-eipocNl1489Op61l0hZG8wcHlrKEv87L8FsmJ6Lk_ilGeD-tK7vbr34Vwatpy1PGM28RFUiyL5WS3urYCIQoISVtLRojscYXdHgKnxnjscMqZl_R6f-UPlpHvNh1k7aR1vh0WxMNZfeZgthkXF3zxyPdiTa" 
+                            className="w-full h-full object-cover rounded-full"
+                            alt="Profile"
+                        />
+                    </div>
+                </header>
 
-                {/* Common Questions */}
-                <Box as="section" spaceY={6} sx={{ '& > * + *': { marginTop: '1.5rem' } }}>
-                    <Heading as="h2" fontFamily="heading" fontSize="2xl" fontWeight="bold" color="brand.on-surface" display="flex" alignItems="center" gap={3}>
-                        <Box as="span" className="material-symbols-outlined" color="brand.primary">forum</Box>
-                        সাধারণ প্রশ্ন
-                    </Heading>
-                    <Grid templateColumns={isDesktop ? 'repeat(2, 1fr)' : 'repeat(1, 1fr)'} gap={6}>
-                        {data.questions.map(q => (
-                            <Flex key={q.id} flexDir="column" justify="space-between" bg="brand.surface-container-highest" borderRadius="lg" p={6} boxShadow="sm" _hover={{ boxShadow: 'md' }} transition="box-shadow 0.2s">
-                                <Heading as="h3" fontSize="xl" fontWeight="bold" color="brand.on-surface" mb={4}>{q.question}</Heading>
-                                <Flex justify="flex-end" mt={4}>
-                                    <Button onClick={() => router.visit('/quizzes')} bg="brand.secondary-container" color="brand.on-secondary-container" px={6} py={6} borderRadius="full" fontWeight="semibold" _hover={{ bg: 'brand.secondary-fixed-dim' }} transition="colors" rightIcon={<Box as="span" className="material-symbols-outlined" fontSize="sm">arrow_forward</Box>}>
-                                        টিপস দেখুন
-                                    </Button>
-                                </Flex>
-                            </Flex>
-                        ))}
-                    </Grid>
-                </Box>
+                <main className="flex-1 pt-24 pb-8 px-4 space-y-12">
+                    {/* Preparation Checklist Hero */}
+                    <section className="relative bg-zinc-50 rounded-xl p-8 overflow-hidden">
+                        <div className="absolute -right-10 -top-10 w-48 h-48 bg-brand-primary-container opacity-40 rounded-full blur-3xl" />
+                        <div className="relative z-10 flex flex-col md:flex-row gap-8 items-start">
+                            <div className="flex-1 space-y-6">
+                                <div>
+                                    <h2 className="text-3xl font-black text-zinc-900 mb-2 font-heading">
+                                        প্রস্তুতি চেকলিস্ট
+                                    </h2>
+                                    <p className="text-zinc-500 font-medium">ইন্টারভিউর আগে এই বিষয়গুলো নিশ্চিত করুন</p>
+                                </div>
+                                <ul className="flex flex-col gap-4">
+                                    {data.checklist.map(item => (
+                                        <li key={item.id} className="flex items-center gap-4 bg-white rounded-lg p-4 shadow-sm border border-zinc-100">
+                                            <div className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${
+                                                item.status === 'done' 
+                                                ? 'bg-brand-primary-container text-black' 
+                                                : 'bg-zinc-100 text-zinc-400'
+                                            }`}>
+                                                <span className="material-symbols-outlined text-sm">{item.status === 'done' ? 'check' : 'pending'}</span>
+                                            </div>
+                                            <span className="font-bold text-zinc-800">{item.text}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                            <div className="w-full md:w-1/3 flex justify-center">
+                                <img 
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZxWnJIKYB2jBEWkImrYOqiwPPVsepibzB2yQJaRuLDoY9EOE70fjpb8mUABXaw4f0DIbbW0lHa9PCgYNz_Q19XqDQszN4_ynse0OCOIyZse4y4Xo3AhbRgiDPbn_vuvJYwAopunQT244NfhIU_UDe-wFhgtD-dt-K-0BKzGWr7DBIGJUNg1JMyKx4zpjAVI0VxiWHswMZlpLOF_PYXUxLRpvsXKc6S3usT2xzBAnQOhjtzYmrkkTQVXstZdQcmp7NGZn4eOca" 
+                                    className="w-full h-auto rounded-xl shadow-xl border-4 border-white transform rotate-2 hover:rotate-0 transition-transform duration-500"
+                                    alt="Guide Hero"
+                                />
+                            </div>
+                        </div>
+                    </section>
 
-                {/* Body Language Tips */}
-                <Box as="section" bg="brand.secondary-container" borderRadius="xl" p={{ base: 8, md: 12 }} position="relative" overflow="hidden">
-                    <Box position="absolute" left="-20" bottom="0" w="64" h="64" bg="rgba(255,255,255,0.3)" borderRadius="full" filter="blur(3xl)" />
-                    <Box position="relative" zIndex={10}>
-                        <Heading as="h2" fontFamily="heading" fontSize="2xl" fontWeight="bold" color="brand.on-secondary-container" mb={8} display="flex" alignItems="center" gap={3}>
-                            <Box as="span" className="material-symbols-outlined">accessibility_new</Box>
-                            বডি ল্যাঙ্গুয়েজ টিপস
-                        </Heading>
-                        <Grid templateColumns={isDesktop ? 'repeat(3, 1fr)' : 'repeat(1, 1fr)'} gap={6}>
-                            {data.bodyLanguage.map((item, idx) => {
-                                const rotations = ["-6deg", "6deg", "0deg"];
-                                return (
-                                    <Flex key={item.id} flexDir="column" align="center" textAlign="center" bg="rgba(255,255,255,0.6)" backdropFilter="blur(12px)" borderRadius="lg" p={6} boxShadow="sm">
-                                        <Flex w="16" h="16" bg="brand.primary-container" color="brand.on-primary-container" borderRadius="full" align="center" justify="center" mb={4} transform={`rotate(${rotations[idx % 3]})`} boxShadow="lg">
-                                            <Box as="span" className="material-symbols-outlined" fontSize="3xl">{item.icon}</Box>
-                                        </Flex>
-                                        <Heading as="h4" fontWeight="bold" fontSize="md" color="brand.on-surface" mb={2}>{item.title}</Heading>
-                                        <Text fontSize="sm" color="brand.on-surface-variant">{item.desc}</Text>
-                                    </Flex>
-                                );
-                            })}
-                        </Grid>
-                    </Box>
-                </Box>
+                    {/* Common Questions */}
+                    <section className="space-y-6">
+                        <h2 className="text-2xl font-black text-zinc-900 flex items-center gap-3 font-heading">
+                            <span className="material-symbols-outlined text-[#C6FF00]">forum</span>
+                            সাধারণ প্রশ্ন
+                        </h2>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            {data.questions.map(q => (
+                                <div key={q.id} className="flex flex-col justify-between bg-zinc-100 rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow">
+                                    <h3 className="text-xl font-black text-zinc-900 mb-4 font-heading">{q.question}</h3>
+                                    <div className="flex justify-end">
+                                        <button className="bg-brand-secondary-container text-brand-on-secondary-container px-6 py-3 rounded-full font-black text-sm hover:bg-zinc-200 transition-colors flex items-center gap-2">
+                                            টিপস দেখুন
+                                            <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </section>
 
-                {/* Mock Interview CTA */}
-                <Flex as="section" flexDir="column" align="center" textAlign="center" bg="brand.primary" color="brand.on-primary" borderRadius="xl" p={{ base: 8, md: 16 }} position="relative" overflow="hidden" boxShadow="lg">
-                    <Box position="absolute" inset={0} bgGradient="linear(to-r, brand.primary, brand.primary-container)" opacity={0.2} />
-                    <Flex position="relative" zIndex={10} flexDir="column" align="center" spaceY={6} sx={{ '& > * + *': { marginTop: '1.5rem' } }}>
-                        <Box as="span" className="material-symbols-outlined" fontSize="6xl">video_camera_front</Box>
-                        <Heading as="h2" fontFamily="heading" fontSize="4xl" fontWeight="bold">মক ইন্টারভিউ</Heading>
-                        <Text maxW="md" opacity={0.9} fontSize="lg">আমাদের বিশেষজ্ঞ মেন্টরদের সাথে একটি ডেমো ইন্টারভিউ দিয়ে আপনার প্রস্তুতি যাচাই করুন।</Text>
-                        <Button bg="white" color="brand.primary" px={10} py={8} borderRadius="xl" fontWeight="bold" fontSize="xl" _hover={{ bg: 'gray.100' }} transition="colors" boxShadow="md" mt={4}>
-                            সেশন বুক করুন
-                        </Button>
-                    </Flex>
-                </Flex>
-            </Box>
+                    {/* Body Language Tips */}
+                    <section className="bg-brand-secondary-container rounded-xl p-8 relative overflow-hidden">
+                        <div className="absolute -left-20 bottom-0 w-64 h-64 bg-white/30 rounded-full blur-3xl" />
+                        <div className="relative z-10">
+                            <h2 className="text-2xl font-black text-brand-on-secondary-container mb-8 flex items-center gap-3 font-heading">
+                                <span className="material-symbols-outlined">accessibility_new</span>
+                                বডি ল্যাঙ্গুয়েজ টিপস
+                            </h2>
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                {data.bodyLanguage.map((item, idx) => {
+                                    const rotations = ["-rotate-6", "rotate-6", "rotate-0"];
+                                    return (
+                                        <div key={item.id} className="flex flex-col items-center text-center bg-white/60 backdrop-blur-md rounded-lg p-6 shadow-sm">
+                                            <div className={`w-16 h-16 bg-brand-primary-container text-black rounded-full flex items-center justify-center mb-4 transform ${rotations[idx % 3]} shadow-lg`}>
+                                                <span className="material-symbols-outlined text-3xl">{item.icon}</span>
+                                            </div>
+                                            <h4 className="font-black text-zinc-900 mb-2 font-heading">{item.title}</h4>
+                                            <p className="text-sm text-zinc-500 font-medium">{item.desc}</p>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Mock Interview CTA */}
+                    <section className="relative bg-[#C6FF00] text-black rounded-xl p-8 flex flex-col items-center text-center overflow-hidden shadow-lg group">
+                        <div className="absolute inset-0 bg-gradient-to-r from-[#C6FF00] to-[#4C6400] opacity-20 z-0" />
+                        <div className="relative z-10 flex flex-col items-center gap-6">
+                            <span className="material-symbols-outlined text-5xl">video_camera_front</span>
+                            <h2 className="text-3xl font-black font-heading">মক ইন্টারভিউ</h2>
+                            <p className="max-w-md font-medium opacity-90">আমাদের বিশেষজ্ঞ মেন্টরদের সাথে একটি ডেমো ইন্টারভিউ দিয়ে আপনার প্রস্তুতি যাচাই করুন।</p>
+                            <button className="bg-white text-black px-8 py-4 rounded-xl font-black text-lg hover:bg-zinc-100 transition-colors shadow-md mt-4">
+                                সেশন বুক করুন
+                            </button>
+                        </div>
+                    </section>
+                </main>
+            </div>
         </Layout>
     );
 };

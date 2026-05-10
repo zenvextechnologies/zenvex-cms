@@ -40,6 +40,64 @@
     --ring: 217.2 91.2% 59.8%;
 
     --radius: 1rem;
+
+    /* Dokkhota Brand Tokens (from original Chakra theme) */
+    --dokkhota-primary: #4c6400;
+    --dokkhota-on-primary: #dfff8f;
+    --dokkhota-primary-container: #c5fe00;
+    --dokkhota-on-primary-container: #485e00;
+    --dokkhota-primary-fixed: #c5fe00;
+    --dokkhota-on-primary-fixed: #384b00;
+    
+    --dokkhota-secondary: #62557b;
+    --dokkhota-secondary-container: #decdfa;
+    --dokkhota-on-secondary-container: #4f4368;
+    
+    --dokkhota-tertiary: #5c5b5b;
+    --dokkhota-tertiary-container: #ffffff;
+    --dokkhota-on-tertiary-container: #636262;
+    
+    --dokkhota-surface: #f5f6f7;
+    --dokkhota-surface-variant: #dadddf;
+    --dokkhota-on-surface: #2c2f30;
+    --dokkhota-on-surface-variant: #595c5d;
+    --dokkhota-surface-container: #e6e8ea;
+    --dokkhota-surface-container-low: #eff1f2;
+    --dokkhota-surface-container-highest: #dadddf;
+    
+    --dokkhota-error: #b02500;
+    --dokkhota-on-error: #ffefec;
+    --dokkhota-error-container: #f95630;
+    --dokkhota-on-error-container: #520c00;
+
+    /* Custom Color Utilities */
+    --color-brand-primary: var(--dokkhota-primary);
+    --color-brand-on-primary: var(--dokkhota-on-primary);
+    --color-brand-primary-container: var(--dokkhota-primary-container);
+    --color-brand-on-primary-container: var(--dokkhota-on-primary-container);
+    --color-brand-primary-fixed: var(--dokkhota-primary-fixed);
+    --color-brand-on-primary-fixed: var(--dokkhota-on-primary-fixed);
+
+    --color-brand-secondary: var(--dokkhota-secondary);
+    --color-brand-secondary-container: var(--dokkhota-secondary-container);
+    --color-brand-on-secondary-container: var(--dokkhota-on-secondary-container);
+
+    --color-brand-tertiary: var(--dokkhota-tertiary);
+    --color-brand-tertiary-container: var(--dokkhota-tertiary-container);
+    --color-brand-on-tertiary-container: var(--dokkhota-on-tertiary-container);
+
+    --color-brand-surface: var(--dokkhota-surface);
+    --color-brand-surface-variant: var(--dokkhota-surface-variant);
+    --color-brand-on-surface: var(--dokkhota-on-surface);
+    --color-brand-on-surface-variant: var(--dokkhota-on-surface-variant);
+    --color-brand-surface-container: var(--dokkhota-surface-container);
+    --color-brand-surface-container-low: var(--dokkhota-surface-container-low);
+    --color-brand-surface-container-highest: var(--dokkhota-surface-container-highest);
+
+    --color-brand-error: var(--dokkhota-error);
+    --color-brand-on-error: var(--dokkhota-on-error);
+    --color-brand-error-container: var(--dokkhota-error-container);
+    --color-brand-on-error-container: var(--dokkhota-on-error-container);
 }
 
 /* ─ S Builder responsive class safelist ──────────────── */
@@ -221,4 +279,17 @@
         animation-play-state: paused;
     }
 
+    .bg-wavy {
+        background-color: #fafafa;
+        background-image: radial-gradient(#e5e7eb 0.5px, transparent 0.5px);
+        background-size: 20px 20px;
+    }
+
+    .dokkhota-glow {
+        box-shadow: 0 0 20px var(--dokkhota-primary);
+    }
+
+    .fill-icon {
+        font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
 }
