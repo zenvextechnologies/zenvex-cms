@@ -53,31 +53,31 @@ class PageController extends Controller
      */
     public function dokkhotaHomePage()
     {
-        return Inertia::render('dokkhota-app/pages/Home');
+        return Inertia::render('DokkhotaApp/Home');
     }
 
     public function emailWriting()
     {
-        return Inertia::render('dokkhota-app/pages/EmailWriting');
+        return Inertia::render('DokkhotaApp/EmailWriting');
     }
 
     public function quizzes()
     {
-        return Inertia::render('dokkhota-app/pages/Quizzes');
+        return Inertia::render('DokkhotaApp/Quizzes');
     }
 
     public function emailTemplates()
     {
-        return Inertia::render('dokkhota-app/pages/EmailTemplates');
+        return Inertia::render('DokkhotaApp/EmailTemplates');
     }
 
     public function dictionary()
     {
-        return Inertia::render('dokkhota-app/pages/Dictionary');
+        return Inertia::render('DokkhotaApp/Dictionary');
     }
 
     public function interviewGuide()
     {
-        return Inertia::render('dokkhota-app/pages/InterviewGuide');
+        return Inertia::render('DokkhotaApp/InterviewGuide');
     }
 }
