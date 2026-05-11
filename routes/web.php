@@ -80,6 +80,7 @@ Route::prefix('krishishathi')->group(function () {
     Route::get('/voice-qa', fn () => Inertia::render('KrishiShathi/VoiceQA'));
     Route::get('/my-crops', fn () => Inertia::render('KrishiShathi/MyCrops'));
     Route::get('/profile', fn () => Inertia::render('KrishiShathi/Profile'));
+    Route::post('/identify', [HomeController::class, 'identifyPlant'])->name('krishishathi.identify');
 });
 
 // ============================================
