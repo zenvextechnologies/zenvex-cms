@@ -10,6 +10,7 @@ const Sidebar = () => {
         { path: '/krishishathi/crop-scan', icon: 'center_focus_strong', label: 'স্ক্যান' },
         { path: '/krishishathi/market-prices', icon: 'trending_up', label: 'বাজার দর' },
         { path: '/krishishathi/voice-qa', icon: 'mic', label: 'ভয়েস প্রশ্ন' },
+        { path: '/krishishathi/fertilizer-calculator', icon: 'calculate', label: 'সার ক্যালকুলেটর' },
         { path: '/krishishathi/my-crops', icon: 'potted_plant', label: 'আমার ফসল' },
         { path: '/krishishathi/profile', icon: 'person', label: 'প্রোফাইল' },
     ];
@@ -95,6 +96,7 @@ const BottomNav = () => {
         { path: '/krishishathi/home', icon: 'grid_view', label: 'হোম' },
         { path: '/krishishathi/crop-scan', icon: 'center_focus_strong', label: 'স্ক্যান' },
         { path: '/krishishathi/market-prices', icon: 'trending_up', label: 'বাজার দর' },
+        { path: '/krishishathi/fertilizer-calculator', icon: 'calculate', label: 'সার' },
         { path: '/krishishathi/profile', icon: 'person', label: 'প্রোফাইল' },
     ];
 

@@ -1,100 +1,112 @@
-import React from 'react';
+import React, { useState } from 'react';
 import KrishiLayout from './KrishiLayout';
 import { Head } from '@inertiajs/react';
 
 const CropScan = () => {
+    const [scanned, setScanned] = useState(true);
+
     return (
         <KrishiLayout>
             <Head title="KrishiShathi - ফসল পরীক্ষা" />
-            
-            <div className="flex flex-col h-[calc(100vh-160px)] lg:h-auto gap-8 pb-12">
-                {/* Background Camera Feed Simulation */}
-                <div className="absolute inset-0 z-0 lg:relative lg:h-[600px] lg:rounded-[3rem] overflow-hidden shadow-2xl border border-white/5">
-                    <img 
-                        src="https://images.unsplash.com/photo-1530507629858-e4977d30e9e0?auto=format&fit=crop&q=80&w=1200" 
-                        alt="Crop Camera Feed" 
-                        className="w-full h-full object-cover opacity-40"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-b from-[#080808]/80 via-transparent to-[#080808]" />
-                    
-                    {/* Viewfinder Overlay */}
-                    <div className="absolute inset-12 lg:inset-20 border-[2px] border-transparent flex items-center justify-center">
-                        <div className="absolute top-0 left-0 w-16 h-16 border-t-4 border-l-4 border-[#CCFF00] rounded-tl-[2rem] shadow-[0_0_20px_rgba(204,255,0,0.5)]" />
-                        <div className="absolute top-0 right-0 w-16 h-16 border-t-4 border-r-4 border-[#CCFF00] rounded-tr-[2rem] shadow-[0_0_20px_rgba(204,255,0,0.5)]" />
-                        <div className="absolute bottom-0 left-0 w-16 h-16 border-b-4 border-l-4 border-[#CCFF00] rounded-bl-[2rem] shadow-[0_0_20px_rgba(204,255,0,0.5)]" />
-                        <div className="absolute bottom-0 right-0 w-16 h-16 border-b-4 border-r-4 border-[#CCFF00] rounded-br-[2rem] shadow-[0_0_20px_rgba(204,255,0,0.5)]" />
-                        
-                        {/* Scan Line */}
-                        <div className="w-full h-[2px] bg-[#CCFF00] shadow-[0_0_25px_#CCFF00] opacity-60 animate-scan-slow" />
+
+            {/* Full-Height Camera Interface */}
+            <div className="relative flex flex-col -mx-6 -mt-4" style={{ minHeight: 'calc(100vh - 140px)' }}>
+
+                {/* Viewfinder Area */}
+                <div className="relative flex-1 overflow-hidden flex flex-col items-center justify-center p-6" style={{ background: '#0e0e0e' }}>
+
+                    {/* Simulated Camera Feed Background */}
+                    <div className="absolute inset-0 opacity-40" style={{
+                        backgroundImage: "url('https://images.unsplash.com/photo-1530507629858-e4977d30e9e0?auto=format&fit=crop&q=80&w=1200')",
+                        backgroundSize: 'cover',
+                        backgroundPosition: 'center',
+                    }} />
+
+                    {/* Guidance Card (Top) */}
+                    <div className="absolute top-4 left-1/2 -translate-x-1/2 w-[90%] max-w-sm rounded-xl p-3 flex items-center justify-around z-20 border border-white/10" style={{ background: 'rgba(18,18,18,0.8)', backdropFilter: 'blur(20px)' }}>
+                        <div className="flex flex-col items-center gap-1">
+                            <span className="material-symbols-outlined text-sm" style={{ color: '#c3f400' }}>lightbulb</span>
+                            <span className="text-[10px] font-medium text-white/50">সঠিক আলো ব্যবহার করুন</span>
+                        </div>
+                        <div className="w-px h-8 bg-white/10" />
+                        <div className="flex flex-col items-center gap-1">
+                            <span className="material-symbols-outlined text-sm" style={{ color: '#c3f400' }}>center_focus_strong</span>
+                            <span className="text-[10px] font-medium text-white/50">পাতার উপর ফোকাস করুন</span>
+                        </div>
                     </div>
 
-                    {/* Diagnostic Results Card (Floating) */}
-                    <div className="absolute bottom-10 left-6 right-6 lg:left-12 lg:right-12 bg-[#0D0D0D]/90 backdrop-blur-3xl rounded-[2.5rem] border border-white/10 p-8 flex items-center gap-6 shadow-2xl animate-in fade-in slide-in-from-bottom-8">
-                        <div className="w-20 h-20 rounded-2xl overflow-hidden shrink-0 border border-white/10 shadow-lg">
-                            <img 
-                                src="https://images.unsplash.com/photo-1599420186946-7b6fb4e297f0?auto=format&fit=crop&q=80&w=200" 
-                                alt="Leaf Sample" 
-                                className="w-full h-full object-cover"
-                            />
-                        </div>
-                        <div className="flex-1 space-y-3">
-                            <div className="flex justify-between items-center">
-                                <h3 className="text-[#CCFF00] font-black text-lg tracking-tight uppercase">ধান ব্লাইট শনাক্ত</h3>
-                                <span className="bg-[#CCFF00]/10 text-[#CCFF00] text-[8px] px-2 py-1 rounded font-black tracking-widest border border-[#CCFF00]/20 uppercase">AI সক্রিয়</span>
-                            </div>
-                            <div className="h-2 w-full bg-white/5 rounded-full overflow-hidden border border-white/5">
-                                <div className="h-full bg-[#CCFF00] w-[95%] shadow-[0_0_15px_rgba(204,255,0,0.8)] transition-all duration-1000" />
-                            </div>
-                            <div className="flex justify-between items-center pt-1">
-                                <span className="text-[9px] text-white/30 uppercase font-black tracking-[0.2em]">বিশ্লেষণ সম্পন্ন</span>
-                                <span className="text-xs text-[#CCFF00] font-black tracking-widest uppercase">৯৫% নিশ্চিত</span>
-                            </div>
+                    {/* Scanning Frame */}
+                    <div className="relative w-full max-w-[320px] aspect-square rounded-xl overflow-hidden z-10" style={{ border: '2px solid rgba(195,244,0,0.3)', boxShadow: '0 0 15px rgba(195,244,0,0.4), inset 0 0 10px rgba(195,244,0,0.2)' }}>
+                        {/* Corner Accents */}
+                        <div className="absolute top-0 left-0 w-8 h-8 border-t-4 border-l-4 rounded-tl-xl" style={{ borderColor: '#c3f400' }} />
+                        <div className="absolute top-0 right-0 w-8 h-8 border-t-4 border-r-4 rounded-tr-xl" style={{ borderColor: '#c3f400' }} />
+                        <div className="absolute bottom-0 left-0 w-8 h-8 border-b-4 border-l-4 rounded-bl-xl" style={{ borderColor: '#c3f400' }} />
+                        <div className="absolute bottom-0 right-0 w-8 h-8 border-b-4 border-r-4 rounded-br-xl" style={{ borderColor: '#c3f400' }} />
+
+                        {/* Moving Scan Line */}
+                        <div className="absolute top-0 left-0 w-full h-1 scan-line z-20" />
+
+                        {/* Center Target Icon */}
+                        <div className="absolute inset-0 flex items-center justify-center">
+                            <span className="material-symbols-outlined text-4xl" style={{ color: 'rgba(195,244,0,0.5)' }}>center_focus_weak</span>
                         </div>
                     </div>
+
+                    {/* Result Preview (Slide-up Card) */}
+                    {scanned && (
+                        <div className="absolute bottom-32 left-1/2 -translate-x-1/2 w-[90%] max-w-sm rounded-xl p-3 z-30 flex items-center gap-3 border border-white/10" style={{ background: 'rgba(18,18,18,0.8)', backdropFilter: 'blur(20px)' }}>
+                            <div className="w-12 h-12 rounded-lg overflow-hidden shrink-0 border border-white/10" style={{ background: '#201f1f' }}>
+                                <img alt="Diseased leaf" className="w-full h-full object-cover" src="https://images.unsplash.com/photo-1599420186946-7b6fb4e297f0?auto=format&fit=crop&q=80&w=200" />
+                            </div>
+                            <div className="flex-1">
+                                <h3 className="text-sm font-medium mb-1" style={{ color: '#c3f400' }}>রোগ শনাক্ত করা হয়েছে: ধান ব্লাইট</h3>
+                                <div className="flex items-center gap-1">
+                                    <div className="flex-1 h-1.5 rounded-full overflow-hidden" style={{ background: '#353534' }}>
+                                        <div className="h-full w-[95%]" style={{ background: '#c3f400' }} />
+                                    </div>
+                                    <span className="text-xs font-medium text-white/50">৯৫% নিশ্চিত</span>
+                                </div>
+                            </div>
+                        </div>
+                    )}
                 </div>
 
-                <div className="relative z-10 flex flex-col gap-8 max-w-2xl mx-auto w-full">
-                    {/* Scanning Instructions */}
-                    <div className="grid grid-cols-2 gap-4">
-                        <div className="bg-[#121212]/80 backdrop-blur-3xl rounded-3xl p-6 border border-white/5 flex items-center justify-center gap-4 hover:border-[#CCFF00]/10 transition-colors group">
-                            <span className="material-symbols-outlined text-[#CCFF00] text-2xl group-hover:scale-110 transition-transform">lightbulb</span>
-                            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-white/60">সঠিক আলো</span>
-                        </div>
-                        <div className="bg-[#121212]/80 backdrop-blur-3xl rounded-3xl p-6 border border-white/5 flex items-center justify-center gap-4 hover:border-[#CCFF00]/10 transition-colors group">
-                            <span className="material-symbols-outlined text-[#CCFF00] text-2xl group-hover:scale-110 transition-transform">center_focus_strong</span>
-                            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-white/60">পাতায় ফোকাস</span>
-                        </div>
-                    </div>
+                {/* Action Area (Bottom Bar) */}
+                <div className="h-32 w-full flex items-center justify-between px-6 relative z-20 border-t border-white/5" style={{ background: '#0e0e0e' }}>
+                    {/* Gallery Button */}
+                    <button className="w-12 h-12 rounded-full flex items-center justify-center text-white hover:bg-white/5 transition-colors border border-white/10" style={{ background: 'rgba(18,18,18,0.8)', backdropFilter: 'blur(20px)' }}>
+                        <span className="material-symbols-outlined">photo_library</span>
+                    </button>
 
-                    {/* Camera Controls */}
-                    <div className="flex items-center justify-center gap-12 pb-8">
-                        <button className="w-16 h-16 rounded-full bg-[#121212] border border-white/5 flex items-center justify-center hover:bg-[#181818] hover:border-[#CCFF00]/20 transition-all active:scale-90 group">
-                            <span className="material-symbols-outlined text-white/40 group-hover:text-[#CCFF00] text-2xl">image</span>
-                        </button>
-                        
-                        <div className="relative">
-                            <div className="absolute inset-0 bg-[#CCFF00] rounded-full blur-[40px] opacity-20 animate-pulse" />
-                            <button className="relative w-24 h-24 rounded-full border-[6px] border-[#CCFF00]/20 p-2 active:scale-95 transition-transform">
-                                <div className="w-full h-full rounded-full bg-[#CCFF00] flex items-center justify-center shadow-[0_0_30px_rgba(204,255,0,0.5)]">
-                                    <span className="material-symbols-outlined text-black text-5xl font-black">grid_view</span>
-                                </div>
-                            </button>
-                        </div>
+                    {/* Capture Button */}
+                    <button
+                        onClick={() => setScanned(!scanned)}
+                        className="w-20 h-20 rounded-full flex items-center justify-center transition-shadow border-4 active:scale-95"
+                        style={{
+                            background: '#c3f400',
+                            color: '#161e00',
+                            boxShadow: '0 0 20px rgba(195,244,0,0.3)',
+                            borderColor: '#0e0e0e',
+                        }}
+                    >
+                        <span className="material-symbols-outlined text-4xl" style={{ fontVariationSettings: "'FILL' 1" }}>camera</span>
+                    </button>
 
-                        <button className="w-16 h-16 rounded-full bg-[#121212] border border-white/5 flex items-center justify-center hover:bg-[#181818] hover:border-[#CCFF00]/20 transition-all active:scale-90 group">
-                            <span className="material-symbols-outlined text-white/40 group-hover:text-[#CCFF00] text-2xl">bolt</span>
-                        </button>
-                    </div>
+                    {/* Flash Button */}
+                    <button className="w-12 h-12 rounded-full flex items-center justify-center text-white hover:bg-white/5 transition-colors border border-white/10" style={{ background: 'rgba(18,18,18,0.8)', backdropFilter: 'blur(20px)' }}>
+                        <span className="material-symbols-outlined">flash_on</span>
+                    </button>
                 </div>
             </div>
 
             <style dangerouslySetInnerHTML={{ __html: `
-                @keyframes scan-slow {
-                    0%, 100% { transform: translateY(-150px); opacity: 0.2; }
-                    50% { transform: translateY(150px); opacity: 0.8; }
+                .scan-line {
+                    background: linear-gradient(to bottom, rgba(195, 244, 0, 0), rgba(195, 244, 0, 0.8), rgba(195, 244, 0, 0));
+                    animation: scan 2s infinite linear;
                 }
-                .animate-scan-slow {
-                    animation: scan-slow 4s infinite ease-in-out;
+                @keyframes scan {
+                    0% { transform: translateY(-100%); }
+                    100% { transform: translateY(400px); }
                 }
             `}} />
         </KrishiLayout>
