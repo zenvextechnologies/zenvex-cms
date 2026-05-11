@@ -593,6 +593,7 @@ class AppSettings
                     ['label' => 'USSD Menu', 'href' => '/admin/settings/ussd-menu', 'roles' => ['admin']],
                     ['label' => 'Footer Links', 'href' => '/admin/settings/footer', 'roles' => ['admin']],
                     ['label' => 'User Menu', 'href' => '/admin/settings/menu', 'roles' => ['admin']],
+                    ['label' => 'AI Settings', 'href' => '/admin/settings/ai', 'roles' => ['admin']],
                     ['label' => 'Optimize', 'href' => '/admin/settings/optimize', 'roles' => ['admin']],
                 ],
             ],
@@ -661,6 +662,15 @@ class AppSettings
             'bdapps_password' => (string) $this->get('integrations.bdapps_password', ''),
             'bdapps_source_address' => (string) $this->get('integrations.bdapps_source_address', ''),
             'bdapps_use_platform_subscription' => (bool) $this->get('integrations.bdapps_use_platform_subscription', false),
+        ];
+    }
+
+    public function aiSettings(): array
+    {
+        return [
+            'api_url' => (string) $this->get('ai.api_url', 'https://api.longcat.chat/openai/v1/chat/completions'),
+            'api_key' => (string) $this->get('ai.api_key', 'ak_2uG3XM4WA50z33g2zs8c82Qx1EX0o'),
+            'model_name' => (string) $this->get('ai.model_name', 'LongCat-Flash-Chat'),
         ];
     }
 

@@ -41,6 +41,7 @@ class HandleInertiaRequests extends Middleware
                     'effectivePrimaryHex' => fn () => $settings->effectiveThemePrimaryHex(),
                     'packs' => fn () => $settings->themePacks(),
                 ],
+                'ai' => fn () => $settings->aiSettings(),
             ],
             'auth' => [
                 'msisdn' => fn () => $msisdn,

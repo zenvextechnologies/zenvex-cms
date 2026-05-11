@@ -190,6 +190,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
             // Admin sidebar menu (advanced JSON editor)
             Route::get('/settings/menu/admin', [AdminSettingsController::class, 'menu'])->name('settings.menu');
             Route::post('/settings/menu/admin', [AdminSettingsController::class, 'saveMenu'])->name('settings.menu.save');
+
+            // AI Settings
+            Route::get('/settings/ai', [AdminSettingsController::class, 'aiSettings'])->name('settings.ai');
+            Route::post('/settings/ai', [AdminSettingsController::class, 'saveAiSettings'])->name('settings.ai.save');
         });
 
         // Admin lookup endpoints (used by repeaters) - All admin roles
