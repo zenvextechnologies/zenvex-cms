@@ -71,6 +71,17 @@ Route::get('/user-profile', [PageController::class, 'userProfile']);
 Route::get('/jobs', [PageController::class, 'jobs']);
 Route::get('/quiz/{id}', [PageController::class, 'quizQuestion']);
 
+// KrishiShathi routes
+Route::prefix('krishishathi')->group(function () {
+    Route::get('/home', fn () => Inertia::render('KrishiShathi/Home'));
+    Route::get('/crop-scan', fn () => Inertia::render('KrishiShathi/CropScan'));
+    Route::get('/market-prices', fn () => Inertia::render('KrishiShathi/MarketPrices'));
+    Route::get('/fertilizer-calculator', fn () => Inertia::render('KrishiShathi/FertilizerCalculator'));
+    Route::get('/voice-qa', fn () => Inertia::render('KrishiShathi/VoiceQA'));
+    Route::get('/my-crops', fn () => Inertia::render('KrishiShathi/MyCrops'));
+    Route::get('/profile', fn () => Inertia::render('KrishiShathi/Profile'));
+});
+
 // ============================================
 // Authenticated User Routes
 // These routes require user to be logged in (via MSISDN session)
