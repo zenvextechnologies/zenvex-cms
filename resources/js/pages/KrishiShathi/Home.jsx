@@ -6,6 +6,8 @@ const Home = () => {
     const quickActions = [
         { icon: 'trending_up', label: 'বাজার দর', path: '/krishishathi/market-prices' },
         { icon: 'calculate', label: 'সার গণনা', path: '/krishishathi/fertilizer-calculator' },
+        { icon: 'agriculture', label: 'আমার ফসল', path: '/krishishathi/my-crops' },
+        { icon: 'mic', label: 'ভয়েস প্রশ্ন', path: '/krishishathi/voice-qa' },
     ];
 
     const news = [
@@ -83,28 +85,30 @@ const Home = () => {
                 </div>
 
                 {/* News Section */}
-                <div className="space-y-4 pt-2">
+                <div className="pt-2 space-y-4">
                     <div className="flex items-center gap-2">
                         <span className="material-symbols-outlined text-[#CCFF00] text-lg">newspaper</span>
                         <h2 className="font-black text-white/50 text-[10px] uppercase tracking-[0.25em]">আজকের কৃষি খবর</h2>
                     </div>
 
-                    {news.map((item, idx) => (
-                        <article key={idx} className="rounded-[2rem] overflow-hidden border border-white/5 group hover:border-[#CCFF00]/10 transition-all" style={{ background: '#111' }}>
-                            <div className="relative h-44">
-                                <img src={item.img} alt={item.title} className="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" />
-                                <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-[#080808]/30 to-transparent" />
-                            </div>
-                            <div className="p-5 space-y-2">
-                                <h3 className="font-black text-white text-base leading-snug group-hover:text-[#CCFF00] transition-colors">{item.title}</h3>
-                                <p className="text-white/40 text-xs leading-relaxed line-clamp-2">{item.body}</p>
-                                <div className="flex items-center gap-2 pt-1">
-                                    <div className="w-1 h-1 rounded-full bg-[#CCFF00]" />
-                                    <span className="text-[10px] text-white/25 font-bold uppercase tracking-widest">{item.time}</span>
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                        {news.map((item, idx) => (
+                            <article key={idx} className="rounded-[2rem] overflow-hidden border border-white/5 group hover:border-[#CCFF00]/10 transition-all flex flex-col" style={{ background: '#111' }}>
+                                <div className="relative h-44 shrink-0">
+                                    <img src={item.img} alt={item.title} className="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-[#080808]/30 to-transparent" />
                                 </div>
-                            </div>
-                        </article>
-                    ))}
+                                <div className="p-5 space-y-2 flex-1">
+                                    <h3 className="font-black text-white text-base leading-snug group-hover:text-[#CCFF00] transition-colors">{item.title}</h3>
+                                    <p className="text-white/40 text-xs leading-relaxed line-clamp-2">{item.body}</p>
+                                    <div className="flex items-center gap-2 pt-1">
+                                        <div className="w-1 h-1 rounded-full bg-[#CCFF00]" />
+                                        <span className="text-[10px] text-white/25 font-bold uppercase tracking-widest">{item.time}</span>
+                                    </div>
+                                </div>
+                            </article>
+                        ))}
+                    </div>
                 </div>
             </div>
         </KrishiLayout>

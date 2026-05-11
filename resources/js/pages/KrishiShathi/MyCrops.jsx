@@ -3,89 +3,107 @@ import KrishiLayout from './KrishiLayout';
 import { Head } from '@inertiajs/react';
 
 const MyCrops = () => {
-    const activeCrops = [
-        { name: 'বিআর-২৮ ধান', planted: '১৫ মার্চ, ২০২৪', icon: 'grass', growth: 75, status: 'সুস্থ', statusColor: '#CCFF00' },
-        { name: 'ভুট্টা ক্ষেত', planted: '০১ এপ্রিল, ২০২৪', icon: 'agriculture', growth: 40, status: 'পর্যবেক্ষণ', statusColor: '#FF9800' },
-    ];
-
-    const history = [
-        { name: 'আমন ধান', harvested: 'ডিসেম্বর ২০২৩', icon: 'grass' },
-        { name: 'আলু', harvested: 'ফেব্রুয়ারি ২০২৪', icon: 'potted_plant' },
+    const crops = [
+        {
+            name: 'ধানের জমি',
+            img: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&q=80&w=800',
+            status: 'সুস্থ',
+            statusIcon: 'check_circle',
+            statusType: 'ok',
+            progress: 60,
+            planted: '১৫ মার্চ, ২০২৪',
+            harvest: 'জুলাই ২০২৪',
+        },
+        {
+            name: 'ভুট্টা ক্ষেত',
+            img: 'https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&q=80&w=800',
+            status: 'সতর্কতা',
+            statusIcon: 'warning',
+            statusType: 'warn',
+            progress: 30,
+            planted: '০১ এপ্রিল, ২০২৪',
+            harvest: 'আগস্ট ২০২৪',
+        },
     ];
 
     return (
         <KrishiLayout>
             <Head title="KrishiShathi - আমার ফসল" />
 
-            <div className="space-y-8 pb-6">
-                <div className="flex items-end justify-between px-1">
-                    <h1 className="text-3xl font-black text-white uppercase tracking-tighter leading-none">
-                        আমার <span className="text-[#CCFF00]">ফসল</span>
-                    </h1>
-                    <button className="w-12 h-12 rounded-2xl bg-[#CCFF00] text-black flex items-center justify-center shadow-[0_0_20px_rgba(204,255,0,0.3)] active:scale-90 transition-transform">
-                        <span className="material-symbols-outlined font-black">add</span>
-                    </button>
-                </div>
-
-                {/* Active Crops */}
-                <div className="space-y-3">
-                    <div className="flex items-center gap-2 px-1 mb-4">
-                        <div className="w-1 h-5 bg-[#CCFF00] rounded-full shadow-[0_0_8px_#CCFF00]" />
-                        <h2 className="font-black text-white/50 text-[10px] uppercase tracking-[0.25em]">সক্রিয় ফসল</h2>
+            <div className="space-y-6 pb-6">
+                {/* Dashboard Summary Bento */}
+                <section className="rounded-xl p-4 md:p-6 grid grid-cols-2 gap-4 border border-white/10" style={{ background: 'rgba(18,18,18,0.8)', backdropFilter: 'blur(20px)' }}>
+                    <div className="flex flex-col space-y-2">
+                        <span className="text-xs font-bold uppercase tracking-[0.1em] text-white/50">মোট জমি</span>
+                        <div className="flex items-center space-x-2">
+                            <span className="material-symbols-outlined text-[#abd600]" style={{ fontVariationSettings: "'FILL' 1" }}>landscape</span>
+                            <span className="text-2xl font-semibold text-[#abd600]" style={{ textShadow: '0 0 10px rgba(204,255,0,0.5)' }}>৫.২ একর</span>
+                        </div>
                     </div>
+                    <div className="flex flex-col space-y-2 border-l border-white/10 pl-4">
+                        <span className="text-xs font-bold uppercase tracking-[0.1em] text-white/50">সক্রিয় ফসল</span>
+                        <div className="flex items-center space-x-2">
+                            <span className="material-symbols-outlined text-[#abd600]" style={{ fontVariationSettings: "'FILL' 1" }}>eco</span>
+                            <span className="text-2xl font-semibold text-[#abd600]" style={{ textShadow: '0 0 10px rgba(204,255,0,0.5)' }}>২ টি</span>
+                        </div>
+                    </div>
+                </section>
 
-                    {activeCrops.map((crop, idx) => (
-                        <div key={idx} className="rounded-[2rem] border border-white/5 p-7 hover:border-[#CCFF00]/20 transition-all group relative overflow-hidden" style={{ background: '#111' }}>
-                            <div className="absolute -right-6 -top-6 w-28 h-28 rounded-full opacity-5 group-hover:opacity-10 transition-opacity" style={{ background: crop.statusColor, filter: 'blur(30px)' }} />
+                {/* Crop Cards Grid */}
+                <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {crops.map((crop, idx) => (
+                        <article key={idx} className="rounded-xl overflow-hidden flex flex-col border border-white/10 hover:shadow-[0_0_15px_rgba(204,255,0,0.2)] transition-shadow duration-300" style={{ background: 'rgba(18,18,18,0.8)', backdropFilter: 'blur(20px)' }}>
+                            {/* Image */}
+                            <div className="h-40 w-full relative">
+                                <img className="w-full h-full object-cover opacity-80" src={crop.img} alt={crop.name} />
+                                <div className="absolute inset-0 bg-gradient-to-t from-[#121212] to-transparent" />
+                                {/* Status Badge */}
+                                <div className={`absolute top-3 right-3 px-3 py-1 rounded-full backdrop-blur-md flex items-center space-x-1 text-xs font-bold uppercase tracking-[0.1em] ${
+                                    crop.statusType === 'ok'
+                                        ? 'bg-[#abd600]/20 text-[#abd600] border border-[#abd600]'
+                                        : 'bg-[#ffb4ab]/20 text-[#ffb4ab] border border-[#ffb4ab]'
+                                }`}>
+                                    <span className="material-symbols-outlined text-[14px]">{crop.statusIcon}</span>
+                                    <span>{crop.status}</span>
+                                </div>
+                            </div>
 
-                            <div className="flex justify-between items-start mb-6">
-                                <div className="flex items-center gap-4">
-                                    <div className="w-14 h-14 rounded-2xl flex items-center justify-center" style={{ background: '#1a1a1a' }}>
-                                        <span className="material-symbols-outlined text-[#CCFF00] text-2xl">{crop.icon}</span>
+                            {/* Content */}
+                            <div className="p-5 flex flex-col space-y-4">
+                                <h2 className="text-2xl font-semibold text-white">{crop.name}</h2>
+
+                                {/* Progress Section */}
+                                <div className="space-y-2">
+                                    <div className="flex justify-between text-sm font-medium">
+                                        <span className="text-white/60">বৃদ্ধির অগ্রগতি</span>
+                                        <span className="text-[#abd600]">{crop.progress}%</span>
+                                    </div>
+                                    <div className="h-2 w-full rounded-full overflow-hidden" style={{ background: '#353534' }}>
+                                        <div className="h-full rounded-full" style={{ width: `${crop.progress}%`, background: '#abd600', boxShadow: '0 0 10px rgba(204,255,0,0.8)' }} />
+                                    </div>
+                                </div>
+
+                                {/* Stats Grid */}
+                                <div className="grid grid-cols-2 gap-4 pt-2">
+                                    <div>
+                                        <span className="block text-xs font-bold uppercase tracking-[0.1em] text-white/50 mb-1">রোপণ তারিখ</span>
+                                        <span className="text-sm font-medium text-white">{crop.planted}</span>
                                     </div>
                                     <div>
-                                        <h3 className="font-black text-white text-lg leading-none">{crop.name}</h3>
-                                        <p className="text-white/40 text-xs mt-1.5 uppercase tracking-widest font-bold">রোপণ তারিখ: {crop.planted}</p>
+                                        <span className="block text-xs font-bold uppercase tracking-[0.1em] text-white/50 mb-1">সম্ভাব্য ফসল</span>
+                                        <span className="text-sm font-medium text-white">{crop.harvest}</span>
                                     </div>
                                 </div>
-                                <span className="text-[9px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full border" style={{ color: crop.statusColor, borderColor: `${crop.statusColor}33`, background: `${crop.statusColor}11` }}>
-                                    {crop.status}
-                                </span>
                             </div>
-
-                            <div>
-                                <div className="flex justify-between mb-2">
-                                    <span className="text-[9px] text-white/30 font-black uppercase tracking-wider">বৃদ্ধি অগ্রগতি</span>
-                                    <span className="text-[9px] font-black" style={{ color: crop.statusColor }}>{crop.growth}%</span>
-                                </div>
-                                <div className="h-1.5 w-full rounded-full" style={{ background: '#1a1a1a' }}>
-                                    <div className="h-full rounded-full transition-all duration-1000" style={{ width: `${crop.growth}%`, background: crop.statusColor, boxShadow: `0 0 10px ${crop.statusColor}66` }} />
-                                </div>
-                            </div>
-                        </div>
+                        </article>
                     ))}
-                </div>
+                </section>
 
-                {/* Crop History */}
-                <div className="space-y-3">
-                    <div className="flex items-center gap-2 px-1 mb-4">
-                        <div className="w-1 h-5 bg-white/20 rounded-full" />
-                        <h2 className="font-black text-white/50 text-[10px] uppercase tracking-[0.25em]">ফসল ইতিহাস</h2>
-                    </div>
-
-                    {history.map((crop, idx) => (
-                        <div key={idx} className="rounded-[2rem] border border-white/5 p-6 flex items-center gap-4 hover:border-white/10 transition-all" style={{ background: '#111' }}>
-                            <div className="w-12 h-12 rounded-2xl flex items-center justify-center opacity-50" style={{ background: '#1a1a1a' }}>
-                                <span className="material-symbols-outlined text-white text-xl">{crop.icon}</span>
-                            </div>
-                            <div className="flex-1">
-                                <h3 className="font-black text-white/60 text-base leading-none">{crop.name}</h3>
-                                <p className="text-white/25 text-xs mt-1.5 uppercase tracking-widest font-bold">ফসল কাটা: {crop.harvested}</p>
-                            </div>
-                            <span className="material-symbols-outlined text-white/10">chevron_right</span>
-                        </div>
-                    ))}
-                </div>
+                {/* Add New Crop Button */}
+                <button className="w-full py-4 border border-dashed rounded-xl flex items-center justify-center space-x-2 group transition-colors" style={{ borderColor: 'rgba(171,214,0,0.5)', background: 'rgba(171,214,0,0.05)' }}>
+                    <span className="material-symbols-outlined text-[#abd600] group-hover:scale-110 transition-transform">add_circle</span>
+                    <span className="text-base font-medium text-[#abd600]">নতুন ফসল যোগ করুন</span>
+                </button>
             </div>
         </KrishiLayout>
     );
