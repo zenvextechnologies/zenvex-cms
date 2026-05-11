@@ -1,80 +1,66 @@
 import React from 'react';
 import KrishiLayout from './KrishiLayout';
-import { Head } from '@inertiajs/react';
+import { Head, router } from '@inertiajs/react';
 
 const Profile = () => {
-    const stats = [
-        { label: 'মোট ফসল', value: '১২' },
-        { label: 'সফল স্ক্যান', value: '৪৫' },
-        { label: 'সম্মাননা', value: '০৮' },
+    const menuItems = [
+        { icon: 'landscape', label: 'আমার জমি', path: '/krishishathi/my-crops' },
+        { icon: 'history', label: 'সাম্প্রতিক কাজ', path: '#' },
+        { icon: 'settings', label: 'সেটিংস', path: '#' },
+        { icon: 'help_outline', label: 'সহায়তা', path: '#' },
     ];
 
     return (
         <KrishiLayout>
             <Head title="KrishiShathi - প্রোফাইল" />
-            
-            <div className="space-y-12 pb-12 mt-6">
-                {/* User Info Header */}
-                <div className="flex flex-col items-center">
-                    <div className="relative mb-6">
-                        <div className="w-36 h-36 rounded-[3rem] bg-[#1A1A1A] p-1 border-2 border-[#4CAF50] shadow-[0_0_40px_rgba(76,175,80,0.2)] overflow-hidden">
-                            <img 
-                                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200" 
-                                className="w-full h-full object-cover rounded-[2.5rem]"
-                                alt="Profile"
-                            />
+
+            <div className="space-y-8 pb-6">
+                <h1 className="text-3xl font-black text-white uppercase tracking-tighter leading-none px-1">
+                    <span className="text-[#CCFF00]">কৃষিসাথী</span>
+                </h1>
+
+                {/* Profile Card */}
+                <div className="rounded-[2.5rem] border border-white/5 p-8 text-center space-y-4 relative overflow-hidden" style={{ background: '#111' }}>
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(204,255,0,0.05)_0%,transparent_60%)]" />
+                    <div className="relative inline-block">
+                        <div className="w-28 h-28 rounded-[2rem] overflow-hidden mx-auto border-2 border-[#CCFF00]/30 shadow-[0_0_25px_rgba(204,255,0,0.2)]">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=200" alt="Profile" className="w-full h-full object-cover" />
                         </div>
-                        <button className="absolute -bottom-2 -right-2 w-12 h-12 rounded-2xl bg-[#4CAF50] text-black flex items-center justify-center shadow-lg border-4 border-[#0D0D0D] active:scale-90 transition-transform">
-                            <span className="material-symbols-outlined text-xl font-black">edit</span>
+                        <button className="absolute -bottom-1 -right-1 w-9 h-9 rounded-xl bg-[#CCFF00] text-black flex items-center justify-center shadow-lg active:scale-90 transition-transform">
+                            <span className="material-symbols-outlined text-base font-black">edit</span>
                         </button>
                     </div>
-
-                    <h1 className="text-2xl font-black text-white mb-2">আব্দুল করিম</h1>
-                    <div className="flex items-center gap-2 text-[#4CAF50] bg-[#4CAF50]/10 px-4 py-1.5 rounded-full border border-[#4CAF50]/20">
-                        <span className="material-symbols-outlined text-sm font-bold">verified</span>
-                        <span className="text-[10px] font-black uppercase tracking-widest">প্রিমিয়াম সদস্য</span>
+                    <div className="relative z-10">
+                        <h2 className="text-2xl font-black text-white">রহিম উদ্দিন</h2>
+                        <div className="flex items-center justify-center gap-2 mt-2">
+                            <span className="material-symbols-outlined text-[#CCFF00] text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>verified</span>
+                            <span className="text-[10px] font-black text-[#CCFF00]/60 uppercase tracking-widest">সক্রিয় কৃষক</span>
+                        </div>
                     </div>
                 </div>
 
-                {/* Stats Grid */}
-                <div className="grid grid-cols-3 gap-4 px-2">
-                    {stats.map((stat, i) => (
-                        <div key={i} className="bg-[#1A1A1A] p-6 rounded-[2rem] border border-white/5 flex flex-col items-center gap-2">
-                            <span className="text-2xl font-black text-white">{stat.value}</span>
-                            <span className="text-[8px] text-white/30 font-black uppercase tracking-[0.2em] text-center">{stat.label}</span>
-                        </div>
-                    ))}
-                </div>
-
-                {/* Settings Section */}
-                <div className="px-2 space-y-4">
-                    <h2 className="font-black text-white text-[10px] uppercase tracking-[0.3em] px-2 mb-6 opacity-50">একাউন্ট সেটিংস</h2>
-                    
-                    {[
-                        { label: 'ব্যক্তিগত তথ্য', icon: 'person', color: '#4CAF50' },
-                        { label: 'খামারের অবস্থান', icon: 'location_on', color: '#F57C00' },
-                        { label: 'পেমেন্ট মেথড', icon: 'payments', color: '#2979FF' },
-                        { label: 'অ্যাপের ভাষা', icon: 'language', color: '#E91E63' },
-                    ].map((item, idx) => (
-                        <button key={idx} className="w-full bg-[#1A1A1A] p-6 rounded-[1.5rem] border border-white/5 flex items-center justify-between group active:bg-[#0D0D0D] transition-all">
-                            <div className="flex items-center gap-5">
-                                <div className="w-12 h-12 rounded-2xl bg-[#0D0D0D] border border-white/5 flex items-center justify-center group-hover:scale-110 transition-transform shadow-inner">
-                                    <span className="material-symbols-outlined text-xl" style={{ color: item.color }}>{item.icon}</span>
-                                </div>
-                                <span className="font-black text-white/80 text-sm tracking-tight">{item.label}</span>
+                {/* Dashboard Controls */}
+                <div className="space-y-3">
+                    <div className="flex items-center gap-2 px-1 mb-4">
+                        <div className="w-1 h-5 bg-[#CCFF00] rounded-full shadow-[0_0_8px_#CCFF00]" />
+                        <h2 className="font-black text-white/50 text-[10px] uppercase tracking-[0.25em]">ড্যাশবোর্ড নিয়ন্ত্রণ</h2>
+                    </div>
+                    {menuItems.map((item, idx) => (
+                        <button key={idx} onClick={() => router.visit(item.path)} className="w-full rounded-[2rem] border border-white/5 px-7 py-5 flex items-center gap-5 text-left hover:border-[#CCFF00]/20 transition-all group" style={{ background: '#111' }}>
+                            <div className="w-12 h-12 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform" style={{ background: '#1a1a1a' }}>
+                                <span className="material-symbols-outlined text-[#CCFF00] text-xl">{item.icon}</span>
                             </div>
-                            <span className="material-symbols-outlined text-white/10 group-hover:text-[#4CAF50] transition-colors">chevron_right</span>
+                            <span className="flex-1 font-black text-white/80 text-base group-hover:text-white transition-colors">{item.label}</span>
+                            <span className="material-symbols-outlined text-white/15 group-hover:text-[#CCFF00] transition-colors">chevron_right</span>
                         </button>
                     ))}
                 </div>
 
                 {/* Logout */}
-                <div className="px-2">
-                    <button className="w-full h-16 bg-red-600/10 border border-red-600/20 rounded-2xl flex items-center justify-center gap-3 text-red-500 font-black text-[10px] uppercase tracking-[0.3em] hover:bg-red-600 hover:text-white transition-all shadow-xl">
-                        <span className="material-symbols-outlined font-black">logout</span>
-                        লগ আউট
-                    </button>
-                </div>
+                <button className="w-full rounded-[2rem] border border-red-600/20 px-7 py-5 flex items-center justify-center gap-3 text-red-500 font-black text-sm uppercase tracking-widest hover:bg-red-600 hover:text-white transition-all active:scale-[0.98]" style={{ background: 'rgba(239,68,68,0.05)' }}>
+                    <span className="material-symbols-outlined">logout</span>
+                    লগ আউট
+                </button>
             </div>
         </KrishiLayout>
     );

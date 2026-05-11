@@ -5,93 +5,103 @@ import { Head } from '@inertiajs/react';
 const VoiceQA = () => {
     const [isListening, setIsListening] = useState(false);
 
+    const recentQA = {
+        question: 'ধানের পাতার আগা হলুদ হয়ে যাচ্ছে কেন?',
+        answer: 'বোরো ধানের পাতা হলুদ হওয়ার প্রধান কারণ হতে পারে নাইট্রোজেনের অভাব বা পাতা ঝলসানো রোগ। জমিতে পর্যাপ্ত ইউরিয়া সার প্রয়োগ করুন। যদি পাতায় দাগ থাকে, তবে অনুমোদিত ছত্রাকনাশক স্প্রে করতে পারেন।',
+    };
+
+    const recentQuestions = [
+        'টমেটো গাছে পোকা লেগেছে...',
+        'আজকের আবহাওয়া কেমন?',
+    ];
+
     return (
         <KrishiLayout>
-            <Head title="KrishiShathi - ভয়েস সহায়তা" />
-            
-            <div className="space-y-12 pb-12">
-                {/* Header Title */}
-                <div className="px-2 text-center mt-6">
-                    <h1 className="text-3xl font-black text-white leading-tight uppercase tracking-tighter">
-                        ভয়েস <span className="text-[#4CAF50]">সহায়তা</span>
-                    </h1>
-                    <p className="text-white/40 font-bold uppercase tracking-[0.2em] text-[10px] mt-2">
-                        আপনার সমস্যাটি আমাদের মুখে বলুন
-                    </p>
-                </div>
+            <Head title="KrishiShathi - কণ্ঠ প্রশ্ন ও উত্তর" />
 
-                {/* Microphone Visualizer Section */}
-                <div className="flex flex-col items-center justify-center relative py-12">
-                    {/* Glowing Aura */}
-                    <div className={`absolute w-72 h-72 rounded-full bg-[#4CAF50]/10 blur-[80px] transition-all duration-1000 ${isListening ? 'scale-125 opacity-100' : 'scale-75 opacity-50'}`} />
-                    
-                    <button 
-                        onClick={() => setIsListening(!isListening)}
-                        className={`relative w-48 h-48 rounded-full border-4 flex items-center justify-center transition-all duration-500 active:scale-90 group ${
-                            isListening 
-                            ? 'bg-red-600 border-red-600 shadow-[0_0_60px_rgba(220,38,38,0.4)]' 
-                            : 'bg-[#1A1A1A] border-[#4CAF50] shadow-[0_0_40px_rgba(76,175,80,0.2)]'
-                        }`}
-                    >
-                        <span className={`material-symbols-outlined text-7xl transition-colors duration-500 ${isListening ? 'text-white' : 'text-[#4CAF50]'}`}>
-                            {isListening ? 'stop' : 'mic'}
-                        </span>
-                        
-                        {/* Pulse Ring */}
-                        {isListening && (
-                            <div className="absolute inset-0 rounded-full border-4 border-red-600 animate-ping opacity-50" />
-                        )}
-                    </button>
+            <div className="space-y-8 pb-6">
+                <h1 className="text-3xl font-black text-white uppercase tracking-tighter leading-none px-1">
+                    কণ্ঠ প্রশ্ন <span className="text-[#CCFF00]">ও উত্তর</span>
+                </h1>
 
-                    <div className="mt-12 flex flex-col items-center gap-6">
-                        <span className={`font-black text-xs uppercase tracking-[0.4em] transition-all duration-500 ${isListening ? 'text-red-500' : 'text-[#4CAF50]'}`}>
-                            {isListening ? 'আমি শুনছি...' : 'টাচ করে কথা বলুন'}
-                        </span>
-                        
-                        {/* Waveform Animation */}
-                        <div className="flex gap-1.5 h-10 items-center">
-                            {[...Array(12)].map((_, i) => (
-                                <div 
-                                    key={i} 
-                                    className={`w-1.5 rounded-full bg-[#4CAF50] transition-all duration-300 ${isListening ? 'animate-wave' : 'h-2 opacity-20'}`}
-                                    style={{ 
-                                        height: isListening ? `${10 + Math.random() * 30}px` : '8px',
-                                        animationDelay: `${i * 0.1}s` 
-                                    }} 
-                                />
-                            ))}
-                        </div>
-                    </div>
-                </div>
-
-                {/* AI Response Card (Placeholder for demonstration) */}
-                <div className={`mx-2 p-8 rounded-[2.5rem] bg-[#1A1A1A] border border-white/5 transition-all duration-700 ${isListening ? 'opacity-20 blur-sm scale-95' : 'opacity-100'}`}>
-                    <div className="flex items-center gap-4 mb-6">
-                        <div className="w-10 h-10 rounded-xl bg-[#4CAF50]/10 flex items-center justify-center">
-                            <span className="material-symbols-outlined text-[#4CAF50] text-xl">smart_toy</span>
-                        </div>
-                        <h3 className="font-black text-white text-[10px] uppercase tracking-widest">এআই পরামর্শ</h3>
-                    </div>
-                    <p className="text-zinc-300 font-medium leading-relaxed italic">
-                        "আপনার ধানের জমির পাতায় লালচে ভাব দেখা দিলে প্রতি লিটার পানিতে ২ গ্রাম পটাশ সার মিশিয়ে স্প্রে করুন।"
-                    </p>
-                    <div className="mt-8 flex gap-3">
-                        <button className="flex-1 h-14 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center gap-3 text-xs font-bold text-white hover:bg-white/10 transition-colors">
-                            <span className="material-symbols-outlined text-sm">volume_up</span>
-                            শুনিয়ে দিন
+                {/* Mic Button */}
+                <div className="flex flex-col items-center py-10 gap-8">
+                    <div className="relative">
+                        <div className={`absolute inset-0 rounded-full bg-[#CCFF00] blur-[60px] transition-all duration-1000 ${isListening ? 'opacity-30 scale-150' : 'opacity-10 scale-100'}`} />
+                        <button
+                            onClick={() => setIsListening(!isListening)}
+                            className={`relative w-40 h-40 rounded-full border-[6px] flex items-center justify-center transition-all duration-500 active:scale-90 ${
+                                isListening
+                                    ? 'bg-red-600 border-red-500/30 shadow-[0_0_60px_rgba(239,68,68,0.5)]'
+                                    : 'bg-[#111] border-[#CCFF00]/20 shadow-[0_0_50px_rgba(204,255,0,0.15)] hover:border-[#CCFF00]/40'
+                            }`}
+                        >
+                            <span className={`material-symbols-outlined transition-colors duration-500 ${isListening ? 'text-white' : 'text-[#CCFF00]'}`} style={{ fontSize: '60px', fontVariationSettings: "'FILL' 1" }}>
+                                {isListening ? 'stop_circle' : 'mic'}
+                            </span>
+                            {isListening && <div className="absolute inset-[-10px] rounded-full border-2 border-red-500 animate-ping opacity-30" />}
                         </button>
                     </div>
+
+                    <span className={`font-black text-[10px] uppercase tracking-[0.4em] ${isListening ? 'text-red-400 animate-pulse' : 'text-white/40'}`}>
+                        {isListening ? 'আমি শুনছি...' : 'কথা বলতে টিপুন'}
+                    </span>
+
+                    {/* Waveform */}
+                    <div className="flex gap-1.5 h-10 items-center">
+                        {Array.from({ length: 16 }).map((_, i) => (
+                            <div
+                                key={i}
+                                className={`w-1 rounded-full bg-[#CCFF00] transition-all duration-150 ${isListening ? 'animate-wave' : 'opacity-15'}`}
+                                style={{
+                                    height: isListening ? `${8 + Math.random() * 28}px` : '4px',
+                                    animationDelay: `${i * 0.06}s`,
+                                }}
+                            />
+                        ))}
+                    </div>
+                </div>
+
+                {/* Latest Q&A */}
+                <div className="rounded-[2rem] border border-white/5 p-7 space-y-5" style={{ background: '#111' }}>
+                    <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-xl bg-[#CCFF00]/10 border border-[#CCFF00]/20 flex items-center justify-center">
+                            <span className="material-symbols-outlined text-[#CCFF00] text-xl">person</span>
+                        </div>
+                        <h3 className="font-black text-white/80 text-sm leading-snug">আপনার প্রশ্ন</h3>
+                    </div>
+                    <p className="text-white font-bold text-base leading-snug pl-1 border-l-2 border-[#CCFF00]/50 ml-1 pl-4">{recentQA.question}</p>
+
+                    <div className="rounded-2xl p-5 space-y-3" style={{ background: '#1a1a1a' }}>
+                        <div className="flex items-center gap-2">
+                            <span className="material-symbols-outlined text-[#CCFF00] text-base">smart_toy</span>
+                            <span className="text-[9px] font-black text-[#CCFF00]/60 uppercase tracking-widest">এআই পরামর্শ</span>
+                        </div>
+                        <p className="text-white/70 text-sm leading-relaxed">{recentQA.answer}</p>
+                    </div>
+                </div>
+
+                {/* Recent Questions */}
+                <div className="space-y-3">
+                    <div className="flex items-center gap-2 px-1 mb-4">
+                        <div className="w-1 h-5 bg-white/20 rounded-full" />
+                        <h2 className="font-black text-white/50 text-[10px] uppercase tracking-[0.25em]">সাম্প্রতিক প্রশ্ন</h2>
+                    </div>
+                    {recentQuestions.map((q, idx) => (
+                        <button key={idx} className="w-full rounded-[1.5rem] border border-white/5 px-6 py-4 flex items-center justify-between text-left hover:border-white/10 transition-all group" style={{ background: '#111' }}>
+                            <span className="text-white/50 text-sm font-bold group-hover:text-white transition-colors">{q}</span>
+                            <span className="material-symbols-outlined text-white/10 group-hover:text-[#CCFF00] transition-colors">arrow_forward</span>
+                        </button>
+                    ))}
                 </div>
             </div>
 
             <style dangerouslySetInnerHTML={{ __html: `
                 @keyframes wave {
-                    0%, 100% { transform: scaleY(0.5); }
-                    50% { transform: scaleY(1.5); }
+                    0%, 100% { transform: scaleY(0.4); }
+                    50% { transform: scaleY(1.6); }
                 }
-                .animate-wave {
-                    animation: wave 0.8s infinite ease-in-out;
-                }
+                .animate-wave { animation: wave 0.9s ease-in-out infinite; }
             `}} />
         </KrishiLayout>
     );

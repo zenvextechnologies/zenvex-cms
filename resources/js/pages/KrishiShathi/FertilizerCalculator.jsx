@@ -5,96 +5,93 @@ import { Head } from '@inertiajs/react';
 const FertilizerCalculator = () => {
     const [landSize, setLandSize] = useState('');
     const [unit, setUnit] = useState('bigha');
+    const [crop, setCrop] = useState('ধান');
+
+    const crops = ['ধান', 'আলু', 'গম', 'ভুট্টা', 'টমেটো'];
+
+    const results = [
+        { name: 'ইউরিয়া', amount: '১২.৫', icon: 'science', color: '#CCFF00' },
+        { name: 'টিএসপি', amount: '৮.০', icon: 'water_drop', color: '#00E5FF' },
+        { name: 'এমওপি', amount: '৫.৫', icon: 'potted_plant', color: '#FF9800' },
+        { name: 'জিপসাম', amount: '৩.৫', icon: 'grain', color: '#E040FB' },
+    ];
 
     return (
         <KrishiLayout>
             <Head title="KrishiShathi - সার ক্যালকুলেটর" />
-            
-            <div className="space-y-8">
-                {/* Header Title */}
-                <div className="px-2">
-                    <h1 className="text-3xl font-black text-white leading-tight uppercase tracking-tighter">
-                        সার <span className="text-[#4CAF50]">ক্যালকুলেটর</span>
-                    </h1>
-                    <p className="text-white/40 font-bold uppercase tracking-[0.2em] text-[10px] mt-1">
-                        আপনার জমির জন্য সঠিক সারের পরিমাণ নির্ণয় করুন
-                    </p>
-                </div>
+
+            <div className="space-y-8 pb-6">
+                <h1 className="text-3xl font-black text-white uppercase tracking-tighter leading-none px-1">
+                    সার <span className="text-[#CCFF00]">ক্যালকুলেটর</span>
+                </h1>
 
                 {/* Input Card */}
-                <div className="mx-2 bg-[#1A1A1A] rounded-[2.5rem] p-8 border border-white/5 shadow-2xl relative overflow-hidden">
-                    <div className="absolute -left-10 -top-10 w-32 h-32 bg-[#4CAF50] opacity-5 rounded-full blur-3xl" />
-                    
-                    <div className="space-y-8 relative z-10">
-                        {/* Land Selection */}
-                        <div>
-                            <label className="block text-[10px] font-black text-[#4CAF50] uppercase tracking-[0.3em] mb-4">জমির পরিমাণ</label>
-                            <div className="flex gap-4">
-                                <input 
-                                    type="number" 
-                                    value={landSize}
-                                    onChange={(e) => setLandSize(e.target.value)}
-                                    placeholder="০০"
-                                    className="flex-1 bg-[#0D0D0D] border border-white/10 focus:border-[#4CAF50] rounded-2xl p-5 text-3xl font-black text-white outline-none transition-all placeholder:text-white/5"
-                                />
-                                <div className="flex bg-[#0D0D0D] rounded-2xl border border-white/10 p-1.5 h-[76px]">
-                                    <button 
-                                        onClick={() => setUnit('bigha')}
-                                        className={`px-6 rounded-xl font-black text-[10px] uppercase tracking-widest transition-all ${unit === 'bigha' ? 'bg-[#4CAF50] text-black shadow-lg' : 'text-white/30'}`}
+                <div className="rounded-[2.5rem] border border-white/5 p-8 space-y-8" style={{ background: '#111' }}>
+                    {/* Land Size */}
+                    <div className="space-y-4">
+                        <label className="block text-[10px] font-black text-[#CCFF00] uppercase tracking-[0.3em]">জমির পরিমাণ</label>
+                        <div className="flex gap-3">
+                            <input
+                                type="number"
+                                value={landSize}
+                                onChange={(e) => setLandSize(e.target.value)}
+                                placeholder="০"
+                                className="flex-1 rounded-2xl px-6 py-4 text-3xl font-black text-white outline-none border border-white/5 focus:border-[#CCFF00]/30 transition-all placeholder:text-white/10"
+                                style={{ background: '#080808' }}
+                            />
+                            <div className="flex rounded-2xl border border-white/5 p-1.5 gap-1" style={{ background: '#080808' }}>
+                                {['bigha', 'decimal'].map((u) => (
+                                    <button
+                                        key={u}
+                                        onClick={() => setUnit(u)}
+                                        className={`px-5 py-2 rounded-xl font-black text-[10px] uppercase tracking-widest transition-all ${unit === u ? 'bg-[#CCFF00] text-black shadow-[0_4px_15px_rgba(204,255,0,0.3)]' : 'text-white/30'}`}
                                     >
-                                        বিঘা
-                                    </button>
-                                    <button 
-                                        onClick={() => setUnit('decimal')}
-                                        className={`px-6 rounded-xl font-black text-[10px] uppercase tracking-widest transition-all ${unit === 'decimal' ? 'bg-[#4CAF50] text-black shadow-lg' : 'text-white/30'}`}
-                                    >
-                                        শতাংশ
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Crop Type Selection */}
-                        <div>
-                            <label className="block text-[10px] font-black text-[#4CAF50] uppercase tracking-[0.3em] mb-4">ফসলের ধরন</label>
-                            <div className="grid grid-cols-2 gap-4">
-                                {['ধান', 'আলু', 'গম', 'ভুট্টা'].map((crop, i) => (
-                                    <button 
-                                        key={i}
-                                        className={`p-5 rounded-2xl border border-white/10 text-center transition-all ${
-                                            i === 0 ? 'bg-[#4CAF50]/10 border-[#4CAF50] text-[#4CAF50]' : 'bg-[#0D0D0D] text-white/40'
-                                        }`}
-                                    >
-                                        <span className="font-black text-xs uppercase tracking-widest">{crop}</span>
+                                        {u === 'bigha' ? 'বিঘা' : 'শতাংশ'}
                                     </button>
                                 ))}
                             </div>
                         </div>
-
-                        {/* Calculate Button */}
-                        <button className="w-full h-16 bg-[#4CAF50] text-black rounded-2xl font-black text-sm uppercase tracking-[0.3em] shadow-[0_10px_30px_rgba(76,175,80,0.3)] active:scale-95 transition-transform">
-                            হিসাব করুন
-                        </button>
                     </div>
+
+                    {/* Crop Type */}
+                    <div className="space-y-4">
+                        <label className="block text-[10px] font-black text-[#CCFF00] uppercase tracking-[0.3em]">ফসলের ধরন</label>
+                        <div className="flex flex-wrap gap-2">
+                            {crops.map((c) => (
+                                <button
+                                    key={c}
+                                    onClick={() => setCrop(c)}
+                                    className={`px-5 py-3 rounded-xl font-black text-xs uppercase tracking-widest transition-all border ${crop === c ? 'bg-[#CCFF00]/10 border-[#CCFF00]/40 text-[#CCFF00]' : 'border-white/5 text-white/30 hover:border-white/10'}`}
+                                >
+                                    {c}
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+
+                    <button className="w-full h-16 bg-[#CCFF00] text-black rounded-2xl font-black text-sm uppercase tracking-[0.3em] shadow-[0_10px_30px_rgba(204,255,0,0.3)] hover:brightness-110 active:scale-[0.98] transition-all">
+                        হিসাব করুন
+                    </button>
                 </div>
 
-                {/* Results Section */}
-                <div className="px-2 space-y-4 pb-8">
-                    <h2 className="font-black text-white text-xs uppercase tracking-[0.2em] px-2 mb-6 border-l-4 border-[#4CAF50]">প্রয়োজনীয় সার (কেজি)</h2>
-                    
-                    {[
-                        { name: 'ইউরিয়া', value: '১২.৫', color: '#4CAF50' },
-                        { name: 'টিএসপি', value: '৮.০', color: '#2979FF' },
-                        { name: 'এমওপি', value: '৫.৫', color: '#F57C00' },
-                    ].map((res, i) => (
-                        <div key={i} className="bg-[#1A1A1A] p-6 rounded-2xl border border-white/5 flex items-center justify-between">
+                {/* Results */}
+                <div className="space-y-4">
+                    <div className="flex items-center gap-2 px-1 mb-4">
+                        <span className="material-symbols-outlined text-[#CCFF00] text-lg">science</span>
+                        <h2 className="font-black text-white/50 text-[10px] uppercase tracking-[0.25em]">প্রয়োজনীয় সার</h2>
+                    </div>
+
+                    {results.map((res, i) => (
+                        <div key={i} className="rounded-[2rem] border border-white/5 px-7 py-6 flex items-center justify-between group hover:border-white/10 transition-all" style={{ background: '#111' }}>
                             <div className="flex items-center gap-5">
-                                <div className="w-1.5 h-10 rounded-full" style={{ backgroundColor: res.color }} />
-                                <h4 className="font-black text-white text-base tracking-tight">{res.name}</h4>
+                                <div className="w-12 h-12 rounded-2xl flex items-center justify-center" style={{ background: '#1a1a1a' }}>
+                                    <span className="material-symbols-outlined text-xl" style={{ color: res.color }}>{res.icon}</span>
+                                </div>
+                                <span className="font-black text-white text-lg">{res.name}</span>
                             </div>
                             <div className="text-right">
-                                <span className="text-3xl font-black text-white leading-none">{res.value}</span>
-                                <span className="text-xs font-black text-[#4CAF50] uppercase ml-1 tracking-widest">কেজি</span>
+                                <span className="text-3xl font-black text-white">{res.amount}</span>
+                                <span className="text-xs font-black ml-1.5 uppercase tracking-widest" style={{ color: res.color }}>কেজি</span>
                             </div>
                         </div>
                     ))}
