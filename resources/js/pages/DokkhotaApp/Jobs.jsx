@@ -9,47 +9,18 @@ const Jobs = () => {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        // Use hardcoded mock data since API is not available
-        const mockJobs = [
-            {
-                id: 1,
-                title: 'সিনিয়র ফ্রন্টএন্ড ডেভেলপার',
-                company: 'টেকভ্যালি সলিউশনস',
-                location: 'ঢাকা, বাংলাদেশ (রিমোট)',
-                type: 'ফুল-টাইম',
-                salary: '৳৮০,০০০ - ৳১,২০,০০০ /মাস',
-                deadline: '১৫ মে, ২০২৪',
-                is_hot: true,
-                tags: ['React', 'Vue', 'Tailwind']
-            },
-            {
-                id: 2,
-                title: 'ইউআই/ইউএক্স ডিজাইনার',
-                company: 'ক্রিয়েটিভ স্টুডিও',
-                location: 'বনানী, ঢাকা',
-                type: 'ফুল-টাইম',
-                salary: 'আলোচনা সাপেক্ষে',
-                deadline: '২০ মে, ২০২৪',
-                is_hot: false,
-                tags: ['Figma', 'Prototyping', 'User Research']
-            },
-            {
-                id: 3,
-                title: 'কন্টেন্ট রাইটার (বাংলা)',
-                company: 'ডিজিটাল নিউজ মিডিয়া',
-                location: 'মিরপুর, ঢাকা',
-                type: 'পার্ট-টাইম',
-                salary: '৳২০,০০০ - ৳৩০,০০০ /মাস',
-                deadline: '১০ মে, ২০২৪',
-                is_hot: false,
-                tags: ['SEO', 'Copywriting', 'Journalism']
-            },
-        ];
-
-        setTimeout(() => {
-            setJobs(mockJobs);
-            setLoading(false);
-        }, 300);
+        fetch('/api/jobs')
+            .then(res => res.json())
+            .then(data => {
+                if (data.jobs) {
+                    setJobs(data.jobs);
+                }
+                setLoading(false);
+            })
+            .catch(err => {
+                console.error("Error fetching jobs:", err);
+                setLoading(false);
+            });
     }, []);
 
     return (
@@ -64,12 +35,6 @@ const Jobs = () => {
                         <p className="text-brand-on-primary-container font-semibold max-w-[200px]">
                             আপনার পছন্দের ক্যাটাগরিতে সেরা চাকরির আপডেট পান প্রতিদিন।
                         </p>
-                        <div className="mt-6">
-                            <button className="bg-black text-brand-primary-container px-6 py-4 rounded-full font-bold hover:-translate-y-[2px] active:translate-y-[4px] transition-transform flex items-center gap-2">
-                                কাস্টমাইজ করুন
-                                <span className="material-symbols-outlined">tune</span>
-                            </button>
-                        </div>
                     </div>
                     <div className="absolute -right-10 -bottom-10 w-48 h-48 opacity-20">
                         <span className="material-symbols-outlined fill-icon text-[12rem]">work</span>
@@ -101,9 +66,6 @@ const Jobs = () => {
                                                 {job.title}
                                             </p>
                                         </div>
-                                        <button className="w-10 h-10 flex items-center justify-center rounded-lg border-2 border-black hover:bg-brand-secondary-container transition-colors duration-200">
-                                            <span className="material-symbols-outlined">bookmark_border</span>
-                                        </button>
                                     </div>
 
                                     <div className="flex flex-wrap gap-2 mb-6">
@@ -127,9 +89,18 @@ const Jobs = () => {
                                     </div>
 
                                     <div className="flex gap-4 items-center">
-                                        <button className="flex-1 bg-brand-primary-fixed text-black font-heading font-black py-4 rounded-xl border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all duration-200">
+                                        <a 
+                                            href={job?.link || null} 
+                                            target="_blank" 
+                                            rel="noopener noreferrer"
+                                            className={`flex-1 text-center bg-brand-primary-fixed text-black font-heading font-black py-4 rounded-xl border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-all duration-200 ${
+                                                job?.link 
+                                                ? 'hover:translate-x-1 hover:translate-y-1 hover:shadow-none' 
+                                                : 'opacity-50 cursor-not-allowed pointer-events-none'
+                                            }`}
+                                        >
                                             আবেদন করুন
-                                        </button>
+                                        </a>
                                     </div>
                                 </div>
                             </article>

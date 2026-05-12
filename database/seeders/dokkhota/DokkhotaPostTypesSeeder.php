@@ -80,6 +80,20 @@ class DokkhotaPostTypesSeeder extends Seeder
             'sort_order' => 1,
         ]);
 
+        // ─── 6. Jobs ──────────────────────────────────────────────────
+        $jobs = PostType::firstOrCreate(['slug' => 'jobs'], [
+            'name'        => 'চাকরি',
+            'description' => 'সেরা চাকরির আপডেট',
+            'icon'        => '💼',
+            'is_active'   => true,
+            'sort_order'  => 11,
+        ]);
+        Taxonomy::firstOrCreate(['slug' => 'job-category', 'post_type_id' => $jobs->id], [
+            'name'       => 'চাকরির ধরন',
+            'is_active'  => true,
+            'sort_order' => 1,
+        ]);
+
         $this->command->info('✅ Dokkhota PostTypes & Taxonomies seeded.');
     }
 }

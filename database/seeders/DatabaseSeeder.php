@@ -56,5 +56,6 @@ class DatabaseSeeder extends Seeder
         $this->call(InterviewGuideSeeder::class);
         $this->call(DictionarySeeder::class);
         $this->call(QuizQuestionSeeder::class);
+        $this->call(JobsSeeder::class);
     }
 }

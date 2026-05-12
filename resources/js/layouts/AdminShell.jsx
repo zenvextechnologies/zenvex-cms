@@ -356,6 +356,7 @@ export default function AdminShell({ title, children, noPadding }) {
               { label: '💼 ইন্টারভিউ গাইড', href: '/admin/articles?post_type=interview-guide' },
               { label: '📧 ইমেইল টেমপ্লেট', href: '/admin/articles?post_type=email-template' },
               { label: '🎯 কুইজ প্রশ্ন', href: '/admin/articles?post_type=quiz-question' },
+              { label: '💼 চাকরি', href: '/admin/articles?post_type=jobs' },
             ],
           },
           {
