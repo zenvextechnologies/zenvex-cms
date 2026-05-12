@@ -1,17 +1,20 @@
 import React from 'react';
-import { router } from '@inertiajs/react';
+import { router, usePage } from '@inertiajs/react';
 import Layout from './Layout';
 import useIsDesktop from '../../hooks/useIsDesktop';
 
 const Home = () => {
+    const { subscriber } = usePage().props;
     const isDesktop = useIsDesktop(768);
+
+    const userName = subscriber?.name || 'ব্যবহারকারী';
 
     return (
         <Layout>
             {/* Welcome Text */}
             <div className="mb-6 ml-2">
                 <h1 className="text-4xl font-[900] font-heading tracking-tighter text-brand-on-surface mb-1">
-                    Hey Reyel
+                    Hey {userName}
                 </h1>
                 <p className="text-brand-on-surface-variant font-body">
                     আজ আপনার দক্ষতা বৃদ্ধি করতে প্রস্তুত?

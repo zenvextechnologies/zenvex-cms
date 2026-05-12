@@ -100,4 +100,19 @@ class PageController extends Controller
     {
         return Inertia::render('DokkhotaApp/QuizQuestion', ['id' => $id]);
     }
+
+    public function loginPage()
+    {
+        return Inertia::render('DokkhotaApp/Login');
+    }
+
+    public function otpVerificationPage()
+    {
+        return Inertia::render('DokkhotaApp/OtpVerification');
+    }
+
+    public function registerPage()
+    {
+        return Inertia::render('DokkhotaApp/Register');
+    }
 }

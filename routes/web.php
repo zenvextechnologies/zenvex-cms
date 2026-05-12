@@ -56,21 +56,6 @@ Route::middleware('guest.access')->group(function () {
     Route::get('/category/{slug}', HomeController::class)->name('category'); // Category page
 });
 
-
-
-
-// dokkhota app routes
-Route::get('/dokkhota-home', [PageController::class, 'dokkhotaHomePage']);
-Route::get('/email-writing', [PageController::class, 'emailWriting']);
-Route::get('/quizzes', [PageController::class, 'quizzes']);
-Route::get('/email-templates', [PageController::class, 'emailTemplates']);
-Route::get('/dictionary', [PageController::class, 'dictionary']);
-Route::get('/interview-guide', [PageController::class, 'interviewGuide']);
-Route::get('/tools', [PageController::class, 'tools']);
-Route::get('/user-profile', [PageController::class, 'userProfile']);
-Route::get('/jobs', [PageController::class, 'jobs']);
-Route::get('/quiz/{id}', [PageController::class, 'quizQuestion']);
-
 // ============================================
 // Authenticated User Routes
 // These routes require user to be logged in (via MSISDN session)
@@ -179,6 +164,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
             // Admin sidebar menu (advanced JSON editor)
             Route::get('/settings/menu/admin', [AdminSettingsController::class, 'menu'])->name('settings.menu');
             Route::post('/settings/menu/admin', [AdminSettingsController::class, 'saveMenu'])->name('settings.menu.save');
+
         });
 
         // Admin lookup endpoints (used by repeaters) - All admin roles
@@ -201,6 +187,23 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::put('/pages/{page}', [AdminPageController::class, 'update'])->name('pages.update');
             Route::delete('/pages/{page}', [AdminPageController::class, 'destroy'])->name('pages.destroy');
         });
+
+
+        // Pages - Editor, Moderator, Admin
+        Route::middleware('role:admin,moderator,editor')->group(function () {
+            // dokkhota app routes
+            Route::get('/dokkhota-home', [PageController::class, 'dokkhotaHomePage']);
+            Route::get('/email-writing', [PageController::class, 'emailWriting']);
+            Route::get('/quizzes', [PageController::class, 'quizzes']);
+            Route::get('/email-templates', [PageController::class, 'emailTemplates']);
+            Route::get('/dictionary', [PageController::class, 'dictionary']);
+            Route::get('/interview-guide', [PageController::class, 'interviewGuide']);
+            Route::get('/tools', [PageController::class, 'tools']);
+            Route::get('/user-profile', [PageController::class, 'userProfile']);
+            Route::get('/jobs', [PageController::class, 'jobs']);
+            Route::get('/quiz/{id}', [PageController::class, 'quizQuestion']);
+        });
+
 
         // Articles - Editor, Moderator, Admin
         Route::middleware('role:admin,moderator,editor')->group(function () {
@@ -318,6 +321,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
     });
 });
 
+// Dokkhota App Auth Routes
+Route::get('/dokkhota/login', [PageController::class, 'loginPage'])->name('dokkhota.login');
+Route::get('/dokkhota/register', [PageController::class, 'registerPage'])->name('dokkhota.register');
+Route::get('/dokkhota/otp-verification', [PageController::class, 'otpVerificationPage'])->name('dokkhota.otp');
+
 Route::middleware('subscribed')->group(function () {
     Route::get('/articles', [ArticleController::class, 'index'])->name('articles.index');
     Route::get('/articles/{article:slug}', [ArticleController::class, 'show'])->name('articles.show');
@@ -325,6 +333,18 @@ Route::middleware('subscribed')->group(function () {
     Route::get('/news/{article:slug}', [ArticleController::class, 'show'])->name('news.show');
     Route::get('/search', SearchController::class)->name('search');
     Route::get('/saved', fn () => Inertia::render('Saved/Index'))->name('saved');
+
+    // dokkhota app routes
+    Route::get('/dokkhota-home', [PageController::class, 'dokkhotaHomePage']);
+    Route::get('/email-writing', [PageController::class, 'emailWriting']);
+    Route::get('/quizzes', [PageController::class, 'quizzes']);
+    Route::get('/email-templates', [PageController::class, 'emailTemplates']);
+    Route::get('/dictionary', [PageController::class, 'dictionary']);
+    Route::get('/interview-guide', [PageController::class, 'interviewGuide']);
+    Route::get('/tools', [PageController::class, 'tools']);
+    Route::get('/user-profile', [PageController::class, 'userProfile']);
+    Route::get('/jobs', [PageController::class, 'jobs']);
+    Route::get('/quiz/{id}', [PageController::class, 'quizQuestion']);
 });
 
 

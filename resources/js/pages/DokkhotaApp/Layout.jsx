@@ -51,17 +51,6 @@ const Sidebar = () => {
                     );
                 })}
             </nav>
-
-            <div className="mt-auto bg-zinc-50 rounded-3xl p-6 relative overflow-hidden">
-                <div className="absolute -right-4 -bottom-4 w-24 h-24 bg-[#C6FF00] opacity-10 rounded-full blur-2xl" />
-                <div className="relative z-10 flex items-center gap-3 mb-4">
-                    <span className="material-symbols-outlined text-[#C6FF00]">local_fire_department</span>
-                    <span className="font-black text-xl text-zinc-900">3 দিন</span>
-                </div>
-                <p className="text-xs text-zinc-500 font-medium leading-relaxed">
-                    আপনার দক্ষতা বাড়াতে প্রতিদিন শিখুন!
-                </p>
-            </div>
         </aside>
     );
 };
