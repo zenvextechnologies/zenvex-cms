@@ -55,7 +55,7 @@ class HandleInertiaRequests extends Middleware
                 ? null
                 : Subscriber::query()
                     ->where('msisdn', $msisdn)
-                    ->first(['msisdn', 'name', 'dob', 'avatar_path']),
+                    ->first(['msisdn', 'name', 'dob', 'avatar_path', 'xp', 'badges_count', 'streak']),
             'flash' => [
                 'status' => fn () => $request->session()->get('status'),
                 'error' => fn () => $request->session()->get('error'),

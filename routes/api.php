@@ -21,5 +21,4 @@ Route::get('/email-writing', [EmailWritingController::class, 'index']);
 Route::get('/email-templates', [\App\Http\Controllers\Api\EmailTemplateController::class, 'index']);
 Route::get('/interview-guide', [\App\Http\Controllers\Api\InterviewGuideController::class, 'index']);
 Route::get('/dictionary', [\App\Http\Controllers\Api\DictionaryController::class, 'index']);
-Route::get('/quizzes/categories', [\App\Http\Controllers\Api\QuizController::class, 'categories']);
-Route::get('/quizzes/questions', [\App\Http\Controllers\Api\QuizController::class, 'questions']);
+

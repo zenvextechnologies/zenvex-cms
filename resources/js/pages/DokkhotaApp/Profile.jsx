@@ -26,6 +26,11 @@ export default function Profile() {
         
     const formattedJoinDate = joinDate.toLocaleDateString('bn-BD', { month: 'long', year: 'numeric' });
     
+    const toBn = (num) => {
+        const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+        return String(num).replace(/[0-9]/g, (w) => bnDigits[w]);
+    };
+    
     // Default avatar if none
     const currentAvatarUrl = effectiveSubscriber?.avatar_url || "https://lh3.googleusercontent.com/aida-public/AB6AXuCt_38UGu1z4Z2tDpI-UMqNWYaWXeHi1IkfR2GeZrPPtK9T7E8LslhKTjyH5NGlZl9uKN35-6eKGRHRzRemSG2GED877zBcwnHopG0h0cazGkcVd_zH5FLnXX8hb5Sqo378CXx_E50DrVS_Sry-8Yh2mpNgOkmWqmhsddD04gKJxkxte3ZALdoDs2gJQAFiqiUAVxhy0Y1QJbLnGSo2ClI0GFmfxRfY5C4Z-I6BZnNtG9h6BmscOp7_5gHGrUMQzVTtBqSv-oXw";
 
@@ -68,7 +73,7 @@ export default function Profile() {
                     <div className="bg-brand-secondary-container text-brand-primary p-2 rounded-full mb-2">
                         <span className="material-symbols-outlined fill-icon">star</span>
                     </div>
-                    <p className="font-heading font-bold text-lg text-brand-on-surface">১২৪০</p>
+                    <p className="font-heading font-bold text-lg text-brand-on-surface">{toBn(effectiveSubscriber?.xp || 0)}</p>
                     <p className="text-xs text-brand-on-surface-variant font-medium">এক্সপি</p>
                 </div>
                 {/* Stat 2 */}
@@ -76,7 +81,7 @@ export default function Profile() {
                     <div className="bg-brand-primary-container text-brand-primary p-2 rounded-full mb-2 shadow-[2px_2px_0px_0px_rgba(44,47,48,1)]">
                         <span className="material-symbols-outlined fill-icon">emoji_events</span>
                     </div>
-                    <p className="font-heading font-bold text-lg text-brand-on-surface">১২</p>
+                    <p className="font-heading font-bold text-lg text-brand-on-surface">{toBn(effectiveSubscriber?.badges_count || 0)}</p>
                     <p className="text-xs text-brand-on-surface-variant font-medium">ব্যাজ</p>
                 </div>
                 {/* Stat 3 */}
@@ -84,7 +89,7 @@ export default function Profile() {
                     <div className="bg-brand-error-container text-brand-on-error-container p-2 rounded-full mb-2">
                         <span className="material-symbols-outlined fill-icon">local_fire_department</span>
                     </div>
-                    <p className="font-heading font-bold text-lg text-brand-on-surface">৫</p>
+                    <p className="font-heading font-bold text-lg text-brand-on-surface">{toBn(effectiveSubscriber?.streak || 0)}</p>
                     <p className="text-xs text-brand-on-surface-variant font-medium">স্ট্রিক</p>
                 </div>
             </section>

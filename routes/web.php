@@ -348,6 +348,13 @@ Route::middleware('subscribed')->group(function () {
     Route::get('/user-profile', [PageController::class, 'userProfile']);
     Route::get('/jobs', [PageController::class, 'jobs']);
     Route::get('/quiz/{id}', [PageController::class, 'quizQuestion']);
+
+    // Quiz API routes (using web middleware for session support)
+    Route::prefix('api')->group(function () {
+        Route::get('/quizzes/categories', [\App\Http\Controllers\Api\QuizController::class, 'categories']);
+        Route::get('/quizzes/questions', [\App\Http\Controllers\Api\QuizController::class, 'questions']);
+        Route::post('/quizzes/complete', [\App\Http\Controllers\Api\QuizController::class, 'complete']);
+    });
 });
 
 

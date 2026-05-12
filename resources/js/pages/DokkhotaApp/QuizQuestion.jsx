@@ -1,14 +1,22 @@
 import React, { useState, useEffect } from 'react';
-import { router } from '@inertiajs/react';
+import { router, usePage } from '@inertiajs/react';
+import axios from 'axios';
 import Layout from './Layout';
 
 const QuizQuestion = ({ id }) => {
+    const { subscriber } = usePage().props;
     const [questions, setQuestions] = useState([]);
     const [currentIndex, setCurrentIndex] = useState(0);
     const [selectedAnswer, setSelectedAnswer] = useState(null);
     const [showResult, setShowResult] = useState(false);
     const [loading, setLoading] = useState(true);
     const [score, setScore] = useState(0);
+    const [statsUpdated, setStatsUpdated] = useState(false);
+
+    const toBn = (num) => {
+        const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+        return String(num || 0).replace(/[0-9]/g, (w) => bnDigits[w]);
+    };
 
     useEffect(() => {
         const type = id === 'daily' ? 'type=daily' : `category=${encodeURIComponent(id)}`;
@@ -28,16 +36,42 @@ const QuizQuestion = ({ id }) => {
             // Confirming answer
             setShowResult(true);
             const currentQ = questions[currentIndex];
-            if (currentQ.options.findIndex(o => o === selectedAnswer) === currentQ.correct_answer_index) {
-                setScore(s => s + 1);
+            const isCorrect = currentQ.options.findIndex(o => o === selectedAnswer) === currentQ.correct_answer_index;
+            
+            let newScore = score;
+            if (isCorrect) {
+                newScore = score + 1;
+                setScore(newScore);
             }
+
+            // If it's the last question, we can pre-emptively prepare the stats update
+            // but we'll wait for the next click to show the final screen.
         } else {
             // Moving to next question
+            if (currentIndex === questions.length - 1 && !statsUpdated) {
+                setStatsUpdated(true);
+                // Use router.post for better CSRF and session handling
+                router.post('/api/quizzes/complete', {
+                    xp: score * 10
+                }, {
+                    preserveState: true,
+                    preserveScroll: true,
+                    onSuccess: () => {
+                        console.log("Stats updated successfully via router");
+                    },
+                    onError: (errors) => {
+                        console.error("Failed to update stats via router", errors);
+                    }
+                });
+            }
+
             setShowResult(false);
             setSelectedAnswer(null);
             setCurrentIndex(i => i + 1);
         }
     };
+
+    // Remove the old useEffect for stats update as we now do it in handleNext
 
     if (loading) {
         return (
@@ -68,7 +102,7 @@ const QuizQuestion = ({ id }) => {
                     </div>
                     <h2 className="text-3xl font-black text-zinc-900 mb-2 font-heading">কুইজ সম্পন্ন!</h2>
                     <p className="text-lg text-zinc-600 font-medium mb-8">
-                        আপনি {questions.length} টির মধ্যে {score} টি সঠিক উত্তর দিয়েছেন।
+                        আপনি {toBn(questions.length)} টির মধ্যে {toBn(score)} টি সঠিক উত্তর দিয়েছেন।
                     </p>
                     <button 
                         onClick={() => router.visit('/quizzes')}
@@ -107,7 +141,7 @@ const QuizQuestion = ({ id }) => {
                         <div className="flex items-center gap-2 bg-brand-surface-container-highest px-4 py-2 rounded-full">
                             <span className="material-symbols-outlined fill-icon text-brand-error-container text-lg">local_fire_department</span>
                             <span className="font-heading font-bold text-sm tracking-widest text-brand-on-surface uppercase">
-                                স্ট্রিক: 4
+                                স্ট্রিক: {toBn(subscriber?.streak || 0)}
                             </span>
                         </div>
                     </div>
@@ -115,8 +149,8 @@ const QuizQuestion = ({ id }) => {
                     {/* Progress Section */}
                     <div className="flex flex-col gap-2 w-full px-2">
                         <div className="flex justify-between items-end">
-                            <h2 className="font-heading font-extrabold text-3xl text-brand-on-surface">প্রশ্ন {currentIndex + 1}</h2>
-                            <span className="font-body font-bold text-brand-on-surface-variant text-sm">{currentIndex + 1} / {questions.length}</span>
+                            <h2 className="font-heading font-extrabold text-3xl text-brand-on-surface">প্রশ্ন {toBn(currentIndex + 1)}</h2>
+                            <span className="font-body font-bold text-brand-on-surface-variant text-sm">{toBn(currentIndex + 1)} / {toBn(questions.length)}</span>
                         </div>
                         <div className="w-full h-3 bg-brand-surface-container-highest rounded-full overflow-hidden mt-1">
                             <div 

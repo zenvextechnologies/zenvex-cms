@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { router } from '@inertiajs/react';
+import { router, usePage } from '@inertiajs/react';
 import axios from 'axios';
 import Layout from './Layout';
 import useIsDesktop from '../../hooks/useIsDesktop';
 
 const Quizzes = () => {
+    const { subscriber } = usePage().props;
     const isDesktop = useIsDesktop(768);
     const [categories, setCategories] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -47,17 +48,17 @@ const Quizzes = () => {
                     <div className="grid grid-cols-3 gap-4 relative z-10">
                         <div className="bg-[rgba(245,246,247,0.5)] backdrop-blur-[12px] rounded-lg p-4 flex flex-col items-center justify-center text-center">
                             <span className="material-symbols-outlined fill-icon text-4xl text-brand-primary mb-2">star</span>
-                            <span className="text-2xl font-bold text-brand-on-secondary-container font-heading">1240</span>
+                            <span className="text-2xl font-bold text-brand-on-secondary-container font-heading">{subscriber?.xp || 0}</span>
                             <span className="text-sm font-medium text-[rgba(79,67,104,0.8)] uppercase tracking-wider">এক্সপি</span>
                         </div>
                         <div className="bg-[rgba(245,246,247,0.5)] backdrop-blur-[12px] rounded-lg p-4 flex flex-col items-center justify-center text-center">
                             <span className="material-symbols-outlined fill-icon text-4xl text-brand-secondary mb-2">military_tech</span>
-                            <span className="text-2xl font-bold text-brand-on-secondary-container font-heading">12</span>
+                            <span className="text-2xl font-bold text-brand-on-secondary-container font-heading">{subscriber?.badges_count || 0}</span>
                             <span className="text-sm font-medium text-[rgba(79,67,104,0.8)] uppercase tracking-wider">ব্যাজ</span>
                         </div>
                         <div className="bg-[rgba(245,246,247,0.5)] backdrop-blur-[12px] rounded-lg p-4 flex flex-col items-center justify-center text-center">
                             <span className="material-symbols-outlined fill-icon text-4xl text-brand-error-container mb-2">local_fire_department</span>
-                            <span className="text-2xl font-bold text-brand-on-secondary-container font-heading">5</span>
+                            <span className="text-2xl font-bold text-brand-on-secondary-container font-heading">{subscriber?.streak || 0}</span>
                             <span className="text-sm font-medium text-[rgba(79,67,104,0.8)] uppercase tracking-wider">স্ট্রিক</span>
                         </div>
                     </div>
