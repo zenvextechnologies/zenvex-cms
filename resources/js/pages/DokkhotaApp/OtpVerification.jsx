@@ -1,9 +1,34 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { Head, router } from '@inertiajs/react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Head, router, usePage } from '@inertiajs/react';
+import axios from 'axios';
 
-const OtpVerification = () => {
+const OtpVerification = ({ pendingMsisdn }) => {
+    const { flash } = usePage().props;
     const [otp, setOtp] = useState(['', '', '', '']);
-    const inputRefs = [useRef(), useRef(), useRef(), useRef()];
+    const [timer, setTimer] = useState(59);
+    const inputRefs = useRef([]);
+
+    const [data, setFormData] = useState({
+        otp: '',
+    });
+    const [processing, setProcessing] = useState(false);
+    const [errors, setErrors] = useState({});
+
+    const setData = (key, value) => {
+        setFormData(prev => ({ ...prev, [key]: value }));
+    };
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setTimer((prev) => (prev > 0 ? prev - 1 : 0));
+        }, 1000);
+        return () => clearInterval(interval);
+    }, []);
+
+    // Update form data whenever otp array changes
+    useEffect(() => {
+        setData('otp', otp.join(''));
+    }, [otp]);
 
     const handleChange = (index, value) => {
         if (!/^\d*$/.test(value)) return;
@@ -12,42 +37,45 @@ const OtpVerification = () => {
         newOtp[index] = value.slice(-1);
         setOtp(newOtp);
 
-        // Move to next input
         if (value && index < 3) {
-            inputRefs[index + 1].current.focus();
+            inputRefs.current[index + 1].focus();
         }
     };
 
     const handleKeyDown = (index, e) => {
         if (e.key === 'Backspace' && !otp[index] && index > 0) {
-            inputRefs[index - 1].current.focus();
+            inputRefs.current[index - 1].focus();
         }
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        const code = otp.join('');
-        if (code.length === 4) {
-            // Handle verification logic
-            router.visit('/dokkhota-home');
+        setProcessing(true);
+        setErrors({});
+
+        try {
+            const response = await axios.post('/login/verify', data);
+            if (response.data.redirect) {
+                router.visit(response.data.redirect);
+            }
+        } catch (error) {
+            if (error.response && error.response.status === 422) {
+                setErrors(error.response.data.errors);
+            }
+        } finally {
+            setProcessing(false);
         }
     };
 
     return (
-        <div className="bg-[#f5f6f7] text-[#2c2f30] font-sans min-h-screen relative overflow-hidden flex flex-col antialiased selection:bg-[#c5fe00] selection:text-[#485e00]">
-            <Head title="দখতা - ওটিপি যাচাইকরণ" />
+        <div className="bg-[#f5f6f7] text-[#2c2f30] font-sans min-h-screen flex flex-col antialiased selection:bg-[#c5fe00] selection:text-[#485e00]">
+            <Head title="দখতা - ওটিপি যাচাই" />
             
             <style dangerouslySetInnerHTML={{ __html: `
-                @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700;800&display=swap');
+                @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Space+Grotesk:wght@500;700;800&display=swap');
                 
                 .font-headline { font-family: 'Space Grotesk', sans-serif; }
                 .font-body { font-family: 'Manrope', sans-serif; }
-                
-                .bg-pattern {
-                    background-image: radial-gradient(#c5fe00 1px, transparent 1px);
-                    background-size: 24px 24px;
-                    opacity: 0.15;
-                }
                 
                 .material-symbols-outlined {
                     font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
@@ -56,71 +84,101 @@ const OtpVerification = () => {
                 }
             `}} />
 
-            {/* Abstract Organic Backgrounds */}
-            <div className="absolute inset-0 bg-pattern pointer-events-none z-0"></div>
-            <div className="absolute -top-[20%] -left-[10%] w-[60%] h-[60%] bg-[#c5fe00]/40 rounded-full mix-blend-multiply filter blur-[100px] z-0"></div>
-            <div className="absolute top-[40%] -right-[20%] w-[70%] h-[70%] bg-[#decdfa]/50 rounded-full mix-blend-multiply filter blur-[120px] z-0"></div>
+            <main className="flex-grow flex items-center justify-center p-4 sm:p-8">
+                <div className="w-full max-w-md">
+                    {/* Flash messages */}
+                    {flash?.error && (
+                        <div className="mb-4 rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-600 ring-1 ring-red-500/20">
+                            {flash.error}
+                        </div>
+                    )}
+                    {flash?.status && (
+                        <div className="mb-4 rounded-xl bg-green-500/10 px-4 py-3 text-sm text-green-700 ring-1 ring-green-500/20">
+                            {flash.status}
+                        </div>
+                    )}
 
-            {/* Header */}
-            <header className="relative z-10 flex items-center justify-between px-6 py-8 w-full max-w-lg mx-auto">
-                <button 
-                    onClick={() => window.history.back()}
-                    className="w-12 h-12 flex items-center justify-center rounded-full bg-[#dadddf]/50 backdrop-blur-md text-[#2c2f30] hover:bg-[#dadddf] transition-colors shadow-[0_4px_0_0_rgba(0,0,0,0.05)] active:scale-95 duration-200"
-                >
-                    <span className="material-symbols-outlined" style={{ fontVariationSettings: "'wght' 600" }}>arrow_back</span>
-                </button>
-                <h1 className="font-headline text-2xl font-bold tracking-tight text-[#2c2f30] uppercase pr-4">যাচাইকরণ</h1>
-            </header>
-
-            {/* Main Content */}
-            <main className="relative z-10 flex-grow flex flex-col items-center justify-center px-4 pb-24">
-                <div className="w-full max-w-md bg-white/70 backdrop-blur-2xl rounded-[2rem] p-8 sm:p-10 shadow-[0_24px_80px_-12px_rgba(0,0,0,0.08)] flex flex-col items-center relative overflow-hidden">
-                    {/* Structural Accent */}
-                    <div className="absolute top-0 left-0 w-full h-3 bg-gradient-to-r from-[#c5fe00] via-[#c5fe00] to-[#decdfa]"></div>
-                    
-                    <div className="w-full text-center mt-2 mb-10">
-                        <h2 className="font-headline text-[32px] leading-none font-extrabold text-[#2c2f30] tracking-tighter mb-4">
-                            ওটিপি কোড দিন
-                        </h2>
-                        <p className="font-body text-[#595c5d] text-base font-medium leading-relaxed max-w-[280px] mx-auto">
-                            আমরা আপনার মোবাইলে একটি <span className="text-[#2c2f30] font-bold">৪ ডিজিটের</span> কোড পাঠিয়েছি
-                        </p>
+                    <div className="relative mb-12 flex justify-start">
+                        <div className="absolute -top-10 -left-6 w-32 h-32 bg-[#c5fe00] rounded-full blur-2xl opacity-70 mix-blend-multiply pointer-events-none"></div>
+                        <div className="absolute top-4 left-10 w-24 h-24 bg-[#decdfa] rounded-full blur-xl opacity-60 mix-blend-multiply pointer-events-none"></div>
+                        
+                        <h1 className="relative z-10 font-headline font-extrabold text-5xl tracking-tighter text-[#2c2f30]">
+                            দখতা
+                        </h1>
                     </div>
 
-                    {/* Input Fields */}
-                    <div className="flex justify-center gap-3 sm:gap-4 mb-10 w-full" dir="ltr">
-                        {otp.map((digit, index) => (
-                            <input 
-                                key={index}
-                                ref={inputRefs[index]}
-                                className="w-16 h-20 sm:w-20 sm:h-24 text-center font-headline text-4xl font-black bg-[#dadddf] text-[#2c2f30] rounded-2xl focus:outline-none focus:ring-0 focus:shadow-[0_4px_0_0_#c5fe00] transition-shadow border-none placeholder:text-[#abadae]/50" 
-                                type="text"
-                                inputMode="numeric"
-                                maxLength={1}
-                                placeholder="0"
-                                value={digit}
-                                onChange={(e) => handleChange(index, e.target.value)}
-                                onKeyDown={(e) => handleKeyDown(index, e)}
-                            />
-                        ))}
+                    <div className="bg-[#eff1f2] rounded-[2rem] p-8 sm:p-10 shadow-[0_8px_30px_rgba(0,0,0,0.04)] relative overflow-hidden">
+                        <div className="absolute -bottom-20 -right-20 w-64 h-64 bg-[#decdfa] rounded-full blur-3xl opacity-40"></div>
+                        
+                        <div className="relative z-10">
+                            <h2 className="font-headline font-bold text-3xl mb-2 text-[#2c2f30]">ওটিপি যাচাই করুন</h2>
+                            <p className="font-body text-[#595c5d] mb-10 leading-relaxed">
+                                আমরা আপনার মোবাইলে একটি ৪ ডিজিটের কোড পাঠিয়েছি। কোডটি এখানে লিখুন।
+                            </p>
+                            
+                            <form onSubmit={handleSubmit} className="space-y-10">
+                                <div className="flex justify-between gap-3">
+                                    {otp.map((digit, index) => (
+                                        <input
+                                            key={index}
+                                            ref={(el) => (inputRefs.current[index] = el)}
+                                            type="text"
+                                            maxLength={1}
+                                            value={digit}
+                                            onChange={(e) => handleChange(index, e.target.value)}
+                                            onKeyDown={(e) => handleKeyDown(index, e)}
+                                            className="w-full aspect-square text-center font-headline font-bold text-3xl bg-[#dadddf] rounded-2xl border-none focus:ring-4 focus:ring-[#c5fe00] focus:bg-white transition-all duration-300"
+                                        />
+                                    ))}
+                                </div>
+
+                                <div className="flex flex-col gap-6">
+                                    <button 
+                                        className="w-full relative group overflow-hidden bg-[#4c6400] text-[#dfff8f] font-headline font-bold text-lg py-5 px-8 rounded-2xl transition-all duration-300 hover:shadow-[0_10px_25px_rgba(198,254,0,0.4)] active:scale-[0.98] disabled:opacity-70" 
+                                        type="submit"
+                                        disabled={processing || data.otp.length < 4}
+                                    >
+                                        <div className="absolute inset-0 bg-gradient-to-r from-[#4c6400] to-[#c5fe00] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                                        <span className="relative z-10 flex items-center justify-center gap-2">
+                                            {processing ? 'যাচাই করা হচ্ছে...' : 'যাচাই করুন'}
+                                            {!processing && <span className="material-symbols-outlined text-[20px]">verified_user</span>}
+                                        </span>
+                                    </button>
+
+                                    <div className="text-center">
+                                        <p className="font-body text-[#595c5d] mb-2">কোড পাননি?</p>
+                                        <button 
+                                            type="button"
+                                            disabled={timer > 0}
+                                            className={`font-headline font-bold text-lg transition-colors ${timer > 0 ? 'text-[#abadae]' : 'text-[#2c2f30] hover:text-[#4c6400] border-b-2 border-[#4c6400]'}`}
+                                            onClick={async () => {
+                                                if (timer === 0) {
+                                                    try {
+                                                        await axios.post('/login/send-otp', { msisdn: pendingMsisdn, source: 'dokkhota' });
+                                                        setTimer(59);
+                                                    } catch (error) {
+                                                        console.error("Resend OTP error:", error);
+                                                    }
+                                                }
+                                            }}
+                                        >
+                                            {timer > 0 ? `পুনরায় পাঠান (০:${timer.toString().padStart(2, '0')})` : 'পুনরায় কোড পাঠান'}
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
                     </div>
 
-                    {/* Timer */}
-                    <button className="group font-body text-sm font-bold text-[#595c5d] hover:text-[#2c2f30] transition-colors mb-12 flex items-center justify-center gap-2 w-full active:scale-95 duration-200">
-                        <span className="material-symbols-outlined text-[18px] group-hover:-rotate-180 transition-transform duration-500" style={{ fontVariationSettings: "'wght' 600" }}>refresh</span>
-                        <span>আবার ওটিপি পাঠান</span>
-                        <span className="text-[#4c6400] tracking-widest bg-[#c5fe00]/20 px-2 py-1 rounded-md ml-1">(০০:৪৫)</span>
-                    </button>
-
-                    {/* Submit Button */}
-                    <button 
-                        onClick={handleSubmit}
-                        className="w-full py-5 rounded-2xl bg-[#c5fe00] text-[#485e00] font-headline text-xl font-bold uppercase tracking-widest shadow-[0_12px_40px_-10px_rgba(197,254,0,0.6)] hover:brightness-105 active:scale-[0.97] transition-all duration-200 flex items-center justify-center gap-3 relative overflow-hidden group"
-                    >
-                        <span className="relative z-10">যাচাই করুন</span>
-                        <span className="material-symbols-outlined relative z-10 group-hover:translate-x-1 transition-transform" style={{ fontVariationSettings: "'wght' 700" }}>check_circle</span>
-                        <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out z-0"></div>
-                    </button>
+                    <div className="mt-8 text-center">
+                        <button 
+                            className="font-headline font-bold text-[#595c5d] hover:text-[#2c2f30] transition-colors flex items-center justify-center gap-2 mx-auto"
+                            onClick={() => router.visit('/dokkhota/login')}
+                        >
+                            <span className="material-symbols-outlined text-[18px]">arrow_back</span>
+                            নম্বর পরিবর্তন করুন
+                        </button>
+                    </div>
                 </div>
             </main>
         </div>

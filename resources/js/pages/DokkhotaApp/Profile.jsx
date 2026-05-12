@@ -90,7 +90,7 @@ export default function Profile() {
             </section>
 
             {/* Profile Menu List */}
-            <section className="bg-brand-surface-container-low rounded-[2rem] p-2 space-y-1 border border-brand-outline-variant/15 mt-8">
+            {/* <section className="bg-brand-surface-container-low rounded-[2rem] p-2 space-y-1 border border-brand-outline-variant/15 mt-8">
                 <button className="w-full flex items-center justify-between p-4 rounded-xl hover:bg-brand-surface-container-highest transition-colors group">
                     <div className="flex items-center space-x-4">
                         <div className="bg-brand-secondary-container text-brand-on-secondary-container p-2 rounded-full group-hover:scale-110 transition-transform">
@@ -127,7 +127,7 @@ export default function Profile() {
                     </div>
                     <span className="material-symbols-outlined text-brand-outline">chevron_right</span>
                 </button>
-            </section>
+            </section> */}
 
             {/* Logout Button */}
             <section className="pt-4">

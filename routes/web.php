@@ -56,6 +56,9 @@ Route::middleware('guest.access')->group(function () {
     Route::get('/category/{slug}', HomeController::class)->name('category'); // Category page
 });
 
+// dokkhota landing page
+Route::get('/dokkhota', [PageController::class, 'dokkhotaLandingPage']);
+
 // ============================================
 // Authenticated User Routes
 // These routes require user to be logged in (via MSISDN session)
@@ -335,7 +338,7 @@ Route::middleware('subscribed')->group(function () {
     Route::get('/saved', fn () => Inertia::render('Saved/Index'))->name('saved');
 
     // dokkhota app routes
-    Route::get('/dokkhota-home', [PageController::class, 'dokkhotaHomePage']);
+    Route::get('/dokkhota-home', [PageController::class, 'dokkhotaHomePage'])->name('dokkhota.home');
     Route::get('/email-writing', [PageController::class, 'emailWriting']);
     Route::get('/quizzes', [PageController::class, 'quizzes']);
     Route::get('/email-templates', [PageController::class, 'emailTemplates']);

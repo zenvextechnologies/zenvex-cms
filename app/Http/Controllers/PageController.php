@@ -49,7 +49,7 @@ class PageController extends Controller
     }
 
     /**
-     * dokkhota home
+     * dokkhota page
      */
     public function dokkhotaHomePage()
     {
@@ -108,11 +108,18 @@ class PageController extends Controller
 
     public function otpVerificationPage()
     {
-        return Inertia::render('DokkhotaApp/OtpVerification');
+        return Inertia::render('DokkhotaApp/OtpVerification', [
+            'pendingMsisdn' => session('login.pending_msisdn')
+        ]);
     }
 
     public function registerPage()
     {
         return Inertia::render('DokkhotaApp/Register');
+    }
+
+    public function dokkhotaLandingPage()
+    {
+        return Inertia::render('DokkhotaApp/Landing');
     }
 }

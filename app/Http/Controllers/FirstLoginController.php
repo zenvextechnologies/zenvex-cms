@@ -47,6 +47,10 @@ class FirstLoginController extends Controller
         $request->session()->put('is_guest', true);
         $request->session()->put('msisdn', 'guest_' . uniqid());
 
+        if ($request->ajax()) {
+            return response()->json(['status' => 'success', 'redirect' => route('home')]);
+        }
+
         return redirect()->route('home');
     }
 
@@ -58,7 +62,16 @@ class FirstLoginController extends Controller
 
         $msisdn = Msisdn::normalizeBd((string) $validated['msisdn']);
         if ($msisdn === '') {
-            return redirect()->route('login.show')->with('error', 'Invalid Bangladesh phone number. Use format 8801XXXXXXXXX.');
+            $backRoute = $request->input('source') === 'dokkhota' ? 'dokkhota.login' : 'login.show';
+            if ($request->ajax()) {
+                return response()->json(['error' => 'Invalid Bangladesh phone number. Use format 8801XXXXXXXXX.'], 422);
+            }
+            return redirect()->route($backRoute)->with('error', 'Invalid Bangladesh phone number. Use format 8801XXXXXXXXX.');
+        }
+
+        // Handle name if provided (registration)
+        if ($request->filled('name')) {
+            $request->session()->put('login.pending_name', $request->input('name'));
         }
 
         // When use_platform_subscription is false, skip ALL BdApps API calls:
@@ -129,9 +142,20 @@ class FirstLoginController extends Controller
     }
 
     /**
+     * Helper to get the redirect route after successful login/verification
+     */
+    private function getSuccessRedirect(Request $request)
+    {
+        if ($request->session()->get('login.source') === 'dokkhota') {
+            return redirect()->route('dokkhota.home');
+        }
+        return redirect()->intended(route('home'));
+    }
+
+    /**
      * Attempt auto-login if user is already registered on BdApps platform
      */
-    private function attemptAutoLogin(Request $request, BdAppsApiClient $client, string $msisdn): ?\Illuminate\Http\RedirectResponse
+    private function attemptAutoLogin(Request $request, BdAppsApiClient $client, string $msisdn)
     {
         try {
             $apiResponse = $client->getSubscriptionStatus($msisdn);
@@ -150,7 +174,16 @@ class FirstLoginController extends Controller
                 $this->createActiveSubscription($msisdn, 'auto-subscribed on login (E1351 auto)');
                 
                 \Log::channel('bdapps')->info('Auto-login and subscribe: E1351', ['msisdn' => $msisdn]);
-                return redirect()->intended(route('home'))->with('status', 'Welcome back! You are subscribed.');
+                
+                if ($request->ajax()) {
+                    $route = $request->session()->get('login.source') === 'dokkhota' ? 'dokkhota.home' : 'home';
+                    return response()->json([
+                        'status' => 'success',
+                        'message' => 'Welcome back! You are subscribed.',
+                        'redirect' => route($route)
+                    ]);
+                }
+                return $this->getSuccessRedirect($request)->with('status', 'Welcome back! You are subscribed.');
             }
 
             // S1000 with active subscription - auto-login and ensure subscription
@@ -164,7 +197,16 @@ class FirstLoginController extends Controller
                 $this->createActiveSubscription($msisdn, 'auto-subscribed on login (S1000)');
                 
                 \Log::channel('bdapps')->info('Auto-login and subscribe: S1000', ['msisdn' => $msisdn]);
-                return redirect()->intended(route('home'))->with('status', 'Welcome back! You are subscribed.');
+                
+                if ($request->ajax()) {
+                    $route = $request->session()->get('login.source') === 'dokkhota' ? 'dokkhota.home' : 'home';
+                    return response()->json([
+                        'status' => 'success',
+                        'message' => 'Welcome back! You are subscribed.',
+                        'redirect' => route($route)
+                    ]);
+                }
+                return $this->getSuccessRedirect($request)->with('status', 'Welcome back! You are subscribed.');
             }
 
             // Log other cases for debugging
@@ -188,11 +230,14 @@ class FirstLoginController extends Controller
     /**
      * Handle BdApps platform OTP request
      */
-    private function handlePlatformOtp(Request $request, BdAppsApiClient $client, string $msisdn, array $applicationMetaData): \Illuminate\Http\RedirectResponse
+    private function handlePlatformOtp(Request $request, BdAppsApiClient $client, string $msisdn, array $applicationMetaData)
     {
         try {
             $resp = $client->otpRequest($msisdn, 'abcdefg', $applicationMetaData);
         } catch (\Throwable $e) {
+            if ($request->ajax()) {
+                return response()->json(['error' => $e->getMessage()], 422);
+            }
             return redirect()->route('login.show')->with('error', $e->getMessage());
         }
 
@@ -203,18 +248,28 @@ class FirstLoginController extends Controller
         // E1343 - Not whitelisted
         if ($statusCode === 'E1343') {
             \Log::channel('bdapps')->warning('OTP blocked: E1343 not whitelisted', ['msisdn' => $msisdn]);
+            if ($request->ajax()) {
+                return response()->json(['error' => 'Your number is not whitelisted. Please contact support.'], 403);
+            }
             return redirect()->route('login.show')->with('error', 'Your number is not whitelisted. Please contact support.');
         }
 
         // E1342 - Blacklisted
         if ($statusCode === 'E1342') {
             \Log::channel('bdapps')->warning('OTP blocked: E1342 blacklisted', ['msisdn' => $msisdn]);
-            return redirect()->route('login.show')->with('error', (string) ($resp['statusDetail'] ?? 'Your number is blacklisted.'));
+            $errorMsg = (string) ($resp['statusDetail'] ?? 'Your number is blacklisted.');
+            if ($request->ajax()) {
+                return response()->json(['error' => $errorMsg], 403);
+            }
+            return redirect()->route('login.show')->with('error', $errorMsg);
         }
 
         // E1301 - Application not allowed for operator
         if ($statusCode === 'E1301') {
             \Log::channel('bdapps')->warning('OTP blocked: E1301 app not allowed', ['msisdn' => $msisdn]);
+            if ($request->ajax()) {
+                return response()->json(['error' => 'Service not available for your operator. Please contact support.'], 403);
+            }
             return redirect()->route('login.show')->with('error', 'Service not available for your operator. Please contact support.');
         }
 
@@ -229,59 +284,98 @@ class FirstLoginController extends Controller
             $this->createActiveSubscription($msisdn, 'auto-subscribed on login (E1351)');
             
             \Log::channel('bdapps')->info('Auto-login and subscribe: E1351', ['msisdn' => $msisdn]);
-            return redirect()->intended(route('home'))->with('status', 'Welcome back! You are subscribed.');
+            return $this->getSuccessRedirect($request)->with('status', 'Welcome back! You are subscribed.');
         }
 
         // S1000 - OTP sent successfully
         if ($statusCode === 'S1000' && $referenceNo !== '') {
             $request->session()->put('login.pending_msisdn', $msisdn);
             $request->session()->put('login.bdapps_reference_no', $referenceNo);
-            return redirect()->route('login.verify.show')->with('status', 'OTP sent.');
+            $request->session()->put('login.source', $request->input('source'));
+
+            $verifyRoute = $request->input('source') === 'dokkhota' ? 'dokkhota.otp' : 'login.verify.show';
+            
+            if ($request->ajax()) {
+                return response()->json([
+                    'status' => 'success',
+                    'message' => 'OTP sent.',
+                    'redirect' => route($verifyRoute)
+                ]);
+            }
+            
+            return redirect()->route($verifyRoute)->with('status', 'OTP sent.');
         }
 
         // Other errors
         $detail = (string) ($resp['statusDetail'] ?? 'OTP request failed.');
-        return redirect()->route('login.show')->with('error', $detail);
+        $backRoute = $request->input('source') === 'dokkhota' ? 'dokkhota.login' : 'login.show';
+        return redirect()->route($backRoute)->with('error', $detail);
     }
 
     /**
      * Handle local OTP generation and sending
      */
-    private function handleLocalOtp(Request $request, BdAppsSmsService $sms, AppSettings $settings, string $msisdn): \Illuminate\Http\RedirectResponse
+    private function handleLocalOtp(Request $request, BdAppsSmsService $sms, AppSettings $settings, string $msisdn)
     {
         $otp = (string) random_int(100000, 999999);
 
         $request->session()->put('login.pending_msisdn', $msisdn);
         $request->session()->put('login.otp_hash', Hash::make($otp));
         $request->session()->put('login.otp_expires_at', now()->addMinutes(5)->timestamp);
+        $request->session()->put('login.source', $request->input('source'));
 
         $sms->safeSend($msisdn, "{$settings->brandName()} OTP: {$otp}. Valid for 5 minutes.");
 
+        $verifyRoute = $request->input('source') === 'dokkhota' ? 'dokkhota.otp' : 'login.verify.show';
+
         if (config('services.bdapps.otp_debug', false) || config('app.debug')) {
-            return redirect()->route('login.verify.show')->with('status', "DEV OTP: {$otp}");
+            if ($request->ajax()) {
+                return response()->json([
+                    'status' => 'success',
+                    'message' => "DEV OTP: {$otp}",
+                    'redirect' => route($verifyRoute)
+                ]);
+            }
+            return redirect()->route($verifyRoute)->with('status', "DEV OTP: {$otp}");
         }
 
-        return redirect()->route('login.verify.show')->with('status', 'OTP sent.');
+        if ($request->ajax()) {
+            return response()->json([
+                'status' => 'success',
+                'message' => 'OTP sent.',
+                'redirect' => route($verifyRoute)
+            ]);
+        }
+
+        return redirect()->route($verifyRoute)->with('status', 'OTP sent.');
     }
 
     /**
      * Verify BdApps platform OTP
-     * @return \Illuminate\Http\RedirectResponse|null Returns error response or null on success
      */
-    private function verifyPlatformOtp(Request $request, BdAppsApiClient $client, string $pending, string $referenceNo, string $otp): ?\Illuminate\Http\RedirectResponse
+    private function verifyPlatformOtp(Request $request, BdAppsApiClient $client, string $pending, string $referenceNo, string $otp)
     {
         if ($pending === '' || $referenceNo === '') {
+            if ($request->ajax()) {
+                return response()->json(['error' => 'Session expired. Please try again.'], 401);
+            }
             return redirect()->route('login.show')->with('error', 'Session expired. Please try again.');
         }
 
         $otp = preg_replace('/\D/', '', $otp) ?? '';
         if ($otp === '' || strlen($otp) !== 6) {
+            if ($request->ajax()) {
+                return response()->json(['error' => 'Invalid OTP.'], 422);
+            }
             return redirect()->route('login.verify.show')->with('error', 'Invalid OTP.');
         }
 
         try {
             $resp = $client->otpVerify($referenceNo, $otp);
         } catch (\Throwable $e) {
+            if ($request->ajax()) {
+                return response()->json(['error' => $e->getMessage()], 422);
+            }
             return redirect()->route('login.verify.show')->with('error', $e->getMessage());
         }
 
@@ -289,12 +383,18 @@ class FirstLoginController extends Controller
         
         // E1850 - Invalid OTP
         if ($statusCode === 'E1850') {
+            if ($request->ajax()) {
+                return response()->json(['error' => 'Invalid OTP. Please try again.'], 422);
+            }
             return redirect()->route('login.verify.show')->with('error', 'Invalid OTP. Please try again.');
         }
 
         // S1000 - Success
         if ($statusCode !== 'S1000') {
             $detail = (string) ($resp['statusDetail'] ?? 'Invalid OTP.');
+            if ($request->ajax()) {
+                return response()->json(['error' => $detail], 422);
+            }
             return redirect()->route('login.verify.show')->with('error', $detail);
         }
 
@@ -312,24 +412,32 @@ class FirstLoginController extends Controller
 
     /**
      * Verify local OTP
-     * @return \Illuminate\Http\RedirectResponse|null Returns error response or null on success
      */
-    private function verifyLocalOtp(Request $request, string $pending, string $otp): ?\Illuminate\Http\RedirectResponse
+    private function verifyLocalOtp(Request $request, string $pending, string $otp)
     {
         $hash = (string) $request->session()->get('login.otp_hash', '');
         $expiresAt = (int) $request->session()->get('login.otp_expires_at', 0);
 
         if ($pending === '' || $hash === '' || $expiresAt === 0) {
+            if ($request->ajax()) {
+                return response()->json(['error' => 'Session expired. Please try again.'], 401);
+            }
             return redirect()->route('login.show')->with('error', 'Session expired. Please try again.');
         }
 
         if (now()->timestamp > $expiresAt) {
             $this->clearOtpSession($request);
+            if ($request->ajax()) {
+                return response()->json(['error' => 'OTP expired. Please request a new one.'], 401);
+            }
             return redirect()->route('login.show')->with('error', 'OTP expired. Please request a new one.');
         }
 
         $otp = preg_replace('/\D/', '', $otp) ?? '';
         if ($otp === '' || strlen($otp) !== 6 || !Hash::check($otp, $hash)) {
+            if ($request->ajax()) {
+                return response()->json(['error' => 'Invalid OTP.'], 422);
+            }
             return redirect()->route('login.verify.show')->with('error', 'Invalid OTP.');
         }
 
@@ -340,7 +448,7 @@ class FirstLoginController extends Controller
      * Local-only login: no BdApps API calls.
      * Used when use_platform_subscription is disabled, or as a fallback.
      */
-    private function loginLocally(Request $request, string $msisdn, string $reason = 'local login'): \Illuminate\Http\RedirectResponse
+    private function loginLocally(Request $request, string $msisdn, string $reason = 'local login')
     {
         $request->session()->put('msisdn', $msisdn);
         $request->session()->forget('is_guest');
@@ -349,13 +457,26 @@ class FirstLoginController extends Controller
         $this->createActiveSubscription($msisdn, $reason);
         $this->clearOtpSession($request);
 
+        if ($request->ajax()) {
+            $route = $request->session()->get('login.source') === 'dokkhota' ? 'dokkhota.home' : 'home';
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Login successful.',
+                'redirect' => route($route)
+            ]);
+        }
+
+        if ($request->session()->get('login.source') === 'dokkhota') {
+            return redirect()->route('dokkhota.home')->with('status', 'Login successful.');
+        }
+
         return redirect()->intended(route('home'))->with('status', 'Login successful.');
     }
 
     /**
      * Complete login process with subscription activation
      */
-    private function completeLogin(Request $request, BdAppsApiClient $client, string $msisdn): \Illuminate\Http\RedirectResponse
+    private function completeLogin(Request $request, BdAppsApiClient $client, string $msisdn)
     {
         $request->session()->put('msisdn', $msisdn);
         $request->session()->forget('is_guest');
@@ -377,7 +498,15 @@ class FirstLoginController extends Controller
                     $this->clearOtpSession($request);
                     
                     \Log::channel('bdapps')->info('Platform subscription successful', ['msisdn' => $msisdn]);
-                    return redirect()->intended(route('home'))->with('status', 'Login successful. You are now subscribed.');
+                    if ($request->ajax()) {
+                        $route = $request->session()->get('login.source') === 'dokkhota' ? 'dokkhota.home' : 'home';
+                        return response()->json([
+                            'status' => 'success',
+                            'message' => 'Login successful. You are now subscribed.',
+                            'redirect' => route($route)
+                        ]);
+                    }
+                    return $this->getSuccessRedirect($request)->with('status', 'Login successful. You are now subscribed.');
                 }
 
                 // E1351 - Already registered, activate subscription
@@ -387,7 +516,15 @@ class FirstLoginController extends Controller
                     $this->clearOtpSession($request);
                     
                     \Log::channel('bdapps')->info('Platform subscription: E1351 already registered', ['msisdn' => $msisdn]);
-                    return redirect()->intended(route('home'))->with('status', 'Login successful. You are subscribed.');
+                    if ($request->ajax()) {
+                        $route = $request->session()->get('login.source') === 'dokkhota' ? 'dokkhota.home' : 'home';
+                        return response()->json([
+                            'status' => 'success',
+                            'message' => 'Login successful. You are subscribed.',
+                            'redirect' => route($route)
+                        ]);
+                    }
+                    return $this->getSuccessRedirect($request)->with('status', 'Login successful. You are subscribed.');
                 }
 
                 // E1951 - Block login for invalid/unregistered
@@ -421,7 +558,22 @@ class FirstLoginController extends Controller
 
         // Create local subscription
         $this->createActiveSubscription($msisdn, 'auto-subscribed on login');
+
+        $source = $request->session()->get('login.source');
         $this->clearOtpSession($request);
+
+        if ($request->ajax()) {
+            $route = $source === 'dokkhota' ? 'dokkhota.home' : 'home';
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Phone verified.',
+                'redirect' => route($route)
+            ]);
+        }
+
+        if ($source === 'dokkhota') {
+            return redirect()->route('dokkhota.home')->with('status', 'Phone verified.');
+        }
 
         return redirect()->intended(route('home'))->with('status', 'Phone verified.');
     }
@@ -436,6 +588,11 @@ class FirstLoginController extends Controller
         $subscriberId = $client->extractSubscriberIdFromResponse($apiResponse);
         if ($subscriberId) {
             app(SubscriberSync::class)->updateSubscriberId($msisdn, $subscriberId);
+        }
+
+        // Update name if present in session
+        if (session()->has('login.pending_name')) {
+            Subscriber::where('msisdn', $msisdn)->update(['name' => session('login.pending_name')]);
         }
     }
 
