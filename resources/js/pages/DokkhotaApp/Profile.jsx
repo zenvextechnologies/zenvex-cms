@@ -58,7 +58,7 @@ export default function Profile() {
                         </div>
                     </div>
                     <h2 className="font-heading text-3xl font-bold text-brand-on-surface tracking-tight">
-                        {effectiveSubscriber?.name || 'আলেকজাস'}
+                        {effectiveSubscriber?.name || 'Subscriber'}
                     </h2>
                     <p className="text-brand-on-surface-variant text-sm mt-1 font-medium bg-brand-surface/50 px-3 py-1 rounded-full backdrop-blur-sm border border-brand-outline-variant/15">
                         শিক্ষা শুরু: {formattedJoinDate}

@@ -101,9 +101,10 @@ const InterviewGuide = () => {
                                 {currentStep.title}
                             </h2>
                             
-                            <div className="text-base text-zinc-700 font-medium leading-relaxed whitespace-pre-wrap">
-                                {currentStep.content}
-                            </div>
+                            <div 
+                                className="text-base text-zinc-700 font-medium leading-relaxed"
+                                dangerouslySetInnerHTML={{ __html: currentStep.content }}
+                            />
                         </div>
                     </section>
 
@@ -117,9 +118,10 @@ const InterviewGuide = () => {
                                 </div>
                                 <div>
                                     <h3 className="text-lg font-black text-zinc-900 mb-2 font-heading">জরুরি টিপস</h3>
-                                    <p className="text-sm font-medium text-zinc-700 leading-relaxed whitespace-pre-wrap">
-                                        {currentStep.tips}
-                                    </p>
+                                    <p 
+                                        className="text-sm font-medium text-zinc-700 leading-relaxed"
+                                        dangerouslySetInnerHTML={{ __html: currentStep.tips }}
+                                    />
                                 </div>
                             </div>
                         </div>

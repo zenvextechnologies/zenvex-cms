@@ -10,6 +10,7 @@ const Dictionary = () => {
     const [loading, setLoading] = useState(true);
 
     const [activeCategory, setActiveCategory] = useState('সবগুলো');
+    const [searchQuery, setSearchQuery] = useState('');
 
     useEffect(() => {
         axios.get('/api/dictionary')
@@ -24,7 +25,13 @@ const Dictionary = () => {
     }, []);
 
     const categories = ['সবগুলো', ...new Set(terms.map(t => t.category).filter(Boolean))];
-    const filteredTerms = activeCategory === 'সবগুলো' ? terms : terms.filter(t => t.category === activeCategory);
+    const filteredTerms = terms.filter(t => {
+        const matchesCategory = activeCategory === 'সবগুলো' || t.category === activeCategory;
+        const matchesSearch = t.word.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                            t.meaning.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                            (t.explanation && t.explanation.toLowerCase().includes(searchQuery.toLowerCase()));
+        return matchesCategory && matchesSearch;
+    });
 
     return (
         <Layout>
@@ -59,6 +66,8 @@ const Dictionary = () => {
                                     type="text"
                                     className="w-full pl-16 pr-24 py-5 rounded-full bg-white border-none focus:ring-2 focus:ring-[#C6FF00] outline-none shadow-lg text-lg font-bold placeholder-zinc-300 transition-all"
                                     placeholder="টার্ম খুঁজুন..."
+                                    value={searchQuery}
+                                    onChange={(e) => setSearchQuery(e.target.value)}
                                 />
                                 <button className="absolute right-2 bg-[#C6FF00] text-black px-6 py-3 rounded-full font-black hover:scale-105 transition-transform shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] border-2 border-black">
                                     খুঁজুন
@@ -110,9 +119,10 @@ const Dictionary = () => {
                                                 <span className="material-symbols-outlined">bookmark_add</span>
                                             </button>
                                         </div>
-                                        <p className="text-zinc-500 text-base leading-relaxed font-medium mt-auto">
-                                            {item.explanation}
-                                        </p>
+                                        <p 
+                                            className="text-zinc-500 text-base leading-relaxed font-medium mt-auto"
+                                            dangerouslySetInnerHTML={{ __html: item.explanation }}
+                                        />
                                         {item.category && (
                                             <div className="flex items-center gap-2 mt-4 pt-4 border-t border-zinc-100">
                                                 <span className="px-3 py-1 bg-zinc-50 text-zinc-500 text-xs font-black uppercase tracking-wider rounded-full">

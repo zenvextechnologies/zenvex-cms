@@ -26,7 +26,7 @@ class HandleInertiaRequests extends Middleware
 
         return array_merge(parent::share($request), [
             '_token' => fn () => csrf_token(),
-            'settings' => [
+           'settings' => [
                 'brandName' => fn () => $settings->brandName(),
                 'logoUrl' => fn () => $settings->logoUrl(),
                 'footerLinks' => fn () => $settings->footerLinks(),

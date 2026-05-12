@@ -8,6 +8,7 @@ const EmailTemplates = () => {
     const isDesktop = useIsDesktop(768);
     const [templates, setTemplates] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [selectedTemplate, setSelectedTemplate] = useState(null);
     const [activeCategory, setActiveCategory] = useState('সব');
 
     useEffect(() => {
@@ -137,11 +138,12 @@ const EmailTemplates = () => {
                                             <span className="material-symbols-outlined text-sm">content_copy</span>
                                             কপি করুন
                                         </button>
-                                        <a href={`mailto:?subject=${encodeURIComponent(template.subject)}&body=${encodeURIComponent(template.body)}`}
+                                        <button 
+                                            onClick={() => setSelectedTemplate(template)}
                                             className="flex-1 flex items-center justify-center bg-gradient-to-r from-[#C6FF00] to-[#4C6400] text-black font-black text-sm py-2.5 px-4 rounded-full shadow-sm hover:shadow-md transition-all"
                                         >
                                             ব্যবহার করুন
-                                        </a>
+                                        </button>
                                     </div>
                                 </article>
                                 );
@@ -149,6 +151,56 @@ const EmailTemplates = () => {
                         )}
                     </section>
                 </main>
+
+                {/* Template Preview Modal */}
+                {selectedTemplate && (
+                    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-300">
+                        <div className="bg-white w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl animate-in zoom-in-95 duration-300 flex flex-col max-h-[90vh]">
+                            <div className="p-6 border-b border-zinc-100 flex items-center justify-between bg-zinc-50">
+                                <h3 className="text-xl font-black text-zinc-900 font-heading">টেমপ্লেট প্রিভিউ</h3>
+                                <button 
+                                    onClick={() => setSelectedTemplate(null)}
+                                    className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-zinc-200 transition-colors"
+                                >
+                                    <span className="material-symbols-outlined">close</span>
+                                </button>
+                            </div>
+                            
+                            <div className="flex-1 overflow-y-auto p-6 space-y-6">
+                                <div>
+                                    <label className="text-[10px] font-black uppercase tracking-widest text-zinc-400 block mb-2">বিষয় (Subject)</label>
+                                    <div className="p-4 bg-zinc-100 rounded-xl font-bold text-zinc-900 border border-zinc-200">
+                                        {selectedTemplate.subject}
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label className="text-[10px] font-black uppercase tracking-widest text-zinc-400 block mb-2">মূল মেসেজ (Body)</label>
+                                    <div className="p-6 bg-zinc-50 rounded-2xl font-medium text-zinc-700 leading-relaxed border border-zinc-100 whitespace-pre-wrap">
+                                        {selectedTemplate.body}
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div className="p-6 bg-white border-t border-zinc-100 flex gap-3">
+                                <button 
+                                    onClick={() => handleCopy(`Subject: ${selectedTemplate.subject}\n\n${selectedTemplate.body}`)}
+                                    className="flex-1 py-4 rounded-full bg-zinc-900 text-white font-black hover:bg-zinc-800 transition-colors flex items-center justify-center gap-2 shadow-lg"
+                                >
+                                    <span className="material-symbols-outlined text-sm">content_copy</span>
+                                    সব কপি করুন
+                                </button>
+                                <a 
+                                    href={`mailto:?subject=${encodeURIComponent(selectedTemplate.subject)}&body=${encodeURIComponent(selectedTemplate.body)}`}
+                                    className="flex-1 py-4 rounded-full bg-[#C6FF00] text-black font-black hover:bg-[#4C6400] hover:text-[#C6FF00] transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#C6FF00]/20"
+                                >
+                                    <span className="material-symbols-outlined text-sm">mail</span>
+                                    ইমেলে পাঠান
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                )}
             </div>
         </Layout>
     );

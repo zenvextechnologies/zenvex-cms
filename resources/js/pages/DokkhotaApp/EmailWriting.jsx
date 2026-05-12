@@ -113,9 +113,10 @@ const EmailWriting = () => {
 
                     {/* Content Section */}
                     <div className="space-y-6 px-2">
-                        <p className="text-base leading-relaxed text-zinc-600 font-medium">
-                            {currentLesson.main_point}
-                        </p>
+                        <p 
+                            className="text-base leading-relaxed text-zinc-600 font-medium"
+                            dangerouslySetInnerHTML={{ __html: currentLesson.main_point }}
+                        />
                         
                         {/* Tip Card */}
                         <div className="relative bg-zinc-50 rounded-lg p-5 overflow-hidden group hover:shadow-[0_8px_25px_rgba(198,255,0,0.15)] transition-all">
@@ -126,9 +127,10 @@ const EmailWriting = () => {
                                 </div>
                                 <div>
                                     <h3 className="text-lg font-black text-zinc-900 mb-1 font-heading">টিপ</h3>
-                                    <p className="text-sm font-medium text-zinc-500 leading-relaxed">
-                                        {currentLesson.tip}
-                                    </p>
+                                    <p 
+                                        className="text-sm font-medium text-zinc-500 leading-relaxed"
+                                        dangerouslySetInnerHTML={{ __html: currentLesson.tip }}
+                                    />
                                 </div>
                             </div>
                         </div>
@@ -143,9 +145,10 @@ const EmailWriting = () => {
                                         <span className="material-symbols-outlined text-sm">cancel</span>
                                         <span className="text-[10px] font-black uppercase tracking-widest">এড়িয়ে চলুন</span>
                                     </div>
-                                    <p className="text-sm text-zinc-800 bg-white p-3 rounded-md border border-zinc-100 shadow-sm">
-                                        "{currentLesson.avoid_example}"
-                                    </p>
+                                    <p 
+                                        className="text-sm text-zinc-800 bg-white p-3 rounded-md border border-zinc-100 shadow-sm"
+                                        dangerouslySetInnerHTML={{ __html: currentLesson.avoid_example }}
+                                    />
                                 </div>
 
                                 {/* Good */}
@@ -155,9 +158,10 @@ const EmailWriting = () => {
                                         <span className="material-symbols-outlined text-sm">check_circle</span>
                                         <span className="text-[10px] font-black uppercase tracking-widest">সঠিক নিয়ম</span>
                                     </div>
-                                    <p className="text-sm font-black text-zinc-900 bg-white p-3 rounded-md border border-brand-primary-container/20 shadow-sm z-10">
-                                        "{currentLesson.correct_example}"
-                                    </p>
+                                    <p 
+                                        className="text-sm font-black text-zinc-900 bg-white p-3 rounded-md border border-brand-primary-container/20 shadow-sm z-10"
+                                        dangerouslySetInnerHTML={{ __html: currentLesson.correct_example }}
+                                    />
                                 </div>
                             </div>
                         </div>

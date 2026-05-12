@@ -3,8 +3,10 @@ import { router, usePage } from '@inertiajs/react';
 import useIsDesktop from '../../hooks/useIsDesktop';
 
 const Sidebar = () => {
-    const { url } = usePage();
+    const { url, settings } = usePage().props;
     const isDesktop = useIsDesktop(1024);
+    const brandName = settings?.brandName || 'DOKHOTA';
+    const logoUrl = settings?.logoUrl || "https://lh3.googleusercontent.com/aida-public/AB6AXuDqKAuFP6ppaa6eUrO1iZIunb00A9mYW5nJiATwZhyfG9uqefyzup7hs2jB5-4q3A_OpzenKAZkOGbmdodHJJvwHyIyDVe5Ef6D8CDTrJJvUnQn_GlG_IV5lSMaOqyQMLmTpv4qbNAclrXeecxBE6TFf4RfQI5z_OzAwvxyITw_AOtQL5cOB9iJsvXD6_C9l1LKgv02-BJxYcVWzNIyS5ZM2Qycxhz9AxvSOXHsk_s9HCK3-h5bbkaq_33CQLC_fLA-cIaJ0-9Y";
 
     const navItems = [
         { path: '/dokkhota-home', icon: 'home', label: 'হোম' },
@@ -18,13 +20,13 @@ const Sidebar = () => {
             <div className="flex items-center gap-3 mb-12 px-2">
                 <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-[#C6FF00] shadow-lg">
                     <img 
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqKAuFP6ppaa6eUrO1iZIunb00A9mYW5nJiATwZhyfG9uqefyzup7hs2jB5-4q3A_OpzenKAZkOGbmdodHJJvwHyIyDVe5Ef6D8CDTrJJvUnQn_GlG_IV5lSMaOqyQMLmTpv4qbNAclrXeecxBE6TFf4RfQI5z_OzAwvxyITw_AOtQL5cOB9iJsvXD6_C9l1LKgv02-BJxYcVWzNIyS5ZM2Qycxhz9AxvSOXHsk_s9HCK3-h5bbkaq_33CQLC_fLA-cIaJ0-9Y" 
+                        src={logoUrl} 
                         className="w-full h-full object-cover"
-                        alt="Profile"
+                        alt={brandName}
                     />
                 </div>
                 <span className="text-2xl font-black italic tracking-tighter text-zinc-900 font-heading uppercase">
-                    DOKHOTA
+                    {brandName}
                 </span>
             </div>
 
@@ -55,33 +57,30 @@ const Sidebar = () => {
     );
 };
 
-const TopAppBar = () => (
-    <header 
-        className="fixed top-0 left-0 w-full z-40 flex items-center justify-between px-6 h-20 bg-white/80 backdrop-blur-3xl shadow-[0_4px_30px_rgba(0,0,0,0.06)] border-b border-zinc-100 lg:hidden"
-    >
-        <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-brand-primary-container shadow-lg">
-                <img 
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqKAuFP6ppaa6eUrO1iZIunb00A9mYW5nJiATwZhyfG9uqefyzup7hs2jB5-4q3A_OpzenKAZkOGbmdodHJJvwHyIyDVe5Ef6D8CDTrJJvUnQn_GlG_IV5lSMaOqyQMLmTpv4qbNAclrXeecxBE6TFf4RfQI5z_OzAwvxyITw_AOtQL5cOB9iJsvXD6_C9l1LKgv02-BJxYcVWzNIyS5ZM2Qycxhz9AxvSOXHsk_s9HCK3-h5bbkaq_33CQLC_fLA-cIaJ0-9Y" 
-                    className="w-full h-full object-cover"
-                    alt="Profile"
-                />
-            </div>
-            <span className="text-2xl font-black italic tracking-tighter text-zinc-900 font-heading uppercase">
-                DOKHOTA
-            </span>
-        </div>
-        
-        <button 
-            className="relative flex items-center justify-center w-10 h-10 rounded-full bg-zinc-100 text-[#C6FF00] hover:opacity-80 transition-opacity"
+const TopAppBar = () => {
+    const { settings } = usePage().props;
+    const brandName = settings?.brandName && settings.brandName !== '' ? settings.brandName : 'DOKHOTA';
+    const logoUrl = settings?.logoUrl && settings.logoUrl !== '' ? settings.logoUrl : "https://lh3.googleusercontent.com/aida-public/AB6AXuDqKAuFP6ppaa6eUrO1iZIunb00A9mYW5nJiATwZhyfG9uqefyzup7hs2jB5-4q3A_OpzenKAZkOGbmdodHJJvwHyIyDVe5Ef6D8CDTrJJvUnQn_GlG_IV5lSMaOqyQMLmTpv4qbNAclrXeecxBE6TFf4RfQI5z_OzAwvxyITw_AOtQL5cOB9iJsvXD6_C9l1LKgv02-BJxYcVWzNIyS5ZM2Qycxhz9AxvSOXHsk_s9HCK3-h5bbkaq_33CQLC_fLA-cIaJ0-9Y";
+
+    return (
+        <header 
+            className="fixed top-0 left-0 w-full z-40 flex items-center justify-between px-6 h-20 bg-white/80 backdrop-blur-3xl shadow-[0_4px_30px_rgba(0,0,0,0.06)] border-b border-zinc-100 lg:hidden"
         >
-            <span className="material-symbols-outlined">local_fire_department</span>
-            <span className="absolute -top-1 -right-1 bg-red-600 text-white text-[10px] font-bold w-4 h-4 flex items-center justify-center rounded-full shadow-sm">
-                3
-            </span>
-        </button>
-    </header>
-);
+            <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-brand-primary-container shadow-lg">
+                    <img 
+                        src={logoUrl} 
+                        className="w-full h-full object-cover"
+                        alt={brandName}
+                    />
+                </div>
+                <span className="text-2xl font-black italic tracking-tighter text-zinc-900 font-heading uppercase">
+                    {brandName}
+                </span>
+            </div>
+        </header>
+    );
+};
 
 const BottomNav = () => {
     const { url } = usePage();
