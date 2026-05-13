@@ -4,7 +4,7 @@ import axios from 'axios';
 
 const OtpVerification = ({ pendingMsisdn }) => {
     const { flash } = usePage().props;
-    const [otp, setOtp] = useState(['', '', '', '']);
+    const [otp, setOtp] = useState(['', '', '', '', '', '']);
     const [timer, setTimer] = useState(59);
     const inputRefs = useRef([]);
 
@@ -37,7 +37,7 @@ const OtpVerification = ({ pendingMsisdn }) => {
         newOtp[index] = value.slice(-1);
         setOtp(newOtp);
 
-        if (value && index < 3) {
+        if (value && index < 5) {
             inputRefs.current[index + 1].focus();
         }
     };
@@ -117,7 +117,7 @@ const OtpVerification = ({ pendingMsisdn }) => {
                             </p>
                             
                             <form onSubmit={handleSubmit} className="space-y-10">
-                                <div className="flex justify-between gap-3">
+                                <div className="flex justify-between gap-2">
                                     {otp.map((digit, index) => (
                                         <input
                                             key={index}
@@ -127,7 +127,7 @@ const OtpVerification = ({ pendingMsisdn }) => {
                                             value={digit}
                                             onChange={(e) => handleChange(index, e.target.value)}
                                             onKeyDown={(e) => handleKeyDown(index, e)}
-                                            className="w-full aspect-square text-center font-headline font-bold text-3xl bg-[#dadddf] rounded-2xl border-none focus:ring-4 focus:ring-[#c5fe00] focus:bg-white transition-all duration-300"
+                                            className="w-full aspect-square text-center font-headline font-bold text-2xl bg-[#dadddf] rounded-xl border-none focus:ring-4 focus:ring-[#c5fe00] focus:bg-white transition-all duration-300 px-0"
                                         />
                                     ))}
                                 </div>
@@ -136,7 +136,7 @@ const OtpVerification = ({ pendingMsisdn }) => {
                                     <button 
                                         className="w-full relative group overflow-hidden bg-[#4c6400] text-[#dfff8f] font-headline font-bold text-lg py-5 px-8 rounded-2xl transition-all duration-300 hover:shadow-[0_10px_25px_rgba(198,254,0,0.4)] active:scale-[0.98] disabled:opacity-70" 
                                         type="submit"
-                                        disabled={processing || data.otp.length < 4}
+                                        disabled={processing || data.otp.length < 6}
                                     >
                                         <div className="absolute inset-0 bg-gradient-to-r from-[#4c6400] to-[#c5fe00] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                                         <span className="relative z-10 flex items-center justify-center gap-2">
