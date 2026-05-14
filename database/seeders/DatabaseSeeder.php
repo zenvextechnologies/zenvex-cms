@@ -36,21 +36,21 @@ class DatabaseSeeder extends Seeder
         $this->call(RoleSeeder::class);
 
         // ── PostTypes & Taxonomies (must run first) ──────────────────
-        $this->call(HajjPostTypesSeeder::class);
+        // $this->call(HajjPostTypesSeeder::class);
         $this->call(DokkhotaPostTypesSeeder::class);
 
         // ── Hajj Islamic content ──────────────────────────────────────
-        $this->call(HajjCategoriesSeeder::class);
-        $this->call(HajjArticlesSeeder::class);
-        $this->call(HajjDuasSeeder::class);
-        $this->call(HajjIslamSeeder::class);
-        $this->call(HajjPagesSeeder::class);
+        // $this->call(HajjCategoriesSeeder::class);
+        // $this->call(HajjArticlesSeeder::class);
+        // $this->call(HajjDuasSeeder::class);
+        // $this->call(HajjIslamSeeder::class);
+        // $this->call(HajjPagesSeeder::class);
 
         // ── Legacy seeders (now write to Article via PostType) ────────
-        $this->call(NewsSeeder::class);
+        // $this->call(NewsSeeder::class);
         $this->call(BdAppsSettingsSeeder::class);
-        $this->call(HajjSeeder::class);
-        $this->call(IslamicContentSeeder::class);
+        // $this->call(HajjSeeder::class);
+        // $this->call(IslamicContentSeeder::class);
         $this->call(EmailWritingSeeder::class);
         $this->call(EmailTemplateSeeder::class);
         $this->call(InterviewGuideSeeder::class);
