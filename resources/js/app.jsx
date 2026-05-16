@@ -5,7 +5,7 @@ import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { createRoot } from 'react-dom/client';
 
 const pages = import.meta.glob('./pages/**/*.jsx');
-// Trigger glob re-evaluation for Jobs and QuizQuestion
+// Trigger glob re-evaluation for Jobs, QuizQuestion, and KrishiShathi
 
 createInertiaApp({
   resolve: (name) => {

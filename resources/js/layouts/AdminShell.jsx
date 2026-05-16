@@ -393,6 +393,7 @@ export default function AdminShell({ title, children, noPadding }) {
               { label: 'USSD Menu', href: '/admin/settings/ussd-menu' },
               { label: 'Footer Links', href: '/admin/settings/footer' },
               { label: 'User Menu', href: '/admin/settings/menu' },
+              { label: 'AI Settings', href: '/admin/settings/ai' },
               { label: 'Optimize', href: '/admin/settings/optimize' },
             ],
           },

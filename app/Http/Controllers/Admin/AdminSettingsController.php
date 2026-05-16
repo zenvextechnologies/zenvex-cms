@@ -1116,4 +1116,26 @@ class AdminSettingsController extends Controller
             return back()->withErrors(['error' => 'Reset failed: ' . $e->getMessage()]);
         }
     }
+
+    public function aiSettings(AppSettings $settings)
+    {
+        return Inertia::render('Admin/Settings/AiSettings', [
+            'ai' => $settings->aiSettings(),
+        ]);
+    }
+
+    public function saveAiSettings(Request $request, AppSettings $settings): RedirectResponse
+    {
+        $validated = $request->validate([
+            'api_url' => ['required', 'url', 'max:255'],
+            'api_key' => ['required', 'string', 'max:255'],
+            'model_name' => ['required', 'string', 'max:100'],
+        ]);
+
+        $settings->set('ai.api_url', $validated['api_url']);
+        $settings->set('ai.api_key', $validated['api_key']);
+        $settings->set('ai.model_name', $validated['model_name']);
+
+        return back()->with('status', 'AI settings saved.');
+    }
 }

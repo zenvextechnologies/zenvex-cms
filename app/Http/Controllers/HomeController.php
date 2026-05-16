@@ -11,6 +11,7 @@ use App\Models\Subscription;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Http;
 use Inertia\Inertia;
 
 /**
@@ -293,5 +294,28 @@ class HomeController extends Controller
     public function quranShow($surah)
     {
         return Inertia::render('Quran', ['surahNumber' => (int)$surah]);
+    }
+
+    public function identifyPlant(Request $request)
+    {
+        if (!$request->hasFile('images')) {
+            return response()->json(['error' => 'No image provided'], 400);
+        }
+
+        $file = $request->file('images');
+        $organ = $request->input('organs', 'leaf');
+        $apiKey = '2b10swPPkyeaEsef2rzDtU1lGu';
+
+        try {
+            $response = Http::attach(
+                'images', file_get_contents($file->getRealPath()), $file->getClientOriginalName()
+            )->post("https://my-api.plantnet.org/v2/identify/all?api-key={$apiKey}", [
+                'organs' => $organ,
+            ]);
+
+            return $response->json();
+        } catch (\Exception $e) {
+            return response()->json(['error' => $e->getMessage()], 500);
+        }
     }
 }

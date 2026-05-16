@@ -56,8 +56,20 @@ Route::middleware('guest.access')->group(function () {
     Route::get('/category/{slug}', HomeController::class)->name('category'); // Category page
 });
 
-// dokkhota landing page
-Route::get('/dokkhota', [PageController::class, 'dokkhotaLandingPage']);
+
+
+
+// dokkhota app routes
+Route::get('/dokkhota-home', [PageController::class, 'dokkhotaHomePage']);
+Route::get('/email-writing', [PageController::class, 'emailWriting']);
+Route::get('/quizzes', [PageController::class, 'quizzes']);
+Route::get('/email-templates', [PageController::class, 'emailTemplates']);
+Route::get('/dictionary', [PageController::class, 'dictionary']);
+Route::get('/interview-guide', [PageController::class, 'interviewGuide']);
+Route::get('/tools', [PageController::class, 'tools']);
+Route::get('/user-profile', [PageController::class, 'userProfile']);
+Route::get('/jobs', [PageController::class, 'jobs']);
+Route::get('/quiz/{id}', [PageController::class, 'quizQuestion']);
 
 // ============================================
 // Authenticated User Routes
@@ -167,7 +179,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
             // Admin sidebar menu (advanced JSON editor)
             Route::get('/settings/menu/admin', [AdminSettingsController::class, 'menu'])->name('settings.menu');
             Route::post('/settings/menu/admin', [AdminSettingsController::class, 'saveMenu'])->name('settings.menu.save');
-
         });
 
         // Admin lookup endpoints (used by repeaters) - All admin roles
